@@ -1,0 +1,31 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "30QMOCS9082Z1ZV",
+  "buyer_gstin": "30XBOCZ9367U1ZA",
+  "invoice_number": "VD-B-2026-0040",
+  "invoice_date": "13/08/2026",
+  "place_of_supply": "30-Goa",
+  "line_items": [
+    {
+      "description": "Pressure Gauge 0-10 bar #1",
+      "qty": "12",
+      "unit_price": "637.50",
+      "tax_rate": "0",
+      "amount": "7650.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "7650.00",
+  "cgst": "0.00",
+  "sgst": "0.00",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "7650.00",
+  "words_line": null,
+  "has_qr": true,
+  "template": "B",
+  "split": "dev",
+  "seed": 40
+}

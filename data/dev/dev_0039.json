@@ -1,0 +1,94 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "07CPOCU4962Z1ZV",
+  "buyer_gstin": "07ISBCL8313C1ZN",
+  "invoice_number": "VD-A-2026-0039",
+  "invoice_date": "2026-08-13",
+  "place_of_supply": "07-Delhi",
+  "line_items": [
+    {
+      "description": "Control Relay 24VDC #1",
+      "qty": "13",
+      "unit_price": "1123.00",
+      "tax_rate": "0",
+      "amount": "14599.00"
+    },
+    {
+      "description": "Steel Flange DN50 #2",
+      "qty": "10",
+      "unit_price": "745.00",
+      "tax_rate": "5",
+      "amount": "7450.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #3",
+      "qty": "6",
+      "unit_price": "206.00",
+      "tax_rate": "28",
+      "amount": "1236.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #4",
+      "qty": "4",
+      "unit_price": "1136.50",
+      "tax_rate": "28",
+      "amount": "4546.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #5",
+      "qty": "12",
+      "unit_price": "769.00",
+      "tax_rate": "5",
+      "amount": "9228.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #6",
+      "qty": "4",
+      "unit_price": "349.50",
+      "tax_rate": "12",
+      "amount": "1398.00"
+    },
+    {
+      "description": "Annual Support Retainer #7",
+      "qty": "6",
+      "unit_price": "1283.50",
+      "tax_rate": "5",
+      "amount": "7701.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #8",
+      "qty": "3",
+      "unit_price": "412.50",
+      "tax_rate": "18",
+      "amount": "1237.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #9",
+      "qty": "19",
+      "unit_price": "1236.50",
+      "tax_rate": "18",
+      "amount": "23493.50"
+    },
+    {
+      "description": "Steel Flange DN50 #10",
+      "qty": "19",
+      "unit_price": "1366.50",
+      "tax_rate": "28",
+      "amount": "25963.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "96852.50",
+  "cgst": "7363.51",
+  "sgst": "7363.51",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "111579.53",
+  "words_line": null,
+  "has_qr": true,
+  "template": "A",
+  "split": "dev",
+  "seed": 39
+}

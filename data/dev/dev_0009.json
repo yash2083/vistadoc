@@ -1,0 +1,59 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "05VUICQ8005I1ZO",
+  "buyer_gstin": "25BCUCN4534B1ZB",
+  "invoice_number": "VD-A-2026-0009",
+  "invoice_date": "2026-10-26",
+  "place_of_supply": "25-Daman and Diu",
+  "line_items": [
+    {
+      "description": "Ethernet Cat6 Patch 5m #1",
+      "qty": "6",
+      "unit_price": "947.00",
+      "tax_rate": "28",
+      "amount": "5682.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #2",
+      "qty": "10",
+      "unit_price": "1302.50",
+      "tax_rate": "28",
+      "amount": "13025.00"
+    },
+    {
+      "description": "CNC Bearing Block #3",
+      "qty": "18",
+      "unit_price": "663.00",
+      "tax_rate": "0",
+      "amount": "11934.00"
+    },
+    {
+      "description": "CNC Bearing Block #4",
+      "qty": "5",
+      "unit_price": "591.50",
+      "tax_rate": "0",
+      "amount": "2957.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #5",
+      "qty": "4",
+      "unit_price": "1183.00",
+      "tax_rate": "5",
+      "amount": "4732.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "38330.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "5474.56",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "43805.06",
+  "words_line": null,
+  "has_qr": false,
+  "template": "A",
+  "split": "dev",
+  "seed": 9
+}

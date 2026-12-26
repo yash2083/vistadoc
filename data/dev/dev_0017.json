@@ -1,0 +1,52 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "03JDSCA5112S1ZV",
+  "buyer_gstin": "17VMMCW3250C1Z5",
+  "invoice_number": "VD-A-2026-0017",
+  "invoice_date": "2026-08-28",
+  "place_of_supply": "17-Meghalaya",
+  "line_items": [
+    {
+      "description": "LED High-Bay Luminaire #1",
+      "qty": "1",
+      "unit_price": "1322.00",
+      "tax_rate": "5",
+      "amount": "1322.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #2",
+      "qty": "5",
+      "unit_price": "1019.50",
+      "tax_rate": "0",
+      "amount": "5097.50"
+    },
+    {
+      "description": "Annual Support Retainer #3",
+      "qty": "7",
+      "unit_price": "1002.00",
+      "tax_rate": "12",
+      "amount": "7014.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #4",
+      "qty": "12",
+      "unit_price": "393.50",
+      "tax_rate": "28",
+      "amount": "4722.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "18155.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2229.94",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "20385.44",
+  "words_line": null,
+  "has_qr": false,
+  "template": "A",
+  "split": "dev",
+  "seed": 17
+}

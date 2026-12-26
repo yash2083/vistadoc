@@ -1,0 +1,38 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "21YEECV7788R1ZH",
+  "buyer_gstin": "21FIQCT6933G1ZJ",
+  "invoice_number": "VD-A-2026-0005",
+  "invoice_date": "2026-08-30",
+  "place_of_supply": "21-Orissa",
+  "line_items": [
+    {
+      "description": "Industrial Valve Assembly #1",
+      "qty": "12",
+      "unit_price": "679.50",
+      "tax_rate": "5",
+      "amount": "8154.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #2",
+      "qty": "8",
+      "unit_price": "1211.50",
+      "tax_rate": "0",
+      "amount": "9692.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "17846.00",
+  "cgst": "203.85",
+  "sgst": "203.85",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "18253.70",
+  "words_line": "Rupees Eighteen Thousand Two Hundred And Fifty-Three And Seventy Paise Only",
+  "has_qr": true,
+  "template": "A",
+  "split": "dev",
+  "seed": 5
+}

@@ -1,0 +1,73 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "06WKGCU8180M1ZJ",
+  "buyer_gstin": "08UOECI2288H1Z1",
+  "invoice_number": "VD-A-2026-0003",
+  "invoice_date": "2026-10-22",
+  "place_of_supply": "08-Rajasthan",
+  "line_items": [
+    {
+      "description": "Hydraulic Pump Seal #1",
+      "qty": "9",
+      "unit_price": "978.50",
+      "tax_rate": "12",
+      "amount": "8806.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #2",
+      "qty": "12",
+      "unit_price": "777.50",
+      "tax_rate": "5",
+      "amount": "9330.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #3",
+      "qty": "9",
+      "unit_price": "1487.00",
+      "tax_rate": "0",
+      "amount": "13383.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #4",
+      "qty": "6",
+      "unit_price": "1143.50",
+      "tax_rate": "5",
+      "amount": "6861.00"
+    },
+    {
+      "description": "CNC Bearing Block #5",
+      "qty": "15",
+      "unit_price": "827.00",
+      "tax_rate": "12",
+      "amount": "12405.00"
+    },
+    {
+      "description": "Freight & Packing Service #6",
+      "qty": "18",
+      "unit_price": "499.50",
+      "tax_rate": "12",
+      "amount": "8991.00"
+    },
+    {
+      "description": "Annual Support Retainer #7",
+      "qty": "2",
+      "unit_price": "519.00",
+      "tax_rate": "0",
+      "amount": "1038.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "60814.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "4433.85",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "65248.35",
+  "words_line": "Rupees Sixty-Five Thousand Two Hundred And Forty-Eight And Thirty-Five Paise Only",
+  "has_qr": true,
+  "template": "A",
+  "split": "dev",
+  "seed": 3
+}

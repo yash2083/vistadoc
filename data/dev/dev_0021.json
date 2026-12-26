@@ -1,0 +1,31 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "09SJPCP7217K1ZR",
+  "buyer_gstin": "09FBICP1870C1ZA",
+  "invoice_number": "VD-A-2026-0021",
+  "invoice_date": "2026-08-12",
+  "place_of_supply": "09-Uttar Pradesh",
+  "line_items": [
+    {
+      "description": "Pressure Gauge 0-10 bar #1",
+      "qty": "18",
+      "unit_price": "648.00",
+      "tax_rate": "5",
+      "amount": "11664.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "11664.00",
+  "cgst": "291.60",
+  "sgst": "291.60",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "12247.20",
+  "words_line": null,
+  "has_qr": true,
+  "template": "A",
+  "split": "dev",
+  "seed": 21
+}

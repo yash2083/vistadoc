@@ -1,0 +1,38 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "27KUWCY7995R1Z0",
+  "buyer_gstin": "10BTCCH4709H1ZY",
+  "invoice_number": "VD-A-2026-0027",
+  "invoice_date": "2026-10-20",
+  "place_of_supply": "10-Bihar",
+  "line_items": [
+    {
+      "description": "SS Fastener Kit M8 #1",
+      "qty": "16",
+      "unit_price": "592.50",
+      "tax_rate": "12",
+      "amount": "9480.00"
+    },
+    {
+      "description": "Freight & Packing Service #2",
+      "qty": "13",
+      "unit_price": "1380.50",
+      "tax_rate": "0",
+      "amount": "17946.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "27426.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1137.60",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "28564.10",
+  "words_line": null,
+  "has_qr": false,
+  "template": "A",
+  "split": "dev",
+  "seed": 27
+}

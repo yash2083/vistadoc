@@ -1,0 +1,108 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "19LKRCY8904M1ZC",
+  "buyer_gstin": "19OKGCW3913S1ZJ",
+  "invoice_number": "VD-A-2026-0025",
+  "invoice_date": "2026-09-30",
+  "place_of_supply": "19-West Bengal",
+  "line_items": [
+    {
+      "description": "Pressure Gauge 0-10 bar #1",
+      "qty": "16",
+      "unit_price": "298.50",
+      "tax_rate": "0",
+      "amount": "4776.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #2",
+      "qty": "20",
+      "unit_price": "540.00",
+      "tax_rate": "5",
+      "amount": "10800.00"
+    },
+    {
+      "description": "Control Relay 24VDC #3",
+      "qty": "18",
+      "unit_price": "78.00",
+      "tax_rate": "28",
+      "amount": "1404.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #4",
+      "qty": "3",
+      "unit_price": "510.00",
+      "tax_rate": "0",
+      "amount": "1530.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #5",
+      "qty": "4",
+      "unit_price": "1376.50",
+      "tax_rate": "5",
+      "amount": "5506.00"
+    },
+    {
+      "description": "Control Relay 24VDC #6",
+      "qty": "10",
+      "unit_price": "1092.00",
+      "tax_rate": "12",
+      "amount": "10920.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #7",
+      "qty": "16",
+      "unit_price": "1017.00",
+      "tax_rate": "5",
+      "amount": "16272.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #8",
+      "qty": "18",
+      "unit_price": "346.00",
+      "tax_rate": "18",
+      "amount": "6228.00"
+    },
+    {
+      "description": "Freight & Packing Service #9",
+      "qty": "20",
+      "unit_price": "1090.50",
+      "tax_rate": "5",
+      "amount": "21810.00"
+    },
+    {
+      "description": "Steel Flange DN50 #10",
+      "qty": "3",
+      "unit_price": "615.50",
+      "tax_rate": "18",
+      "amount": "1846.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #11",
+      "qty": "17",
+      "unit_price": "597.00",
+      "tax_rate": "0",
+      "amount": "10149.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #12",
+      "qty": "10",
+      "unit_price": "1252.00",
+      "tax_rate": "28",
+      "amount": "12520.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "103761.50",
+  "cgst": "4690.96",
+  "sgst": "4690.96",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "113143.43",
+  "words_line": null,
+  "has_qr": false,
+  "template": "A",
+  "split": "dev",
+  "seed": 25
+}

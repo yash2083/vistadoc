@@ -1,0 +1,38 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "33JDMCA5322F1ZL",
+  "buyer_gstin": "23ZTOCW5929C1ZE",
+  "invoice_number": "VD-B-2026-0038",
+  "invoice_date": "08/10/2026",
+  "place_of_supply": "23-Madhya Pradesh",
+  "line_items": [
+    {
+      "description": "Industrial Valve Assembly #1",
+      "qty": "13",
+      "unit_price": "136.50",
+      "tax_rate": "18",
+      "amount": "1774.50"
+    },
+    {
+      "description": "SS Fastener Kit M8 #2",
+      "qty": "15",
+      "unit_price": "209.00",
+      "tax_rate": "12",
+      "amount": "3135.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "4909.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "695.61",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "5605.11",
+  "words_line": null,
+  "has_qr": false,
+  "template": "B",
+  "split": "dev",
+  "seed": 38
+}

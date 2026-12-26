@@ -1,0 +1,94 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "35UQTCG2505L1ZU",
+  "buyer_gstin": "35YFRCY8690A1ZU",
+  "invoice_number": "VD-B-2026-0004",
+  "invoice_date": "09/11/2026",
+  "place_of_supply": "35-Anadaman and Nicobar Islands",
+  "line_items": [
+    {
+      "description": "Steel Flange DN50 #1",
+      "qty": "14",
+      "unit_price": "1245.00",
+      "tax_rate": "18",
+      "amount": "17430.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #2",
+      "qty": "8",
+      "unit_price": "333.00",
+      "tax_rate": "28",
+      "amount": "2664.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #3",
+      "qty": "3",
+      "unit_price": "146.00",
+      "tax_rate": "0",
+      "amount": "438.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #4",
+      "qty": "6",
+      "unit_price": "1443.50",
+      "tax_rate": "18",
+      "amount": "8661.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #5",
+      "qty": "3",
+      "unit_price": "838.00",
+      "tax_rate": "18",
+      "amount": "2514.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #6",
+      "qty": "15",
+      "unit_price": "1133.50",
+      "tax_rate": "12",
+      "amount": "17002.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #7",
+      "qty": "1",
+      "unit_price": "1443.00",
+      "tax_rate": "0",
+      "amount": "1443.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #8",
+      "qty": "18",
+      "unit_price": "596.00",
+      "tax_rate": "12",
+      "amount": "10728.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #9",
+      "qty": "10",
+      "unit_price": "940.00",
+      "tax_rate": "5",
+      "amount": "9400.00"
+    },
+    {
+      "description": "Annual Support Retainer #10",
+      "qty": "1",
+      "unit_price": "589.00",
+      "tax_rate": "28",
+      "amount": "589.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "70869.50",
+  "cgst": "4928.70",
+  "sgst": "4928.70",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "80726.90",
+  "words_line": null,
+  "has_qr": true,
+  "template": "B",
+  "split": "dev",
+  "seed": 4
+}

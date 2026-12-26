@@ -1,0 +1,66 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "14QSDCO8255H1ZW",
+  "buyer_gstin": "16TBXCZ8544J1ZO",
+  "invoice_number": "VD-A-2026-0033",
+  "invoice_date": "2026-11-17",
+  "place_of_supply": "16-Tripura",
+  "line_items": [
+    {
+      "description": "PVC Conduit Pipe 25mm #1",
+      "qty": "5",
+      "unit_price": "1270.50",
+      "tax_rate": "0",
+      "amount": "6352.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #2",
+      "qty": "5",
+      "unit_price": "316.00",
+      "tax_rate": "28",
+      "amount": "1580.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #3",
+      "qty": "6",
+      "unit_price": "275.00",
+      "tax_rate": "0",
+      "amount": "1650.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #4",
+      "qty": "1",
+      "unit_price": "783.50",
+      "tax_rate": "5",
+      "amount": "783.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #5",
+      "qty": "11",
+      "unit_price": "82.00",
+      "tax_rate": "5",
+      "amount": "902.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #6",
+      "qty": "2",
+      "unit_price": "309.50",
+      "tax_rate": "18",
+      "amount": "619.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "11887.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "638.10",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "12525.10",
+  "words_line": null,
+  "has_qr": false,
+  "template": "A",
+  "split": "dev",
+  "seed": 33
+}

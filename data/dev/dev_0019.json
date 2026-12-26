@@ -1,0 +1,52 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "18WIRCA8465G1Z0",
+  "buyer_gstin": "18CHXCN8005R1ZX",
+  "invoice_number": "VD-A-2026-0019",
+  "invoice_date": "2026-10-17",
+  "place_of_supply": "18-Assam",
+  "line_items": [
+    {
+      "description": "LED High-Bay Luminaire #1",
+      "qty": "3",
+      "unit_price": "621.00",
+      "tax_rate": "18",
+      "amount": "1863.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #2",
+      "qty": "15",
+      "unit_price": "1217.00",
+      "tax_rate": "28",
+      "amount": "18255.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #3",
+      "qty": "13",
+      "unit_price": "738.50",
+      "tax_rate": "0",
+      "amount": "9600.50"
+    },
+    {
+      "description": "LED High-Bay Luminaire #4",
+      "qty": "11",
+      "unit_price": "422.00",
+      "tax_rate": "18",
+      "amount": "4642.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "34360.50",
+  "cgst": "3141.15",
+  "sgst": "3141.15",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "40642.80",
+  "words_line": null,
+  "has_qr": false,
+  "template": "A",
+  "split": "dev",
+  "seed": 19
+}

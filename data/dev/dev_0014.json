@@ -1,0 +1,101 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "05OCWCJ3842I1ZM",
+  "buyer_gstin": "05KKRCC2268E1ZS",
+  "invoice_number": "VD-B-2026-0014",
+  "invoice_date": "24/08/2026",
+  "place_of_supply": "05-Uttarakhand",
+  "line_items": [
+    {
+      "description": "Thermal Paste Tube 50g #1",
+      "qty": "19",
+      "unit_price": "448.00",
+      "tax_rate": "18",
+      "amount": "8512.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #2",
+      "qty": "13",
+      "unit_price": "549.50",
+      "tax_rate": "5",
+      "amount": "7143.50"
+    },
+    {
+      "description": "LED High-Bay Luminaire #3",
+      "qty": "1",
+      "unit_price": "268.00",
+      "tax_rate": "18",
+      "amount": "268.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #4",
+      "qty": "6",
+      "unit_price": "1475.00",
+      "tax_rate": "28",
+      "amount": "8850.00"
+    },
+    {
+      "description": "CNC Bearing Block #5",
+      "qty": "2",
+      "unit_price": "1191.50",
+      "tax_rate": "5",
+      "amount": "2383.00"
+    },
+    {
+      "description": "Annual Support Retainer #6",
+      "qty": "4",
+      "unit_price": "984.50",
+      "tax_rate": "5",
+      "amount": "3938.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #7",
+      "qty": "15",
+      "unit_price": "1417.00",
+      "tax_rate": "28",
+      "amount": "21255.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #8",
+      "qty": "20",
+      "unit_price": "699.50",
+      "tax_rate": "18",
+      "amount": "13990.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #9",
+      "qty": "17",
+      "unit_price": "923.50",
+      "tax_rate": "28",
+      "amount": "15699.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #10",
+      "qty": "6",
+      "unit_price": "1022.00",
+      "tax_rate": "18",
+      "amount": "6132.00"
+    },
+    {
+      "description": "Annual Support Retainer #11",
+      "qty": "8",
+      "unit_price": "1355.50",
+      "tax_rate": "12",
+      "amount": "10844.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "99015.00",
+  "cgst": "10001.06",
+  "sgst": "10001.06",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "119017.13",
+  "words_line": null,
+  "has_qr": false,
+  "template": "B",
+  "split": "dev",
+  "seed": 14
+}

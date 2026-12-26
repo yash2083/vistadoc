@@ -1,0 +1,80 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "02MNXCD5121N1ZA",
+  "buyer_gstin": "02KVICL2501V1ZT",
+  "invoice_number": "VD-B-2026-0034",
+  "invoice_date": "10/08/2026",
+  "place_of_supply": "02-Himachal Pradesh",
+  "line_items": [
+    {
+      "description": "Thermal Paste Tube 50g #1",
+      "qty": "13",
+      "unit_price": "923.00",
+      "tax_rate": "0",
+      "amount": "11999.00"
+    },
+    {
+      "description": "Steel Flange DN50 #2",
+      "qty": "15",
+      "unit_price": "200.50",
+      "tax_rate": "0",
+      "amount": "3007.50"
+    },
+    {
+      "description": "Hydraulic Pump Seal #3",
+      "qty": "20",
+      "unit_price": "353.50",
+      "tax_rate": "0",
+      "amount": "7070.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #4",
+      "qty": "9",
+      "unit_price": "1328.50",
+      "tax_rate": "28",
+      "amount": "11956.50"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #5",
+      "qty": "11",
+      "unit_price": "830.00",
+      "tax_rate": "28",
+      "amount": "9130.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #6",
+      "qty": "10",
+      "unit_price": "979.00",
+      "tax_rate": "28",
+      "amount": "9790.00"
+    },
+    {
+      "description": "Freight & Packing Service #7",
+      "qty": "14",
+      "unit_price": "253.00",
+      "tax_rate": "0",
+      "amount": "3542.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #8",
+      "qty": "18",
+      "unit_price": "490.00",
+      "tax_rate": "18",
+      "amount": "8820.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "65315.00",
+  "cgst": "5116.51",
+  "sgst": "5116.51",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "75548.02",
+  "words_line": "Rupees Seventy-Five Thousand Five Hundred And Forty-Eight And Two Paise Only",
+  "has_qr": false,
+  "template": "B",
+  "split": "dev",
+  "seed": 34
+}

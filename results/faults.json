@@ -1,0 +1,76 @@
+{
+  "total_digit": {
+    "n": 40,
+    "caught": 40,
+    "by_reason": {
+      "K4": 28,
+      "K4,K8": 12
+    }
+  },
+  "total_transposed": {
+    "n": 40,
+    "caught": 40,
+    "by_reason": {
+      "K4": 28,
+      "K4,K8": 12
+    }
+  },
+  "subtotal_as_total": {
+    "n": 39,
+    "caught": 39,
+    "by_reason": {
+      "K4": 27,
+      "K4,K8": 12
+    }
+  },
+  "line_digit": {
+    "n": 40,
+    "caught": 40,
+    "by_reason": {
+      "K1.0,K2,K3": 30,
+      "K1.0,K2": 10
+    }
+  },
+  "row_swap": {
+    "n": 36,
+    "caught": 36,
+    "by_reason": {
+      "K1.0,K3": 28,
+      "K1.0": 8
+    }
+  },
+  "consistent_tamper": {
+    "n": 40,
+    "caught": 12,
+    "by_reason": {
+      "K8": 12
+    }
+  },
+  "gstin_char": {
+    "n": 40,
+    "caught": 40,
+    "by_reason": {
+      "K6.seller_gstin": 40
+    }
+  },
+  "valid_wrong_gstin": {
+    "n": 40,
+    "caught": 0,
+    "by_reason": {}
+  },
+  "invoice_no": {
+    "n": 40,
+    "caught": 40,
+    "by_reason": {
+      "AGREED": 40
+    }
+  },
+  "date_changed": {
+    "n": 40,
+    "caught": 40,
+    "by_reason": {
+      "AGREED": 38,
+      "K9": 2
+    }
+  }
+}

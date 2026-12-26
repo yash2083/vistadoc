@@ -1,0 +1,59 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "32JKDCA8150X1Z8",
+  "buyer_gstin": "27NFECM8726W1ZP",
+  "invoice_number": "VD-A-2026-0037",
+  "invoice_date": "2026-10-24",
+  "place_of_supply": "27-Maharashtra",
+  "line_items": [
+    {
+      "description": "Steel Flange DN50 #1",
+      "qty": "7",
+      "unit_price": "1099.00",
+      "tax_rate": "0",
+      "amount": "7693.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #2",
+      "qty": "14",
+      "unit_price": "277.00",
+      "tax_rate": "12",
+      "amount": "3878.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #3",
+      "qty": "19",
+      "unit_price": "1046.50",
+      "tax_rate": "28",
+      "amount": "19883.50"
+    },
+    {
+      "description": "Control Relay 24VDC #4",
+      "qty": "10",
+      "unit_price": "143.00",
+      "tax_rate": "5",
+      "amount": "1430.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #5",
+      "qty": "20",
+      "unit_price": "162.00",
+      "tax_rate": "0",
+      "amount": "3240.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "36124.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "6104.24",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "42228.74",
+  "words_line": null,
+  "has_qr": false,
+  "template": "A",
+  "split": "dev",
+  "seed": 37
+}

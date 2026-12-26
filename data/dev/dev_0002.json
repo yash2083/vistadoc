@@ -1,0 +1,38 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "14CRJCU5926S1ZH",
+  "buyer_gstin": "23GWCCB3734Y1ZO",
+  "invoice_number": "VD-B-2026-0002",
+  "invoice_date": "26/11/2026",
+  "place_of_supply": "23-Madhya Pradesh",
+  "line_items": [
+    {
+      "description": "Steel Flange DN50 #1",
+      "qty": "3",
+      "unit_price": "828.00",
+      "tax_rate": "0",
+      "amount": "2484.00"
+    },
+    {
+      "description": "Annual Support Retainer #2",
+      "qty": "12",
+      "unit_price": "1286.00",
+      "tax_rate": "12",
+      "amount": "15432.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "17916.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1851.84",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "19767.84",
+  "words_line": null,
+  "has_qr": false,
+  "template": "B",
+  "split": "dev",
+  "seed": 2
+}

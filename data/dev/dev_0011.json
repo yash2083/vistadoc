@@ -1,0 +1,52 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "27LJZCH3653A1ZJ",
+  "buyer_gstin": "10VGMCK4565C1ZW",
+  "invoice_number": "VD-A-2026-0011",
+  "invoice_date": "2026-10-02",
+  "place_of_supply": "10-Bihar",
+  "line_items": [
+    {
+      "description": "Industrial Valve Assembly #1",
+      "qty": "6",
+      "unit_price": "412.50",
+      "tax_rate": "18",
+      "amount": "2475.00"
+    },
+    {
+      "description": "Annual Support Retainer #2",
+      "qty": "6",
+      "unit_price": "730.00",
+      "tax_rate": "18",
+      "amount": "4380.00"
+    },
+    {
+      "description": "Annual Support Retainer #3",
+      "qty": "8",
+      "unit_price": "596.00",
+      "tax_rate": "5",
+      "amount": "4768.00"
+    },
+    {
+      "description": "Freight & Packing Service #4",
+      "qty": "4",
+      "unit_price": "833.00",
+      "tax_rate": "0",
+      "amount": "3332.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "14955.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1472.30",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "16427.30",
+  "words_line": "Rupees Sixteen Thousand Four Hundred And Twenty-Seven And Thirty Paise Only",
+  "has_qr": false,
+  "template": "A",
+  "split": "dev",
+  "seed": 11
+}

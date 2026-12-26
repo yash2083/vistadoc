@@ -1,0 +1,9 @@
+python-stdnum
+pyjwt
+cryptography
+zxing-cpp
+pillow
+qrcode[pil]
+num2words
+pymupdf
+pytest

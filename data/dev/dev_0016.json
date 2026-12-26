@@ -1,0 +1,80 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "35YNICC7706A1ZL",
+  "buyer_gstin": "15XRBCL3674U1Z6",
+  "invoice_number": "VD-B-2026-0016",
+  "invoice_date": "21/10/2026",
+  "place_of_supply": "15-Mizoram",
+  "line_items": [
+    {
+      "description": "Thermal Paste Tube 50g #1",
+      "qty": "8",
+      "unit_price": "608.50",
+      "tax_rate": "18",
+      "amount": "4868.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #2",
+      "qty": "1",
+      "unit_price": "846.00",
+      "tax_rate": "12",
+      "amount": "846.00"
+    },
+    {
+      "description": "CNC Bearing Block #3",
+      "qty": "13",
+      "unit_price": "388.00",
+      "tax_rate": "18",
+      "amount": "5044.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #4",
+      "qty": "5",
+      "unit_price": "1324.00",
+      "tax_rate": "28",
+      "amount": "6620.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #5",
+      "qty": "13",
+      "unit_price": "1262.00",
+      "tax_rate": "28",
+      "amount": "16406.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #6",
+      "qty": "1",
+      "unit_price": "221.50",
+      "tax_rate": "18",
+      "amount": "221.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #7",
+      "qty": "15",
+      "unit_price": "422.00",
+      "tax_rate": "0",
+      "amount": "6330.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #8",
+      "qty": "13",
+      "unit_price": "720.00",
+      "tax_rate": "5",
+      "amount": "9360.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "49695.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "8840.83",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "58536.33",
+  "words_line": "Rupees Fifty-Eight Thousand Five Hundred And Thirty-Six And Thirty-Three Paise Only",
+  "has_qr": false,
+  "template": "B",
+  "split": "dev",
+  "seed": 16
+}

@@ -1,0 +1,94 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "02QLTCY8168U1ZU",
+  "buyer_gstin": "19OYBCG4376R1Z3",
+  "invoice_number": "VD-B-2026-0024",
+  "invoice_date": "12/08/2026",
+  "place_of_supply": "19-West Bengal",
+  "line_items": [
+    {
+      "description": "Circuit Breaker MCB 32A #1",
+      "qty": "2",
+      "unit_price": "408.50",
+      "tax_rate": "18",
+      "amount": "817.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #2",
+      "qty": "15",
+      "unit_price": "619.50",
+      "tax_rate": "5",
+      "amount": "9292.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #3",
+      "qty": "14",
+      "unit_price": "1350.00",
+      "tax_rate": "18",
+      "amount": "18900.00"
+    },
+    {
+      "description": "Steel Flange DN50 #4",
+      "qty": "16",
+      "unit_price": "762.50",
+      "tax_rate": "18",
+      "amount": "12200.00"
+    },
+    {
+      "description": "Freight & Packing Service #5",
+      "qty": "11",
+      "unit_price": "1422.00",
+      "tax_rate": "0",
+      "amount": "15642.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #6",
+      "qty": "6",
+      "unit_price": "725.00",
+      "tax_rate": "18",
+      "amount": "4350.00"
+    },
+    {
+      "description": "Freight & Packing Service #7",
+      "qty": "16",
+      "unit_price": "640.00",
+      "tax_rate": "18",
+      "amount": "10240.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #8",
+      "qty": "18",
+      "unit_price": "125.00",
+      "tax_rate": "18",
+      "amount": "2250.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #9",
+      "qty": "11",
+      "unit_price": "566.50",
+      "tax_rate": "12",
+      "amount": "6231.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #10",
+      "qty": "13",
+      "unit_price": "1103.50",
+      "tax_rate": "0",
+      "amount": "14345.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "94268.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "9988.67",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "104257.17",
+  "words_line": null,
+  "has_qr": false,
+  "template": "B",
+  "split": "dev",
+  "seed": 24
+}

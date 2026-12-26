@@ -1,0 +1,101 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "13VUUCD0994M1ZA",
+  "buyer_gstin": "27XKZCD4074G1ZW",
+  "invoice_number": "VD-B-2026-0006",
+  "invoice_date": "08/10/2026",
+  "place_of_supply": "27-Maharashtra",
+  "line_items": [
+    {
+      "description": "Thermal Paste Tube 50g #1",
+      "qty": "12",
+      "unit_price": "947.00",
+      "tax_rate": "28",
+      "amount": "11364.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #2",
+      "qty": "4",
+      "unit_price": "557.50",
+      "tax_rate": "5",
+      "amount": "2230.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #3",
+      "qty": "11",
+      "unit_price": "93.00",
+      "tax_rate": "28",
+      "amount": "1023.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #4",
+      "qty": "8",
+      "unit_price": "1255.00",
+      "tax_rate": "5",
+      "amount": "10040.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #5",
+      "qty": "3",
+      "unit_price": "1499.50",
+      "tax_rate": "0",
+      "amount": "4498.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #6",
+      "qty": "3",
+      "unit_price": "114.00",
+      "tax_rate": "12",
+      "amount": "342.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #7",
+      "qty": "17",
+      "unit_price": "537.00",
+      "tax_rate": "12",
+      "amount": "9129.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #8",
+      "qty": "16",
+      "unit_price": "488.50",
+      "tax_rate": "28",
+      "amount": "7816.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #9",
+      "qty": "19",
+      "unit_price": "1230.00",
+      "tax_rate": "18",
+      "amount": "23370.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #10",
+      "qty": "16",
+      "unit_price": "883.50",
+      "tax_rate": "5",
+      "amount": "14136.00"
+    },
+    {
+      "description": "Steel Flange DN50 #11",
+      "qty": "4",
+      "unit_price": "1399.50",
+      "tax_rate": "18",
+      "amount": "5598.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "89546.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "13327.90",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "102874.40",
+  "words_line": "Rupees One Lakh Two Thousand Eight Hundred And Seventy-Four And Forty Paise Only",
+  "has_qr": false,
+  "template": "B",
+  "split": "dev",
+  "seed": 6
+}

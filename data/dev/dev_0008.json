@@ -1,0 +1,80 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "04YCACO9225D1Z1",
+  "buyer_gstin": "04CRGCQ4346E1ZM",
+  "invoice_number": "VD-B-2026-0008",
+  "invoice_date": "15/11/2026",
+  "place_of_supply": "04-Chandigarh",
+  "line_items": [
+    {
+      "description": "Industrial Valve Assembly #1",
+      "qty": "17",
+      "unit_price": "1137.50",
+      "tax_rate": "5",
+      "amount": "19337.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #2",
+      "qty": "17",
+      "unit_price": "214.00",
+      "tax_rate": "5",
+      "amount": "3638.00"
+    },
+    {
+      "description": "Control Relay 24VDC #3",
+      "qty": "20",
+      "unit_price": "189.00",
+      "tax_rate": "5",
+      "amount": "3780.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #4",
+      "qty": "4",
+      "unit_price": "1216.50",
+      "tax_rate": "5",
+      "amount": "4866.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #5",
+      "qty": "20",
+      "unit_price": "131.00",
+      "tax_rate": "28",
+      "amount": "2620.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #6",
+      "qty": "14",
+      "unit_price": "1396.00",
+      "tax_rate": "28",
+      "amount": "19544.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #7",
+      "qty": "17",
+      "unit_price": "697.50",
+      "tax_rate": "12",
+      "amount": "11857.50"
+    },
+    {
+      "description": "Control Relay 24VDC #8",
+      "qty": "11",
+      "unit_price": "538.50",
+      "tax_rate": "12",
+      "amount": "5923.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "71566.50",
+  "cgst": "4960.36",
+  "sgst": "4960.36",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "81487.22",
+  "words_line": null,
+  "has_qr": true,
+  "template": "B",
+  "split": "dev",
+  "seed": 8
+}

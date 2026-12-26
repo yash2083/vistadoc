@@ -1,0 +1,80 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "35BZKCH2064Z1Z5",
+  "buyer_gstin": "35SGCCY9081G1Z6",
+  "invoice_number": "VD-B-2026-0032",
+  "invoice_date": "08/09/2026",
+  "place_of_supply": "35-Anadaman and Nicobar Islands",
+  "line_items": [
+    {
+      "description": "Control Relay 24VDC #1",
+      "qty": "12",
+      "unit_price": "1423.00",
+      "tax_rate": "28",
+      "amount": "17076.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #2",
+      "qty": "19",
+      "unit_price": "366.00",
+      "tax_rate": "18",
+      "amount": "6954.00"
+    },
+    {
+      "description": "Control Relay 24VDC #3",
+      "qty": "4",
+      "unit_price": "1052.00",
+      "tax_rate": "28",
+      "amount": "4208.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #4",
+      "qty": "9",
+      "unit_price": "117.00",
+      "tax_rate": "12",
+      "amount": "1053.00"
+    },
+    {
+      "description": "Freight & Packing Service #5",
+      "qty": "15",
+      "unit_price": "960.50",
+      "tax_rate": "5",
+      "amount": "14407.50"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #6",
+      "qty": "12",
+      "unit_price": "253.00",
+      "tax_rate": "12",
+      "amount": "3036.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #7",
+      "qty": "12",
+      "unit_price": "174.00",
+      "tax_rate": "18",
+      "amount": "2088.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #8",
+      "qty": "7",
+      "unit_price": "300.00",
+      "tax_rate": "18",
+      "amount": "2100.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "50922.50",
+  "cgst": "4588.07",
+  "sgst": "4588.07",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "60098.64",
+  "words_line": "Rupees Sixty Thousand And Ninety-Eight And Sixty-Four Paise Only",
+  "has_qr": false,
+  "template": "B",
+  "split": "dev",
+  "seed": 32
+}

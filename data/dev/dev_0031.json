@@ -1,0 +1,31 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "07WJUCN1912E1ZB",
+  "buyer_gstin": "32BBJCP1903D1ZW",
+  "invoice_number": "VD-A-2026-0031",
+  "invoice_date": "2026-09-14",
+  "place_of_supply": "32-Kerala",
+  "line_items": [
+    {
+      "description": "CNC Bearing Block #1",
+      "qty": "20",
+      "unit_price": "1199.50",
+      "tax_rate": "12",
+      "amount": "23990.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "23990.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2878.80",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "26868.80",
+  "words_line": "Rupees Twenty-Six Thousand Eight Hundred And Sixty-Eight And Eighty Paise Only",
+  "has_qr": true,
+  "template": "A",
+  "split": "dev",
+  "seed": 31
+}

@@ -1,0 +1,80 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "03AIRCD7452L1ZQ",
+  "buyer_gstin": "03VXVCI9578M1ZL",
+  "invoice_number": "VD-B-2026-0030",
+  "invoice_date": "21/08/2026",
+  "place_of_supply": "03-Punjab",
+  "line_items": [
+    {
+      "description": "Ethernet Cat6 Patch 5m #1",
+      "qty": "2",
+      "unit_price": "1236.50",
+      "tax_rate": "12",
+      "amount": "2473.00"
+    },
+    {
+      "description": "Steel Flange DN50 #2",
+      "qty": "5",
+      "unit_price": "234.50",
+      "tax_rate": "12",
+      "amount": "1172.50"
+    },
+    {
+      "description": "Hydraulic Pump Seal #3",
+      "qty": "14",
+      "unit_price": "409.50",
+      "tax_rate": "5",
+      "amount": "5733.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #4",
+      "qty": "18",
+      "unit_price": "799.00",
+      "tax_rate": "28",
+      "amount": "14382.00"
+    },
+    {
+      "description": "CNC Bearing Block #5",
+      "qty": "9",
+      "unit_price": "386.50",
+      "tax_rate": "12",
+      "amount": "3478.50"
+    },
+    {
+      "description": "Annual Support Retainer #6",
+      "qty": "16",
+      "unit_price": "654.00",
+      "tax_rate": "12",
+      "amount": "10464.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #7",
+      "qty": "4",
+      "unit_price": "1009.00",
+      "tax_rate": "0",
+      "amount": "4036.00"
+    },
+    {
+      "description": "Freight & Packing Service #8",
+      "qty": "8",
+      "unit_price": "1435.00",
+      "tax_rate": "18",
+      "amount": "11480.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "53219.00",
+  "cgst": "4245.28",
+  "sgst": "4245.28",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "61709.57",
+  "words_line": null,
+  "has_qr": true,
+  "template": "B",
+  "split": "dev",
+  "seed": 30
+}

@@ -1,0 +1,45 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "22BJLCZ0654L1ZH",
+  "buyer_gstin": "17GVHCV1685L1ZE",
+  "invoice_number": "VD-B-2026-0010",
+  "invoice_date": "15/10/2026",
+  "place_of_supply": "17-Meghalaya",
+  "line_items": [
+    {
+      "description": "Circuit Breaker MCB 32A #1",
+      "qty": "15",
+      "unit_price": "1179.50",
+      "tax_rate": "18",
+      "amount": "17692.50"
+    },
+    {
+      "description": "CNC Bearing Block #2",
+      "qty": "1",
+      "unit_price": "279.00",
+      "tax_rate": "0",
+      "amount": "279.00"
+    },
+    {
+      "description": "Freight & Packing Service #3",
+      "qty": "5",
+      "unit_price": "1167.00",
+      "tax_rate": "0",
+      "amount": "5835.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "23806.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "3184.65",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "26991.15",
+  "words_line": null,
+  "has_qr": true,
+  "template": "B",
+  "split": "dev",
+  "seed": 10
+}

@@ -1,0 +1,59 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "08OSICZ0107Y1Z1",
+  "buyer_gstin": "08ZFWCN5575I1ZL",
+  "invoice_number": "VD-A-2026-0001",
+  "invoice_date": "2026-09-01",
+  "place_of_supply": "08-Rajasthan",
+  "line_items": [
+    {
+      "description": "Ethernet Cat6 Patch 5m #1",
+      "qty": "8",
+      "unit_price": "507.00",
+      "tax_rate": "5",
+      "amount": "4056.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #2",
+      "qty": "4",
+      "unit_price": "1435.50",
+      "tax_rate": "28",
+      "amount": "5742.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #3",
+      "qty": "19",
+      "unit_price": "914.00",
+      "tax_rate": "0",
+      "amount": "17366.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #4",
+      "qty": "3",
+      "unit_price": "497.50",
+      "tax_rate": "5",
+      "amount": "1492.50"
+    },
+    {
+      "description": "LED High-Bay Luminaire #5",
+      "qty": "20",
+      "unit_price": "104.00",
+      "tax_rate": "28",
+      "amount": "2080.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "30736.50",
+  "cgst": "1233.79",
+  "sgst": "1233.79",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "33204.09",
+  "words_line": null,
+  "has_qr": false,
+  "template": "A",
+  "split": "dev",
+  "seed": 1
+}

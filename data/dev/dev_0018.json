@@ -1,0 +1,59 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "16NFXCQ4426T1ZM",
+  "buyer_gstin": "16ZRYCP7617N1ZQ",
+  "invoice_number": "VD-B-2026-0018",
+  "invoice_date": "11/09/2026",
+  "place_of_supply": "16-Tripura",
+  "line_items": [
+    {
+      "description": "Annual Support Retainer #1",
+      "qty": "20",
+      "unit_price": "297.50",
+      "tax_rate": "28",
+      "amount": "5950.00"
+    },
+    {
+      "description": "Control Relay 24VDC #2",
+      "qty": "2",
+      "unit_price": "761.00",
+      "tax_rate": "28",
+      "amount": "1522.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #3",
+      "qty": "12",
+      "unit_price": "191.00",
+      "tax_rate": "28",
+      "amount": "2292.00"
+    },
+    {
+      "description": "Freight & Packing Service #4",
+      "qty": "11",
+      "unit_price": "75.50",
+      "tax_rate": "18",
+      "amount": "830.50"
+    },
+    {
+      "description": "Steel Flange DN50 #5",
+      "qty": "16",
+      "unit_price": "266.00",
+      "tax_rate": "18",
+      "amount": "4256.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "14850.50",
+  "cgst": "1824.74",
+  "sgst": "1824.74",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "18499.99",
+  "words_line": null,
+  "has_qr": false,
+  "template": "B",
+  "split": "dev",
+  "seed": 18
+}

@@ -1,0 +1,101 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "32JWJCW7439C1ZT",
+  "buyer_gstin": "32VHICZ9664V1Z0",
+  "invoice_number": "VD-B-2026-0022",
+  "invoice_date": "04/09/2026",
+  "place_of_supply": "32-Kerala",
+  "line_items": [
+    {
+      "description": "Annual Support Retainer #1",
+      "qty": "2",
+      "unit_price": "360.50",
+      "tax_rate": "5",
+      "amount": "721.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #2",
+      "qty": "19",
+      "unit_price": "672.00",
+      "tax_rate": "0",
+      "amount": "12768.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #3",
+      "qty": "4",
+      "unit_price": "1192.50",
+      "tax_rate": "18",
+      "amount": "4770.00"
+    },
+    {
+      "description": "Annual Support Retainer #4",
+      "qty": "20",
+      "unit_price": "1316.50",
+      "tax_rate": "5",
+      "amount": "26330.00"
+    },
+    {
+      "description": "CNC Bearing Block #5",
+      "qty": "17",
+      "unit_price": "829.00",
+      "tax_rate": "18",
+      "amount": "14093.00"
+    },
+    {
+      "description": "Control Relay 24VDC #6",
+      "qty": "15",
+      "unit_price": "658.50",
+      "tax_rate": "28",
+      "amount": "9877.50"
+    },
+    {
+      "description": "Industrial Valve Assembly #7",
+      "qty": "10",
+      "unit_price": "1214.50",
+      "tax_rate": "28",
+      "amount": "12145.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #8",
+      "qty": "20",
+      "unit_price": "253.00",
+      "tax_rate": "5",
+      "amount": "5060.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #9",
+      "qty": "7",
+      "unit_price": "591.50",
+      "tax_rate": "0",
+      "amount": "4140.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #10",
+      "qty": "8",
+      "unit_price": "405.50",
+      "tax_rate": "28",
+      "amount": "3244.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #11",
+      "qty": "6",
+      "unit_price": "55.00",
+      "tax_rate": "18",
+      "amount": "330.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "93479.00",
+  "cgst": "6067.45",
+  "sgst": "6067.45",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "105613.91",
+  "words_line": null,
+  "has_qr": true,
+  "template": "B",
+  "split": "dev",
+  "seed": 22
+}

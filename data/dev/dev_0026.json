@@ -1,0 +1,31 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "15PBECQ9670K1ZF",
+  "buyer_gstin": "28DODCQ7487A1ZC",
+  "invoice_number": "VD-B-2026-0026",
+  "invoice_date": "08/09/2026",
+  "place_of_supply": "28-Andhra Pradesh",
+  "line_items": [
+    {
+      "description": "Control Relay 24VDC #1",
+      "qty": "11",
+      "unit_price": "1018.50",
+      "tax_rate": "18",
+      "amount": "11203.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "11203.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2016.63",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "13220.13",
+  "words_line": null,
+  "has_qr": false,
+  "template": "B",
+  "split": "dev",
+  "seed": 26
+}

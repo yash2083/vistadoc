@@ -1,0 +1,101 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "33TCBCE2580Y1ZB",
+  "buyer_gstin": "33TBVCC4459O1Z9",
+  "invoice_number": "VD-B-2026-0036",
+  "invoice_date": "11/11/2026",
+  "place_of_supply": "33-Tamil Nadu",
+  "line_items": [
+    {
+      "description": "Steel Flange DN50 #1",
+      "qty": "16",
+      "unit_price": "509.00",
+      "tax_rate": "0",
+      "amount": "8144.00"
+    },
+    {
+      "description": "Annual Support Retainer #2",
+      "qty": "18",
+      "unit_price": "802.50",
+      "tax_rate": "0",
+      "amount": "14445.00"
+    },
+    {
+      "description": "Annual Support Retainer #3",
+      "qty": "9",
+      "unit_price": "1225.50",
+      "tax_rate": "5",
+      "amount": "11029.50"
+    },
+    {
+      "description": "SS Fastener Kit M8 #4",
+      "qty": "14",
+      "unit_price": "1198.50",
+      "tax_rate": "28",
+      "amount": "16779.00"
+    },
+    {
+      "description": "CNC Bearing Block #5",
+      "qty": "18",
+      "unit_price": "103.50",
+      "tax_rate": "28",
+      "amount": "1863.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #6",
+      "qty": "9",
+      "unit_price": "109.00",
+      "tax_rate": "5",
+      "amount": "981.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #7",
+      "qty": "10",
+      "unit_price": "745.50",
+      "tax_rate": "12",
+      "amount": "7455.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #8",
+      "qty": "6",
+      "unit_price": "343.00",
+      "tax_rate": "28",
+      "amount": "2058.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #9",
+      "qty": "13",
+      "unit_price": "192.50",
+      "tax_rate": "5",
+      "amount": "2502.50"
+    },
+    {
+      "description": "LED High-Bay Luminaire #10",
+      "qty": "1",
+      "unit_price": "237.50",
+      "tax_rate": "28",
+      "amount": "237.50"
+    },
+    {
+      "description": "Steel Flange DN50 #11",
+      "qty": "13",
+      "unit_price": "909.50",
+      "tax_rate": "18",
+      "amount": "11823.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "77318.00",
+  "cgst": "4805.49",
+  "sgst": "4805.49",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "86928.99",
+  "words_line": "Rupees Eighty-Six Thousand Nine Hundred And Twenty-Eight And Ninety-Nine Paise Only",
+  "has_qr": false,
+  "template": "B",
+  "split": "dev",
+  "seed": 36
+}

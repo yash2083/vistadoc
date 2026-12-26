@@ -1,0 +1,38 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "05NLVCY6930X1ZT",
+  "buyer_gstin": "05BJTCJ5762D1ZR",
+  "invoice_number": "VD-A-2026-0035",
+  "invoice_date": "2026-09-17",
+  "place_of_supply": "05-Uttarakhand",
+  "line_items": [
+    {
+      "description": "Ethernet Cat6 Patch 5m #1",
+      "qty": "3",
+      "unit_price": "934.00",
+      "tax_rate": "0",
+      "amount": "2802.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #2",
+      "qty": "12",
+      "unit_price": "316.00",
+      "tax_rate": "28",
+      "amount": "3792.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "6594.00",
+  "cgst": "530.88",
+  "sgst": "530.88",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "7655.76",
+  "words_line": null,
+  "has_qr": false,
+  "template": "A",
+  "split": "dev",
+  "seed": 35
+}

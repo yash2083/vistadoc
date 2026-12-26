@@ -1,0 +1,80 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "28ZOJCV8956F1Z5",
+  "buyer_gstin": "07COLCS4902U1ZO",
+  "invoice_number": "VD-B-2026-0028",
+  "invoice_date": "11/09/2026",
+  "place_of_supply": "07-Delhi",
+  "line_items": [
+    {
+      "description": "CNC Bearing Block #1",
+      "qty": "6",
+      "unit_price": "1471.00",
+      "tax_rate": "12",
+      "amount": "8826.00"
+    },
+    {
+      "description": "Annual Support Retainer #2",
+      "qty": "1",
+      "unit_price": "144.00",
+      "tax_rate": "12",
+      "amount": "144.00"
+    },
+    {
+      "description": "Steel Flange DN50 #3",
+      "qty": "2",
+      "unit_price": "650.50",
+      "tax_rate": "12",
+      "amount": "1301.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #4",
+      "qty": "14",
+      "unit_price": "348.00",
+      "tax_rate": "5",
+      "amount": "4872.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #5",
+      "qty": "14",
+      "unit_price": "1209.00",
+      "tax_rate": "5",
+      "amount": "16926.00"
+    },
+    {
+      "description": "Freight & Packing Service #6",
+      "qty": "6",
+      "unit_price": "211.50",
+      "tax_rate": "28",
+      "amount": "1269.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #7",
+      "qty": "13",
+      "unit_price": "1319.00",
+      "tax_rate": "5",
+      "amount": "17147.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #8",
+      "qty": "19",
+      "unit_price": "343.00",
+      "tax_rate": "5",
+      "amount": "6517.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "57002.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "3860.94",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "60862.94",
+  "words_line": "Rupees Sixty Thousand Eight Hundred And Sixty-Two And Ninety-Four Paise Only",
+  "has_qr": true,
+  "template": "B",
+  "split": "dev",
+  "seed": 28
+}

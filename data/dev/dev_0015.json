@@ -1,0 +1,38 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "25WAYCS6233P1ZS",
+  "buyer_gstin": "14ALJCY6390N1ZX",
+  "invoice_number": "VD-A-2026-0015",
+  "invoice_date": "2026-08-17",
+  "place_of_supply": "14-Manipur",
+  "line_items": [
+    {
+      "description": "Circuit Breaker MCB 32A #1",
+      "qty": "14",
+      "unit_price": "884.50",
+      "tax_rate": "12",
+      "amount": "12383.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #2",
+      "qty": "15",
+      "unit_price": "901.50",
+      "tax_rate": "0",
+      "amount": "13522.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "25905.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1485.96",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "27391.46",
+  "words_line": "Rupees Twenty-Seven Thousand Three Hundred And Ninety-One And Forty-Six Paise Only",
+  "has_qr": false,
+  "template": "A",
+  "split": "dev",
+  "seed": 15
+}

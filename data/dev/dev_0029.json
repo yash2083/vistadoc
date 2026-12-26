@@ -1,0 +1,59 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "17TZLCH3116T1Z1",
+  "buyer_gstin": "17IVYCX2241U1ZP",
+  "invoice_number": "VD-A-2026-0029",
+  "invoice_date": "2026-08-08",
+  "place_of_supply": "17-Meghalaya",
+  "line_items": [
+    {
+      "description": "Copper Cable 2.5mm (Coil) #1",
+      "qty": "7",
+      "unit_price": "837.50",
+      "tax_rate": "18",
+      "amount": "5862.50"
+    },
+    {
+      "description": "Steel Flange DN50 #2",
+      "qty": "8",
+      "unit_price": "831.00",
+      "tax_rate": "28",
+      "amount": "6648.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #3",
+      "qty": "19",
+      "unit_price": "655.50",
+      "tax_rate": "12",
+      "amount": "12454.50"
+    },
+    {
+      "description": "SS Fastener Kit M8 #4",
+      "qty": "13",
+      "unit_price": "612.00",
+      "tax_rate": "0",
+      "amount": "7956.00"
+    },
+    {
+      "description": "Freight & Packing Service #5",
+      "qty": "2",
+      "unit_price": "1291.50",
+      "tax_rate": "18",
+      "amount": "2583.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "35504.00",
+  "cgst": "2438.08",
+  "sgst": "2438.08",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "40380.17",
+  "words_line": null,
+  "has_qr": false,
+  "template": "A",
+  "split": "dev",
+  "seed": 29
+}

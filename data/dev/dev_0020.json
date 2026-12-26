@@ -1,0 +1,80 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "31YQTCJ1648G1ZW",
+  "buyer_gstin": "33JHLCF4953A1Z8",
+  "invoice_number": "VD-B-2026-0020",
+  "invoice_date": "04/11/2026",
+  "place_of_supply": "33-Tamil Nadu",
+  "line_items": [
+    {
+      "description": "LED High-Bay Luminaire #1",
+      "qty": "1",
+      "unit_price": "240.50",
+      "tax_rate": "12",
+      "amount": "240.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #2",
+      "qty": "13",
+      "unit_price": "1466.50",
+      "tax_rate": "5",
+      "amount": "19064.50"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #3",
+      "qty": "19",
+      "unit_price": "805.50",
+      "tax_rate": "18",
+      "amount": "15304.50"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #4",
+      "qty": "17",
+      "unit_price": "754.00",
+      "tax_rate": "18",
+      "amount": "12818.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #5",
+      "qty": "18",
+      "unit_price": "727.00",
+      "tax_rate": "12",
+      "amount": "13086.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #6",
+      "qty": "15",
+      "unit_price": "604.50",
+      "tax_rate": "12",
+      "amount": "9067.50"
+    },
+    {
+      "description": "Steel Flange DN50 #7",
+      "qty": "8",
+      "unit_price": "297.00",
+      "tax_rate": "5",
+      "amount": "2376.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #8",
+      "qty": "4",
+      "unit_price": "1147.00",
+      "tax_rate": "5",
+      "amount": "4588.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "76545.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "9050.76",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "85595.76",
+  "words_line": null,
+  "has_qr": true,
+  "template": "B",
+  "split": "dev",
+  "seed": 20
+}

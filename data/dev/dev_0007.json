@@ -1,0 +1,73 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "35VWPCE3112J1ZU",
+  "buyer_gstin": "35GBSCX8884B1ZE",
+  "invoice_number": "VD-A-2026-0007",
+  "invoice_date": "2026-08-23",
+  "place_of_supply": "35-Anadaman and Nicobar Islands",
+  "line_items": [
+    {
+      "description": "LED High-Bay Luminaire #1",
+      "qty": "6",
+      "unit_price": "620.00",
+      "tax_rate": "18",
+      "amount": "3720.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #2",
+      "qty": "3",
+      "unit_price": "957.50",
+      "tax_rate": "28",
+      "amount": "2872.50"
+    },
+    {
+      "description": "Freight & Packing Service #3",
+      "qty": "2",
+      "unit_price": "1385.50",
+      "tax_rate": "28",
+      "amount": "2771.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #4",
+      "qty": "1",
+      "unit_price": "241.00",
+      "tax_rate": "5",
+      "amount": "241.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #5",
+      "qty": "14",
+      "unit_price": "1044.50",
+      "tax_rate": "18",
+      "amount": "14623.00"
+    },
+    {
+      "description": "Control Relay 24VDC #6",
+      "qty": "13",
+      "unit_price": "170.00",
+      "tax_rate": "5",
+      "amount": "2210.00"
+    },
+    {
+      "description": "CNC Bearing Block #7",
+      "qty": "1",
+      "unit_price": "849.50",
+      "tax_rate": "12",
+      "amount": "849.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "27287.00",
+  "cgst": "2553.20",
+  "sgst": "2553.20",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "32393.41",
+  "words_line": null,
+  "has_qr": true,
+  "template": "A",
+  "split": "dev",
+  "seed": 7
+}
