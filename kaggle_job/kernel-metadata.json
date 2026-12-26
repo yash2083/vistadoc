@@ -1,0 +1,14 @@
+{
+  "id": "antiakm/vista-doc-patram-1-5-smoke-test",
+  "title": "VISTA-Doc Patram 1.5 Smoke Test",
+  "code_file": "run_smoke.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": ["antiakm/vistadoc-code"],
+  "competition_sources": [],
+  "kernel_sources": []
+}
