@@ -2,19 +2,20 @@
 
 Source: pasted from HackerEarth / BharatGen hackathon page on 2026-12-27.
 
-- **Track 3:** Zero silent errors — "How do you make Patram's answers accurate enough to trust without a person checking each one?"
-- **Model:** `bharatgenai/Patram1.5-7B` (open weights, gated Hugging Face repo, Apache 2.0)
-- **Required output:** Public code repository returning each answer with a status: `accept`, `send for review`, or `abstain` (implemented as `action`: `"accept" | "review" | "abstain"` alongside `status`: `VERIFIED | AGREED | REVIEW | ABSTAIN`).
-- **Required evaluation:**
-  - Public benchmarks (planned: CORD-v2, CC BY 4.0) + own stress test set.
-  - Report accuracy among accepted answers (`accepted_accuracy`) against the share sent to a person (`review_share` / `1 - coverage`).
-  - One reproducible script printing results.
-  - Stress tests mentioned: blurred, skewed (`rotate`), photocopied (`photocopy`), handwritten (declared non-goal/limitation unless a public set is added), plus instructions hidden in documents (`injection`).
+- [x] **Track 3:** Zero silent errors — "How do you make Patram's answers accurate enough to trust without a person checking each one?"
+- [x] **Model:** `bharatgenai/Patram1.5-7B` at pinned revision `02bef1fe7f87ee19288aacca852a7314567e3d96` (open weights, gated Hugging Face repo, Apache 2.0)
+- [x] **Required output:** Public code repository returning each answer with `action`: `"accept" | "review" | "abstain"` alongside `status`: `VERIFIED | AGREED | REVIEW | ABSTAIN`.
+- [x] **Required evaluation:**
+  - [x] Public benchmark: **CORD-v2** (`naver-clova-ix/cord-v2`, CC BY 4.0, 100 test receipts, `results/cord_v2_eval.json`)
+  - [x] Own stress test suite: `test_clean` (60), `test_degraded` (60: blur, rotate, JPEG, contrast, photocopy, crop), `hard` (30), `qr_edited` (15), `injection` (15), `words_mismatch` (30)
+  - [x] Reports accuracy among accepted answers (`accepted_accuracy`) against review share (`review_share` / `1 - coverage`)
+  - [x] One reproducible offline script per split (`--cached`, 924 committed responses in `outputs/cache/`)
+  - [x] Stress tests covered: blurred, skewed (`rotate`), photocopied (`photocopy`), hidden instructions (`injection`); handwritten declared out of scope / limitation
+- [x] **Extras built:** Gradio interactive dashboard (`app.py`), MIT `LICENSE`, pinned `requirements.txt` & `requirements-gpu.txt`, verifier fault matrix (`results/faults_test.json`), localisation + targeted re-read negative result (`results/localisation.json`, `results/reread_eval.json`)
 - **Required deliverables:**
-  - Public repo (confirm clean clone runs in a private window)
-  - Video up to 3 minutes
-  - Write-up up to 2 pages showing failures
+  - [ ] Confirm public repo opens cleanly in an incognito window (https://github.com/yash2083/vistadoc)
+  - [ ] Record & upload video ≤ 3 minutes (script ready in `docs/video_script.md`)
+  - [x] Write-up ≤ 2 pages showing failures (`docs/writeup.md` — export to PDF if HackerEarth asks for PDF)
 - **Judging rubric (100 pts):** Evaluation quality 25 · Results 25 · Use of Patram 1.5 20 · Problem & impact 15 · Demo & documentation 15
-- **Winning criteria:** Most answers accepted, very few wrong ones among them, and a clearly measured trade-off.
-- **Data rule:** Synthetic, public, or explicitly permitted documents only. Never real Aadhaar, PAN, bank, or medical records.
+- **Data rule:** Synthetic (`SYNTHETIC SPECIMEN`) and public (`CORD-v2`, CC BY 4.0) documents only. Zero real Aadhaar, PAN, bank, or medical records.
 - **Still to confirm on HackerEarth:** exact submission deadline timestamp and team-size rules.

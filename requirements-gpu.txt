@@ -1,0 +1,9 @@
+# GPU inference stack used with bharatgenai/Patram1.5-7B@02bef1fe7f87ee19288aacca852a7314567e3d96
+-r requirements.txt
+torch==2.10.0
+torchvision==0.25.0
+transformers==4.57.6
+accelerate==1.16.0
+einops==0.8.2
+huggingface_hub==0.36.2
+pyarrow==27.0.0

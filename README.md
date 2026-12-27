@@ -132,6 +132,9 @@ python eval/faults.py   --data-dir data/test_clean --out results/faults_test.jso
 # External CORD-v2 test check (downloads single 234 MB shard, scores offline from cache)
 python data/prepare_cord.py
 python eval/evaluate_cord.py --cached --revision $REV --out results/cord_v2_eval.json
+# Optional: launch the interactive Gradio dashboard (100% offline, GPU-free)
+pip install -r requirements-ui.txt
+python app.py
 ```
 
 ### Live Patram 1.5 Inference (20 GB+ GPU required)
@@ -146,6 +149,9 @@ python eval/evaluate_cord.py --cached --revision $REV --out results/cord_v2_eval
 ## Repository Layout
 
 ```text
+app.py          # interactive Gradio dashboard (results, charts, dynamic proofs, docs)
+LICENSE         # MIT License
+requirements.txt / requirements-ui.txt / requirements-gpu.txt
 vista/          # reader, prompts (v2), normalise, qr, checks, localise, decide, pipeline
 data/           # generate.py, degrade.py, tamper.py, prepare_cord.py, FROZEN_SHA256.txt, dev/ + 6 frozen splits + cord_v2/ meta
 eval/           # evaluate.py, evaluate_cord.py, faults.py, metrics.py
@@ -183,3 +189,7 @@ We do **not** claim "zero errors", "first of its kind", or calibrated probabilit
 - [Prompt injection in image-rendered documents (arXiv:2611.24231)](https://arxiv.org/pdf/2611.24231)
 - [RBI Cheque CTS FAQ (courtesy vs legal amounts)](https://rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3878)
 - External real-receipt benchmark: [CORD-v2 (`naver-clova-ix/cord-v2`, CC BY 4.0)](https://huggingface.co/datasets/naver-clova-ix/cord-v2)
+
+## License
+
+Code in this repository is licensed under the [MIT License](LICENSE). Third-party benchmarks and model weights retain their own licenses (`bharatgenai/Patram1.5-7B`: Apache 2.0; `CORD-v2`: CC BY 4.0).
