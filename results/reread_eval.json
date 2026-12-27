@@ -1,0 +1,251 @@
+{
+  "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+  "summary": {
+    "pages_attempted": 21,
+    "accepted_by_constraints": 0,
+    "strictly_improved": 0,
+    "worsened": 0,
+    "new_live_calls": 28,
+    "job_sec": 46.01
+  },
+  "details": [
+    {
+      "split": "test_clean",
+      "doc": "test_0015",
+      "suspects": [
+        "line_items.4"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 4,
+      "after_errors": 4
+    },
+    {
+      "split": "test_clean",
+      "doc": "test_0019",
+      "suspects": [
+        "line_items.7",
+        "taxable_value"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 3,
+      "after_errors": 3
+    },
+    {
+      "split": "test_clean",
+      "doc": "test_0025",
+      "suspects": [
+        "taxable_value"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 2,
+      "after_errors": 2
+    },
+    {
+      "split": "test_clean",
+      "doc": "test_0035",
+      "suspects": [
+        "line_items.5"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 2,
+      "after_errors": 2
+    },
+    {
+      "split": "test_clean",
+      "doc": "test_0039",
+      "suspects": [
+        "taxable_value"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 1,
+      "after_errors": 1
+    },
+    {
+      "split": "test_clean",
+      "doc": "test_0043",
+      "suspects": [
+        "line_items.4"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 2,
+      "after_errors": 2
+    },
+    {
+      "split": "test_clean",
+      "doc": "test_0045",
+      "suspects": [
+        "line_items.3"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 3,
+      "after_errors": 3
+    },
+    {
+      "split": "test_clean",
+      "doc": "test_0051",
+      "suspects": [
+        "line_items.2"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 3,
+      "after_errors": 3
+    },
+    {
+      "split": "test_clean",
+      "doc": "test_0054",
+      "suspects": [
+        "taxable_value"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 3,
+      "after_errors": 3
+    },
+    {
+      "split": "test_clean",
+      "doc": "test_0055",
+      "suspects": [
+        "line_items.3"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 2,
+      "after_errors": 2
+    },
+    {
+      "split": "test_clean",
+      "doc": "test_0058",
+      "suspects": [
+        "line_items.5"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 3,
+      "after_errors": 3
+    },
+    {
+      "split": "test_clean",
+      "doc": "test_0059",
+      "suspects": [
+        "line_items.8"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 4,
+      "after_errors": 4
+    },
+    {
+      "split": "test_degraded",
+      "doc": "test_0016_contrast",
+      "suspects": [
+        "line_items.9"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 2,
+      "after_errors": 2
+    },
+    {
+      "split": "test_degraded",
+      "doc": "test_0019_blur",
+      "suspects": [
+        "line_items.7",
+        "taxable_value"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 2,
+      "after_errors": 2
+    },
+    {
+      "split": "test_degraded",
+      "doc": "test_0038_rotate",
+      "suspects": [
+        "line_items.2",
+        "line_items.7"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 2,
+      "after_errors": 2
+    },
+    {
+      "split": "test_degraded",
+      "doc": "test_0047_photocopy",
+      "suspects": [
+        "line_items.0",
+        "line_items.1"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 3,
+      "after_errors": 3
+    },
+    {
+      "split": "hard",
+      "doc": "hard_0008",
+      "suspects": [
+        "line_items.2",
+        "taxable_value"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 3,
+      "after_errors": 3
+    },
+    {
+      "split": "hard",
+      "doc": "hard_0013",
+      "suspects": [
+        "cgst"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 3,
+      "after_errors": 3
+    },
+    {
+      "split": "hard",
+      "doc": "hard_0020",
+      "suspects": [
+        "line_items.4",
+        "taxable_value"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 5,
+      "after_errors": 5
+    },
+    {
+      "split": "hard",
+      "doc": "hard_0021",
+      "suspects": [
+        "grand_total",
+        "line_items.2"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 4,
+      "after_errors": 4
+    },
+    {
+      "split": "hard",
+      "doc": "hard_0022",
+      "suspects": [
+        "line_items.2"
+      ],
+      "changes": [],
+      "accepted": false,
+      "before_errors": 2,
+      "after_errors": 2
+    }
+  ]
+}

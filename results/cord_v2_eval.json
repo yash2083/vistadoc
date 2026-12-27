@@ -1,0 +1,87 @@
+{
+  "dataset": "naver-clova-ix/cord-v2 (test, CC BY 4.0)",
+  "docs": 100,
+  "r1_parse_rate": 1.0,
+  "overall": {
+    "B0": {
+      "fields": 217,
+      "docs": 96,
+      "coverage": 1.0,
+      "review_share": 0.0,
+      "selective_risk": 0.12442396313364056,
+      "accepted_accuracy": 0.8755760368663594,
+      "silent_per_1000": 124.42396313364056,
+      "stp_rate": 1.0,
+      "bad_stp_rate": 0.13541666666666666,
+      "review_precision": null,
+      "silent_per_1000_ci95": [
+        73.5930735930736,
+        180.55555555555554
+      ]
+    },
+    "B1": {
+      "fields": 217,
+      "docs": 96,
+      "coverage": 0.967741935483871,
+      "review_share": 0.032258064516129004,
+      "selective_risk": 0.09523809523809523,
+      "accepted_accuracy": 0.9047619047619048,
+      "silent_per_1000": 92.16589861751152,
+      "stp_rate": 1.0,
+      "bad_stp_rate": 0.13541666666666666,
+      "review_precision": 1.0,
+      "silent_per_1000_ci95": [
+        50.0,
+        141.55251141552512
+      ]
+    },
+    "B2": {
+      "fields": 217,
+      "docs": 96,
+      "coverage": 0.8617511520737328,
+      "review_share": 0.13824884792626724,
+      "selective_risk": 0.0106951871657754,
+      "accepted_accuracy": 0.9893048128342246,
+      "silent_per_1000": 9.216589861751151,
+      "stp_rate": 0.875,
+      "bad_stp_rate": 0.023809523809523808,
+      "review_precision": 0.8333333333333334,
+      "silent_per_1000_ci95": [
+        0.0,
+        23.25581395348837
+      ]
+    },
+    "B3": {
+      "fields": 217,
+      "docs": 96,
+      "coverage": 0.6866359447004609,
+      "review_share": 0.31336405529953915,
+      "selective_risk": 0.006711409395973154,
+      "accepted_accuracy": 0.9932885906040269,
+      "silent_per_1000": 4.608294930875576,
+      "stp_rate": 0.7395833333333334,
+      "bad_stp_rate": 0.014084507042253521,
+      "review_precision": 0.38235294117647056,
+      "silent_per_1000_ci95": [
+        0.0,
+        14.423076923076923
+      ]
+    },
+    "V-strict": {
+      "fields": 217,
+      "docs": 96,
+      "coverage": 0.6866359447004609,
+      "review_share": 0.31336405529953915,
+      "selective_risk": 0.006711409395973154,
+      "accepted_accuracy": 0.9932885906040269,
+      "silent_per_1000": 4.608294930875576,
+      "stp_rate": 0.7395833333333334,
+      "bad_stp_rate": 0.014084507042253521,
+      "review_precision": 0.38235294117647056,
+      "silent_per_1000_ci95": [
+        0.0,
+        14.423076923076923
+      ]
+    }
+  }
+}

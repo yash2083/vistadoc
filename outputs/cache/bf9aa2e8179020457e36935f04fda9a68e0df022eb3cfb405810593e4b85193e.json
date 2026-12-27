@@ -1,0 +1,1 @@
+{"prompt": "Look closely at the printed invoice and read ONLY the field 'line_items.7'. Copy the value exactly as printed. Do not calculate or guess. Return JSON only: {\"line_items.7\": <value or null>}.", "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96", "answer": "\"961.50\""}

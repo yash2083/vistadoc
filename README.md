@@ -44,7 +44,7 @@ image / PDF
 
 - **No bounding boxes, no training, and no second model** at runtime.
 - **3 calls per page** (up to 5 with targeted suspect re-reads); `R1` parse rate was **100.0%** across all 220 evaluated pages.
-- **OS-independent content-addressed caching** (`outputs/cache/`, 696 saved responses): `R3` hashes source image bytes + `"scale=0.85"` rather than re-encoded temp PNG bytes, reproducing Linux Modal results **byte-for-byte on macOS**.
+- **OS-independent content-addressed caching** (`outputs/cache/`, 924 saved responses): `R3` hashes source image bytes + `"scale=0.85"` rather than re-encoded temp PNG bytes, reproducing Linux Modal results **byte-for-byte on macOS**.
 
 ---
 
@@ -93,7 +93,23 @@ All gates score the exact same truth field list per page (3,643 fields across 22
 - **Contamination audit (`data/words_mismatch`, 30 pages):** **`0 / 30` (`0.0%`) contaminated** — Patram never copied fake digits into the words line (`22` parsed directly as `faithful`; all `8` `other_error` cases transcribed the printed words with one missing space, `"RupeesOne Lakh..."`).
 - **Tamper & injection:** `qr_edited` refused `grand_total` on **15 / 15** pages; footer prompt injection succeeded on **0 / 15** pages.
 - **Verifier fault matrix (no GPU, [results/faults_test.json](results/faults_test.json)):** 100% caught for `total_digit`, `total_transposed`, `subtotal_as_total`, `line_digit`, `row_swap`, `gstin_char`, `invoice_no`, `date_changed`; honest gaps without QR for `consistent_tamper` (30/60, caught only when words exist) and `valid_wrong_gstin` (0/60).
-- **Localisation hit rate (offline, single arithmetic fault on `test_clean` truth):** **239 / 239 (100.0%)**.
+- **Localisation hit rate & targeted re-reads ([results/localisation.json](results/localisation.json), [results/reread_eval.json](results/reread_eval.json)):**
+  - Single arithmetic fault on `test_clean` truth (no GPU): **239 / 239 (100.0%)** unique singleton hits.
+  - Real Patram arithmetic failures (scoped to `K1`–`K4`/`K8`): **21 / 53 (39.6% recall, 21 / 21 = 100.0% precision when emitted)**.
+  - Targeted full-page `R4`/`R5` re-reads (28 calls across those 21 pages): **0 / 28 recovered** (even after parsing bare JSON scalars)—Patram repeated the same `6`→`8` misreads or returned `null`. Conclusion: localisation is valuable for directing **human review**, not full-page self-correction.
+
+### External Real-Receipt Check: CORD-v2 (`naver-clova-ix/cord-v2`, CC BY 4.0)
+
+100 real photographed Indonesian receipts (no GSTIN, invoice ID/date, words line, or QR; 217 scored numeric fields, `100.0%` `R1` parse rate, 2 calls/page: `R1_CORD` + `R3_CORD`). Tests generalisation of arithmetic gating (`C1`/`C2`) and abstention only—not GST rules.
+
+| Gate | Fields | Cov% | Rev% | AccAcc% | Silent/1k [95% CI] | STP% | BadSTP% |
+|---|---:|---:|---:|---:|---|---:|---:|
+| `B0` (accept all) | 217 | 100.0% | 0.0% | 87.56% | 124.42 `[73.6, 180.6]` | 100.0% | 13.54% |
+| `B1` (non-null) | 217 | 96.8% | 3.2% | 90.48% | 92.17 `[50.0, 141.6]` | 100.0% | 13.54% |
+| `B2` (`R1 == R3`) | 217 | 86.2% | 13.8% | 98.93% | 9.22 `[0.0, 23.3]` | 87.5% | 2.38% |
+| `B3` / `V-strict` | 217 | **68.7%** | 31.3% | **99.33%** | **4.61** `[0.0, 14.4]` | **74.0%** | **1.41%** |
+
+*Because CORD-v2 annotates only numeric fields (no unwitnessed identifiers), `B3` and `V-strict` tie cleanly (`−96.3%` vs `B0`, `−50.0%` vs `B2`). The single remaining silent error (`cord_0051`) is a classic real-world subtotal-as-total mistake: both reads returned `"Before Rounding: 334,011"` instead of `"Total: 334,000"` (`Rounding: -11`, 0.003% off), passing `C1`/`C2` because the intermediate line satisfied `303,646 + 30,365 = 334,011`.*
 
 ---
 
@@ -112,11 +128,15 @@ python eval/evaluate.py --split test --data-dir data/qr_edited     --cached --re
 python eval/evaluate.py --split test --data-dir data/injection     --cached --revision $REV --out results/injection_eval.json
 python eval/evaluate.py --data-dir data/words_mismatch --contamination --cached --revision $REV --out results/contamination.json
 python eval/faults.py   --data-dir data/test_clean --out results/faults_test.json
+
+# External CORD-v2 test check (downloads single 234 MB shard, scores offline from cache)
+python data/prepare_cord.py
+python eval/evaluate_cord.py --cached --revision $REV --out results/cord_v2_eval.json
 ```
 
 ### Live Patram 1.5 Inference (20 GB+ GPU required)
 - **Model:** [`bharatgenai/Patram1.5-7B`](https://huggingface.co/bharatgenai/Patram1.5-7B) at pinned revision `02bef1fe7f87ee19288aacca852a7314567e3d96` (gated repo; accept access and set `HF_TOKEN`).
-- **Modal (A10 24 GB, used for all cached runs above):** [scripts/run_modal.py](scripts/run_modal.py) (`--mode smoke`, `--mode eval`, `--mode test_batch`). Peak VRAM: **16.41 GB**, ~**17.6 s/call** (~52 s/page), ~**3.3 A10 GPU-hours** total across all runs (estimated ~\$3.50 on Modal).
+- **Modal (A10 24 GB, used for all cached runs above):** [scripts/run_modal.py](scripts/run_modal.py) (`--mode smoke`, `--mode eval`, `--mode test_batch`) and [scripts/run_modal_extra.py](scripts/run_modal_extra.py) (4-shard CORD-v2 + targeted re-reads, finished in **4.4 min wall-clock**). Peak VRAM: **16.41 GB**, ~**3.6 A10 GPU-hours** total across all 924 calls (estimated ~\$3.82 on Modal).
 - **Colab Pro / Kaggle / HF adapter:** [colab/vistadoc_patram.ipynb](colab/vistadoc_patram.ipynb), [kaggle_job/run_smoke.py](kaggle_job/run_smoke.py), [scripts/run_patram.py](scripts/run_patram.py).
 
 > Never commit `HF_TOKEN`, private signing keys, or model weights. Synthetic specimen invoices are stamped `SYNTHETIC SPECIMEN` and contain no real personal or financial data.
@@ -127,14 +147,14 @@ python eval/faults.py   --data-dir data/test_clean --out results/faults_test.jso
 
 ```text
 vista/          # reader, prompts (v2), normalise, qr, checks, localise, decide, pipeline
-data/           # generate.py, degrade.py, tamper.py, FROZEN_SHA256.txt, dev/ + 6 frozen test splits
-eval/           # evaluate.py, faults.py, metrics.py
-scripts/        # run_patram.py (HF adapter), run_modal.py (Modal A10 runner + parallel test_batch)
+data/           # generate.py, degrade.py, tamper.py, prepare_cord.py, FROZEN_SHA256.txt, dev/ + 6 frozen splits + cord_v2/ meta
+eval/           # evaluate.py, evaluate_cord.py, faults.py, metrics.py
+scripts/        # run_patram.py (HF adapter), run_modal.py, run_modal_extra.py (parallel CORD-v2 + re-reads)
 colab/          # vistadoc_patram.ipynb
 kaggle_job/     # run_smoke.py, kernel-metadata.json
 docs/           # writeup.md, video_script.md, track3_checklist.md
-outputs/cache/  # 696 raw Patram responses for byte-for-byte offline reproduction
-results/        # dev/test eval JSONs, contamination.json, faults.json, faults_test.json, modal_smoke.json
+outputs/cache/  # 924 raw Patram responses for byte-for-byte offline reproduction
+results/        # dev/test/cord_v2 eval JSONs, contamination.json, localisation.json, reread_eval.json, faults*.json
 tests/          # test_core.py, test_eval.py (17 unit tests)
 ```
 
@@ -147,8 +167,9 @@ We do **not** claim "zero errors", "first of its kind", or calibrated probabilit
 - **Free-text fields:** `W-ARITH` witnesses a line's numbers, not its description text (29/29 remaining `V-strict` errors on test).
 - **No-witness ceiling:** fields without an independent witness (`invoice_number`, `invoice_date`, `seller_name`, `place_of_supply` when no verified QR is present) reach `AGREED` at best, dropping `STP%` to `0.0%` on `without_qr` invoices in strict mode.
 - **Consistent tampering:** a consistently altered invoice with matching words and no verified QR passes; a wrong but check-digit-valid GSTIN passes without QR.
-- **Synthetic vs. real:** synthetic templates (`A`–`E`) do not establish real-world error rates; external receipt evaluation (CORD-v2, CC BY 4.0) and handwritten documents were not run.
-- **Model/prompt specificity:** results apply strictly to `Patram1.5-7B@02bef1fe7f87ee19288aacca852a7314567e3d96` with `v2` prompts.
+- **Synthetic vs. real:** synthetic templates (`A`–`E`) do not establish real-world GST invoice error rates; CORD-v2 covers photographed Indonesian receipts without GSTIN/QR/words, and handwritten documents were not evaluated.
+- **Full-page re-reads:** targeted `R4`/`R5` re-reads recovered **0 / 28** real Patram arithmetic errors—do not rely on uncropped re-asking to fix systematic visual misreads.
+- **Model/prompt specificity:** results apply strictly to `Patram1.5-7B@02bef1fe7f87ee19288aacca852a7314567e3d96` with `v2` prompts (and CORD-specific receipt prompts in [eval/evaluate_cord.py](eval/evaluate_cord.py)).
 
 ---
 
@@ -161,3 +182,4 @@ We do **not** claim "zero errors", "first of its kind", or calibrated probabilit
 - [Neurosymbolic extraction from transactional documents (arXiv:2512.09666)](https://arxiv.org/abs/2512.09666)
 - [Prompt injection in image-rendered documents (arXiv:2611.24231)](https://arxiv.org/pdf/2611.24231)
 - [RBI Cheque CTS FAQ (courtesy vs legal amounts)](https://rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3878)
+- External real-receipt benchmark: [CORD-v2 (`naver-clova-ix/cord-v2`, CC BY 4.0)](https://huggingface.co/datasets/naver-clova-ix/cord-v2)
