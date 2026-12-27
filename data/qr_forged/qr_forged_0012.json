@@ -1,0 +1,76 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "03TYYCU6257R1ZA",
+  "buyer_gstin": "03ROGCO5856S1ZF",
+  "invoice_number": "VD-E-2026-0012",
+  "invoice_date": "04/11/2026",
+  "place_of_supply": "03-Punjab",
+  "line_items": [
+    {
+      "description": "Annual Support Retainer #1",
+      "qty": "20",
+      "unit_price": "336.00",
+      "tax_rate": "12",
+      "amount": "6720.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #2",
+      "qty": "12",
+      "unit_price": "202.50",
+      "tax_rate": "0",
+      "amount": "2430.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #3",
+      "qty": "17",
+      "unit_price": "705.00",
+      "tax_rate": "18",
+      "amount": "11985.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #4",
+      "qty": "12",
+      "unit_price": "1359.00",
+      "tax_rate": "5",
+      "amount": "16308.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #5",
+      "qty": "20",
+      "unit_price": "538.00",
+      "tax_rate": "28",
+      "amount": "10760.00"
+    },
+    {
+      "description": "Control Relay 24VDC #6",
+      "qty": "4",
+      "unit_price": "1313.00",
+      "tax_rate": "12",
+      "amount": "5252.00"
+    },
+    {
+      "description": "Control Relay 24VDC #7",
+      "qty": "3",
+      "unit_price": "1274.50",
+      "tax_rate": "18",
+      "amount": "3823.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "57278.50",
+  "cgst": "4055.18",
+  "sgst": "4055.18",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "65838.87",
+  "words_line": null,
+  "has_qr": true,
+  "template": "E",
+  "split": "qr_forged",
+  "seed": 12,
+  "original_grand_total": "65388.87",
+  "tamper_type": "qr_forged",
+  "expected_qr_state": "UNVERIFIED"
+}

@@ -1,0 +1,69 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "13CYRCU0663F1ZW",
+  "buyer_gstin": "17STDCO2538D1Z4",
+  "invoice_number": "VD-E-2026-0009",
+  "invoice_date": "14/09/2026",
+  "place_of_supply": "17-Meghalaya",
+  "line_items": [
+    {
+      "description": "Industrial Valve Assembly #1",
+      "qty": "15",
+      "unit_price": "946.50",
+      "tax_rate": "5",
+      "amount": "14197.50"
+    },
+    {
+      "description": "Freight & Packing Service #2",
+      "qty": "8",
+      "unit_price": "847.50",
+      "tax_rate": "0",
+      "amount": "6780.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #3",
+      "qty": "9",
+      "unit_price": "1345.00",
+      "tax_rate": "18",
+      "amount": "12105.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #4",
+      "qty": "6",
+      "unit_price": "456.50",
+      "tax_rate": "12",
+      "amount": "2739.00"
+    },
+    {
+      "description": "Control Relay 24VDC #5",
+      "qty": "11",
+      "unit_price": "1405.00",
+      "tax_rate": "18",
+      "amount": "15455.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #6",
+      "qty": "2",
+      "unit_price": "1387.00",
+      "tax_rate": "5",
+      "amount": "2774.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "54050.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "6138.06",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "60818.56",
+  "words_line": "Rupees Sixty Thousand One Hundred And Eighty-Eight And Fifty-Six Paise Only",
+  "has_qr": true,
+  "template": "E",
+  "split": "subtle_tamper",
+  "seed": 9,
+  "original_grand_total": "60188.56",
+  "tamper_type": "subtle_tamper_stamp_tilt",
+  "expected_refuse": true
+}

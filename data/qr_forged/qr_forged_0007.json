@@ -1,0 +1,55 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "29FPOCS6259Z1ZM",
+  "buyer_gstin": "29SZDCO0852Q1ZZ",
+  "invoice_number": "VD-C-2026-0007",
+  "invoice_date": "20-10-2026",
+  "place_of_supply": "29-Karnataka",
+  "line_items": [
+    {
+      "description": "Pressure Gauge 0-10 bar #1",
+      "qty": "14",
+      "unit_price": "961.00",
+      "tax_rate": "0",
+      "amount": "13454.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #2",
+      "qty": "1",
+      "unit_price": "1005.50",
+      "tax_rate": "0",
+      "amount": "1005.50"
+    },
+    {
+      "description": "Control Relay 24VDC #3",
+      "qty": "6",
+      "unit_price": "258.50",
+      "tax_rate": "18",
+      "amount": "1551.00"
+    },
+    {
+      "description": "CNC Bearing Block #4",
+      "qty": "20",
+      "unit_price": "1128.00",
+      "tax_rate": "12",
+      "amount": "22560.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "38570.50",
+  "cgst": "1493.19",
+  "sgst": "1493.19",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "41565.88",
+  "words_line": null,
+  "has_qr": true,
+  "template": "C",
+  "split": "qr_forged",
+  "seed": 7,
+  "original_grand_total": "41556.88",
+  "tamper_type": "qr_forged",
+  "expected_qr_state": "UNVERIFIED"
+}

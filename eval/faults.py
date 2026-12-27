@@ -10,7 +10,7 @@ if str(ROOT) not in sys.path:
 
 from vista.checks import run  # noqa: E402
 from vista.decide import decide  # noqa: E402
-from vista.normalise import ident, money  # noqa: E402
+from vista.normalise import ident, money, number  # noqa: E402
 
 
 def rs(p):
@@ -86,9 +86,9 @@ def consistent_tamper(d):
     for it in d["line_items"]:
         new_p = money(it["unit_price"]) + 1000
         it["unit_price"] = rs(new_p)
-        it["amount"] = rs(int(float(it["qty"]) * new_p))
+        it["amount"] = rs(int(number(it["qty"]) * new_p))
     taxable = sum(money(it["amount"]) for it in d["line_items"]) - money(d.get("discount") or 0)
-    tax = sum(round(money(it["amount"]) * float(it["tax_rate"]) / 100) for it in d["line_items"])
+    tax = sum(round(money(it["amount"]) * float(number(it["tax_rate"])) / 100) for it in d["line_items"])
     d["taxable_value"] = rs(taxable)
     if money(d.get("igst") or 0):
         d["igst"] = rs(tax)

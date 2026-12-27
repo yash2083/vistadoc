@@ -1,0 +1,55 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "16JAYCI9869T1ZI",
+  "buyer_gstin": "16ZCGCP4074G1ZL",
+  "invoice_number": "VD-C-2026-0004",
+  "invoice_date": "11-10-2026",
+  "place_of_supply": "16-Tripura",
+  "line_items": [
+    {
+      "description": "CNC Bearing Block #1",
+      "qty": "8",
+      "unit_price": "1019.00",
+      "tax_rate": "5",
+      "amount": "8152.00"
+    },
+    {
+      "description": "CNC Bearing Block #2",
+      "qty": "16",
+      "unit_price": "780.50",
+      "tax_rate": "12",
+      "amount": "12488.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #3",
+      "qty": "6",
+      "unit_price": "1324.00",
+      "tax_rate": "0",
+      "amount": "7944.00"
+    },
+    {
+      "description": "Control Relay 24VDC #4",
+      "qty": "2",
+      "unit_price": "1134.50",
+      "tax_rate": "12",
+      "amount": "2269.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "30853.00",
+  "cgst": "1089.22",
+  "sgst": "1089.22",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "33013.44",
+  "words_line": "Rupees Thirty-Three Thousand And Thirty-One And Forty-Four Paise Only",
+  "has_qr": false,
+  "template": "C",
+  "split": "subtle_tamper",
+  "seed": 4,
+  "original_grand_total": "33031.44",
+  "tamper_type": "subtle_tamper_stamp_tilt",
+  "expected_refuse": true
+}

@@ -1,0 +1,90 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "19LLKCT9558P1Z4",
+  "buyer_gstin": "19GGBCJ5427Q1ZH",
+  "invoice_number": "VD-D-2026-0002",
+  "invoice_date": "08 Nov 2026",
+  "place_of_supply": "19-West Bengal",
+  "line_items": [
+    {
+      "description": "Industrial Valve Assembly #1",
+      "qty": "10",
+      "unit_price": "1001.50",
+      "tax_rate": "18",
+      "amount": "10015.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #2",
+      "qty": "14",
+      "unit_price": "667.00",
+      "tax_rate": "5",
+      "amount": "9338.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #3",
+      "qty": "11",
+      "unit_price": "1147.50",
+      "tax_rate": "5",
+      "amount": "12622.50"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #4",
+      "qty": "7",
+      "unit_price": "1149.50",
+      "tax_rate": "18",
+      "amount": "8046.50"
+    },
+    {
+      "description": "Industrial Valve Assembly #5",
+      "qty": "4",
+      "unit_price": "1271.00",
+      "tax_rate": "0",
+      "amount": "5084.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #6",
+      "qty": "16",
+      "unit_price": "1339.50",
+      "tax_rate": "12",
+      "amount": "21432.00"
+    },
+    {
+      "description": "Freight & Packing Service #7",
+      "qty": "18",
+      "unit_price": "517.50",
+      "tax_rate": "0",
+      "amount": "9315.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #8",
+      "qty": "11",
+      "unit_price": "1269.50",
+      "tax_rate": "0",
+      "amount": "13964.50"
+    },
+    {
+      "description": "Steel Flange DN50 #9",
+      "qty": "11",
+      "unit_price": "513.00",
+      "tax_rate": "5",
+      "amount": "5643.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "95460.50",
+  "cgst": "3601.54",
+  "sgst": "3601.54",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "102636.59",
+  "words_line": null,
+  "has_qr": true,
+  "template": "D",
+  "split": "qr_forged",
+  "seed": 2,
+  "original_grand_total": "102663.59",
+  "tamper_type": "qr_forged",
+  "expected_qr_state": "UNVERIFIED"
+}

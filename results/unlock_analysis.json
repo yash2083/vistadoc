@@ -1,0 +1,69 @@
+{
+  "label": "POST-FREEZE ANALYSIS (minimal witness to unlock strict STP)",
+  "splits": {
+    "dev": {
+      "docs": 40,
+      "current_stp": 8,
+      "current_stp_pct": 20.0,
+      "with_words_stp": 8,
+      "with_words_stp_pct": 20.0,
+      "with_qr_stp": 24,
+      "with_qr_stp_pct": 60.0,
+      "with_both_stp": 24,
+      "with_both_stp_pct": 60.0,
+      "one_anchor_away_docs": 16,
+      "agreed_blocker_fields": {
+        "invoice_number": 26,
+        "invoice_date": 26
+      }
+    },
+    "test_clean": {
+      "docs": 60,
+      "current_stp": 0,
+      "current_stp_pct": 0.0,
+      "with_words_stp": 0,
+      "with_words_stp_pct": 0.0,
+      "with_qr_stp": 1,
+      "with_qr_stp_pct": 1.7,
+      "with_both_stp": 1,
+      "with_both_stp_pct": 1.7,
+      "one_anchor_away_docs": 1,
+      "agreed_blocker_fields": {
+        "invoice_date": 37,
+        "invoice_number": 35
+      }
+    },
+    "test_degraded": {
+      "docs": 60,
+      "current_stp": 0,
+      "current_stp_pct": 0.0,
+      "with_words_stp": 0,
+      "with_words_stp_pct": 0.0,
+      "with_qr_stp": 3,
+      "with_qr_stp_pct": 5.0,
+      "with_both_stp": 3,
+      "with_both_stp_pct": 5.0,
+      "one_anchor_away_docs": 3,
+      "agreed_blocker_fields": {
+        "invoice_date": 43,
+        "invoice_number": 41
+      }
+    },
+    "hard": {
+      "docs": 30,
+      "current_stp": 0,
+      "current_stp_pct": 0.0,
+      "with_words_stp": 0,
+      "with_words_stp_pct": 0.0,
+      "with_qr_stp": 1,
+      "with_qr_stp_pct": 3.3,
+      "with_both_stp": 1,
+      "with_both_stp_pct": 3.3,
+      "one_anchor_away_docs": 1,
+      "agreed_blocker_fields": {
+        "invoice_number": 17,
+        "invoice_date": 17
+      }
+    }
+  }
+}

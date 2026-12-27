@@ -1,0 +1,69 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "35KGZCJ9671L1ZR",
+  "buyer_gstin": "22VDJCJ0304G1ZG",
+  "invoice_number": "VD-D-2026-0008",
+  "invoice_date": "07 Sep 2026",
+  "place_of_supply": "22-Chattisgarh",
+  "line_items": [
+    {
+      "description": "LED High-Bay Luminaire #1",
+      "qty": "13",
+      "unit_price": "94.50",
+      "tax_rate": "5",
+      "amount": "1228.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #2",
+      "qty": "13",
+      "unit_price": "1069.50",
+      "tax_rate": "18",
+      "amount": "13903.50"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #3",
+      "qty": "10",
+      "unit_price": "866.50",
+      "tax_rate": "0",
+      "amount": "8665.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #4",
+      "qty": "10",
+      "unit_price": "1042.00",
+      "tax_rate": "5",
+      "amount": "10420.00"
+    },
+    {
+      "description": "CNC Bearing Block #5",
+      "qty": "8",
+      "unit_price": "611.00",
+      "tax_rate": "12",
+      "amount": "4888.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #6",
+      "qty": "2",
+      "unit_price": "683.00",
+      "tax_rate": "5",
+      "amount": "1366.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "40471.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "3739.92",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "44201.92",
+  "words_line": "Rupees Forty-Four Thousand Two Hundred And Ten And Ninety-Two Paise Only",
+  "has_qr": false,
+  "template": "D",
+  "split": "subtle_tamper",
+  "seed": 8,
+  "original_grand_total": "44210.92",
+  "tamper_type": "subtle_tamper_stamp_tilt",
+  "expected_refuse": true
+}

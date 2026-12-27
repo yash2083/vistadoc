@@ -1,0 +1,41 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "31DYCCP2001A1Z7",
+  "buyer_gstin": "32RESCE4045U1Z6",
+  "invoice_number": "VD-E-2026-0015",
+  "invoice_date": "27/09/2026",
+  "place_of_supply": "32-Kerala",
+  "line_items": [
+    {
+      "description": "SS Fastener Kit M8 #1",
+      "qty": "12",
+      "unit_price": "1480.00",
+      "tax_rate": "12",
+      "amount": "17760.00"
+    },
+    {
+      "description": "Freight & Packing Service #2",
+      "qty": "4",
+      "unit_price": "83.00",
+      "tax_rate": "5",
+      "amount": "332.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "18092.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2147.80",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "20293.80",
+  "words_line": "Rupees Twenty Thousand Two Hundred And Thirty-Nine And Eighty Paise Only",
+  "has_qr": true,
+  "template": "E",
+  "split": "subtle_tamper",
+  "seed": 15,
+  "original_grand_total": "20239.80",
+  "tamper_type": "subtle_tamper_stamp_tilt",
+  "expected_refuse": true
+}

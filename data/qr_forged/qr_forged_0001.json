@@ -1,0 +1,90 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "02OPMCT8200F1ZE",
+  "buyer_gstin": "23AOUCV5509J1Z1",
+  "invoice_number": "VD-C-2026-0001",
+  "invoice_date": "04-10-2026",
+  "place_of_supply": "23-Madhya Pradesh",
+  "line_items": [
+    {
+      "description": "Circuit Breaker MCB 32A #1",
+      "qty": "18",
+      "unit_price": "999.50",
+      "tax_rate": "0",
+      "amount": "17991.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #2",
+      "qty": "17",
+      "unit_price": "1191.00",
+      "tax_rate": "12",
+      "amount": "20247.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #3",
+      "qty": "16",
+      "unit_price": "1007.00",
+      "tax_rate": "0",
+      "amount": "16112.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #4",
+      "qty": "3",
+      "unit_price": "622.50",
+      "tax_rate": "18",
+      "amount": "1867.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #5",
+      "qty": "20",
+      "unit_price": "1451.50",
+      "tax_rate": "12",
+      "amount": "29030.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #6",
+      "qty": "15",
+      "unit_price": "611.00",
+      "tax_rate": "18",
+      "amount": "9165.00"
+    },
+    {
+      "description": "Steel Flange DN50 #7",
+      "qty": "8",
+      "unit_price": "1182.00",
+      "tax_rate": "18",
+      "amount": "9456.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #8",
+      "qty": "20",
+      "unit_price": "622.50",
+      "tax_rate": "18",
+      "amount": "12450.00"
+    },
+    {
+      "description": "Freight & Packing Service #9",
+      "qty": "4",
+      "unit_price": "895.00",
+      "tax_rate": "28",
+      "amount": "3580.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "119898.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "12844.57",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "132734.07",
+  "words_line": null,
+  "has_qr": true,
+  "template": "C",
+  "split": "qr_forged",
+  "seed": 1,
+  "original_grand_total": "132743.07",
+  "tamper_type": "qr_forged",
+  "expected_qr_state": "UNVERIFIED"
+}

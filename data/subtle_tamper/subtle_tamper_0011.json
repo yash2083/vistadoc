@@ -1,0 +1,55 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "03WAECC0462W1ZP",
+  "buyer_gstin": "03TRMCK1381F1Z8",
+  "invoice_number": "VD-D-2026-0011",
+  "invoice_date": "28 Sep 2026",
+  "place_of_supply": "03-Punjab",
+  "line_items": [
+    {
+      "description": "Industrial Valve Assembly #1",
+      "qty": "2",
+      "unit_price": "945.50",
+      "tax_rate": "28",
+      "amount": "1891.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #2",
+      "qty": "19",
+      "unit_price": "150.00",
+      "tax_rate": "28",
+      "amount": "2850.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #3",
+      "qty": "18",
+      "unit_price": "554.00",
+      "tax_rate": "12",
+      "amount": "9972.00"
+    },
+    {
+      "description": "Annual Support Retainer #4",
+      "qty": "13",
+      "unit_price": "624.00",
+      "tax_rate": "5",
+      "amount": "8112.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "22825.00",
+  "cgst": "1464.86",
+  "sgst": "1464.86",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "25745.72",
+  "words_line": "Rupees Twenty-Five Thousand Seven Hundred And Fifty-Four And Seventy-Two Paise Only",
+  "has_qr": true,
+  "template": "D",
+  "split": "subtle_tamper",
+  "seed": 11,
+  "original_grand_total": "25754.72",
+  "tamper_type": "subtle_tamper_stamp_tilt",
+  "expected_refuse": true
+}

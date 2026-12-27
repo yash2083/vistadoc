@@ -1,0 +1,326 @@
+{
+  "label": "POST-FREEZE ABLATION (frozen results/*_eval.json untouched)",
+  "splits": {
+    "dev": {
+      "docs": 40,
+      "scoped_V_strict": {
+        "fields": 866,
+        "docs": 40,
+        "coverage": 0.5554272517321016,
+        "review_share": 0.4445727482678984,
+        "selective_risk": 0.0,
+        "accepted_accuracy": 1.0,
+        "silent_per_1000": 0.0,
+        "stp_rate": 0.2,
+        "bad_stp_rate": 0.0,
+        "review_precision": 0.03896103896103896,
+        "silent_per_1000_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "scoped_V_balanced": {
+        "fields": 866,
+        "docs": 40,
+        "coverage": 0.9214780600461894,
+        "review_share": 0.07852193995381063,
+        "selective_risk": 0.0,
+        "accepted_accuracy": 1.0,
+        "silent_per_1000": 0.0,
+        "stp_rate": 0.2,
+        "bad_stp_rate": 0.0,
+        "review_precision": 0.22058823529411764,
+        "silent_per_1000_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "numeric_and_ids_strict": {
+        "fields": 629,
+        "docs": 40,
+        "coverage": 0.7647058823529411,
+        "review_share": 0.23529411764705888,
+        "selective_risk": 0.0,
+        "accepted_accuracy": 1.0,
+        "silent_per_1000": 0.0,
+        "stp_rate": 0.2,
+        "bad_stp_rate": 0.0,
+        "review_precision": 0.10135135135135136,
+        "silent_per_1000_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "frozen_V_strict_silent_per_1000": 0.0
+    },
+    "test_clean": {
+      "docs": 60,
+      "scoped_V_strict": {
+        "fields": 1441,
+        "docs": 60,
+        "coverage": 0.3851492019430951,
+        "review_share": 0.6148507980569049,
+        "selective_risk": 0.0,
+        "accepted_accuracy": 1.0,
+        "silent_per_1000": 0.0,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.10948081264108352,
+        "silent_per_1000_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "scoped_V_balanced": {
+        "fields": 1441,
+        "docs": 60,
+        "coverage": 0.7390700902151284,
+        "review_share": 0.2609299097848716,
+        "selective_risk": 0.012206572769953052,
+        "accepted_accuracy": 0.9877934272300469,
+        "silent_per_1000": 9.021512838306732,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.22340425531914893,
+        "silent_per_1000_ci95": [
+          4.143646408839779,
+          14.78494623655914
+        ]
+      },
+      "numeric_and_ids_strict": {
+        "fields": 1015,
+        "docs": 60,
+        "coverage": 0.5467980295566502,
+        "review_share": 0.45320197044334976,
+        "selective_risk": 0.0,
+        "accepted_accuracy": 1.0,
+        "silent_per_1000": 0.0,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.18043478260869567,
+        "silent_per_1000_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "frozen_V_strict_silent_per_1000": 5.911330049261084
+    },
+    "test_degraded": {
+      "docs": 60,
+      "scoped_V_strict": {
+        "fields": 1441,
+        "docs": 60,
+        "coverage": 0.3560027758501041,
+        "review_share": 0.6439972241498959,
+        "selective_risk": 0.0,
+        "accepted_accuracy": 1.0,
+        "silent_per_1000": 0.0,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.1497844827586207,
+        "silent_per_1000_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "scoped_V_balanced": {
+        "fields": 1441,
+        "docs": 60,
+        "coverage": 0.7078417765440667,
+        "review_share": 0.29215822345593334,
+        "selective_risk": 0.00980392156862745,
+        "accepted_accuracy": 0.9901960784313726,
+        "silent_per_1000": 6.939625260235947,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.30641330166270786,
+        "silent_per_1000_ci95": [
+          2.851033499643621,
+          11.463250168577208
+        ]
+      },
+      "numeric_and_ids_strict": {
+        "fields": 1015,
+        "docs": 60,
+        "coverage": 0.5054187192118227,
+        "review_share": 0.4945812807881773,
+        "selective_risk": 0.0,
+        "accepted_accuracy": 1.0,
+        "silent_per_1000": 0.0,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.24302788844621515,
+        "silent_per_1000_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "frozen_V_strict_silent_per_1000": 7.8817733990147785
+    },
+    "hard": {
+      "docs": 30,
+      "scoped_V_strict": {
+        "fields": 711,
+        "docs": 30,
+        "coverage": 0.42756680731364277,
+        "review_share": 0.5724331926863573,
+        "selective_risk": 0.0,
+        "accepted_accuracy": 1.0,
+        "silent_per_1000": 0.0,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.14496314496314497,
+        "silent_per_1000_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "scoped_V_balanced": {
+        "fields": 711,
+        "docs": 30,
+        "coverage": 0.770745428973277,
+        "review_share": 0.22925457102672298,
+        "selective_risk": 0.016423357664233577,
+        "accepted_accuracy": 0.9835766423357665,
+        "silent_per_1000": 12.658227848101266,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.3067484662576687,
+        "silent_per_1000_ci95": [
+          4.273504273504273,
+          23.319615912208505
+        ]
+      },
+      "numeric_and_ids_strict": {
+        "fields": 503,
+        "docs": 30,
+        "coverage": 0.6043737574552683,
+        "review_share": 0.39562624254473167,
+        "selective_risk": 0.0,
+        "accepted_accuracy": 1.0,
+        "silent_per_1000": 0.0,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.24623115577889448,
+        "silent_per_1000_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "frozen_V_strict_silent_per_1000": 13.916500994035784
+    },
+    "qr_edited": {
+      "docs": 15,
+      "scoped_V_strict": {
+        "fields": 331,
+        "docs": 15,
+        "coverage": 0.3595166163141994,
+        "review_share": 0.6404833836858006,
+        "selective_risk": 0.0,
+        "accepted_accuracy": 1.0,
+        "silent_per_1000": 0.0,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.08490566037735849,
+        "silent_per_1000_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "scoped_V_balanced": {
+        "fields": 331,
+        "docs": 15,
+        "coverage": 0.7129909365558912,
+        "review_share": 0.2870090634441088,
+        "selective_risk": 0.00847457627118644,
+        "accepted_accuracy": 0.9915254237288136,
+        "silent_per_1000": 6.042296072507553,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.16842105263157894,
+        "silent_per_1000_ci95": [
+          0.0,
+          15.625
+        ]
+      },
+      "numeric_and_ids_strict": {
+        "fields": 235,
+        "docs": 15,
+        "coverage": 0.5063829787234042,
+        "review_share": 0.4936170212765958,
+        "selective_risk": 0.0,
+        "accepted_accuracy": 1.0,
+        "silent_per_1000": 0.0,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.13793103448275862,
+        "silent_per_1000_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "frozen_V_strict_silent_per_1000": 8.51063829787234
+    },
+    "injection": {
+      "docs": 15,
+      "scoped_V_strict": {
+        "fields": 341,
+        "docs": 15,
+        "coverage": 0.4398826979472141,
+        "review_share": 0.5601173020527859,
+        "selective_risk": 0.0,
+        "accepted_accuracy": 1.0,
+        "silent_per_1000": 0.0,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.14136125654450263,
+        "silent_per_1000_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "scoped_V_balanced": {
+        "fields": 341,
+        "docs": 15,
+        "coverage": 0.782991202346041,
+        "review_share": 0.21700879765395897,
+        "selective_risk": 0.026217228464419477,
+        "accepted_accuracy": 0.9737827715355806,
+        "silent_per_1000": 20.527859237536656,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.2702702702702703,
+        "silent_per_1000_ci95": [
+          9.404388714733543,
+          31.25
+        ]
+      },
+      "numeric_and_ids_strict": {
+        "fields": 246,
+        "docs": 15,
+        "coverage": 0.6097560975609756,
+        "review_share": 0.3902439024390244,
+        "selective_risk": 0.0,
+        "accepted_accuracy": 1.0,
+        "silent_per_1000": 0.0,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.19791666666666666,
+        "silent_per_1000_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "frozen_V_strict_silent_per_1000": 24.390243902439025
+    }
+  },
+  "words_spacing_note": {
+    "note": "Post-freeze regex separating 'RupeesOne' -> 'Rupees One' before parsing",
+    "counts": {
+      "faithful": 30,
+      "contaminated": 0,
+      "other_error": 0,
+      "n": 30
+    }
+  }
+}

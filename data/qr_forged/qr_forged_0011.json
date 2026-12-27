@@ -1,0 +1,55 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "12MJBCU8005A1Z8",
+  "buyer_gstin": "16SXOCL5389C1ZD",
+  "invoice_number": "VD-D-2026-0011",
+  "invoice_date": "19 Oct 2026",
+  "place_of_supply": "16-Tripura",
+  "line_items": [
+    {
+      "description": "SS Fastener Kit M8 #1",
+      "qty": "14",
+      "unit_price": "822.00",
+      "tax_rate": "5",
+      "amount": "11508.00"
+    },
+    {
+      "description": "Freight & Packing Service #2",
+      "qty": "15",
+      "unit_price": "660.50",
+      "tax_rate": "5",
+      "amount": "9907.50"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #3",
+      "qty": "9",
+      "unit_price": "1168.00",
+      "tax_rate": "18",
+      "amount": "10512.00"
+    },
+    {
+      "description": "Annual Support Retainer #4",
+      "qty": "17",
+      "unit_price": "1299.00",
+      "tax_rate": "28",
+      "amount": "22083.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "54010.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "9146.18",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "63165.68",
+  "words_line": null,
+  "has_qr": true,
+  "template": "D",
+  "split": "qr_forged",
+  "seed": 11,
+  "original_grand_total": "63156.68",
+  "tamper_type": "qr_forged",
+  "expected_qr_state": "UNVERIFIED"
+}

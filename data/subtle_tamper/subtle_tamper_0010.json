@@ -1,0 +1,76 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "23GHECF1499K1ZV",
+  "buyer_gstin": "05RNMCA4231T1Z0",
+  "invoice_number": "VD-C-2026-0010",
+  "invoice_date": "23-10-2026",
+  "place_of_supply": "05-Uttarakhand",
+  "line_items": [
+    {
+      "description": "CNC Bearing Block #1",
+      "qty": "7",
+      "unit_price": "1091.00",
+      "tax_rate": "28",
+      "amount": "7637.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #2",
+      "qty": "3",
+      "unit_price": "1230.50",
+      "tax_rate": "12",
+      "amount": "3691.50"
+    },
+    {
+      "description": "CNC Bearing Block #3",
+      "qty": "4",
+      "unit_price": "240.00",
+      "tax_rate": "28",
+      "amount": "960.00"
+    },
+    {
+      "description": "Control Relay 24VDC #4",
+      "qty": "18",
+      "unit_price": "322.00",
+      "tax_rate": "5",
+      "amount": "5796.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #5",
+      "qty": "5",
+      "unit_price": "609.00",
+      "tax_rate": "5",
+      "amount": "3045.00"
+    },
+    {
+      "description": "Control Relay 24VDC #6",
+      "qty": "17",
+      "unit_price": "141.00",
+      "tax_rate": "0",
+      "amount": "2397.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #7",
+      "qty": "9",
+      "unit_price": "971.00",
+      "tax_rate": "18",
+      "amount": "8739.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "32265.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "4865.21",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "37103.71",
+  "words_line": "Rupees Thirty-Seven Thousand One Hundred And Thirty And Seventy-One Paise Only",
+  "has_qr": false,
+  "template": "C",
+  "split": "subtle_tamper",
+  "seed": 10,
+  "original_grand_total": "37130.71",
+  "tamper_type": "subtle_tamper_stamp_tilt",
+  "expected_refuse": true
+}

@@ -1,0 +1,104 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "12VGKCA1320A1ZT",
+  "buyer_gstin": "08EEOCN3404H1Z3",
+  "invoice_number": "VD-E-2026-0012",
+  "invoice_date": "19/09/2026",
+  "place_of_supply": "08-Rajasthan",
+  "line_items": [
+    {
+      "description": "SS Fastener Kit M8 #1",
+      "qty": "11",
+      "unit_price": "162.00",
+      "tax_rate": "12",
+      "amount": "1782.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #2",
+      "qty": "17",
+      "unit_price": "754.50",
+      "tax_rate": "0",
+      "amount": "12826.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #3",
+      "qty": "15",
+      "unit_price": "1027.00",
+      "tax_rate": "0",
+      "amount": "15405.00"
+    },
+    {
+      "description": "Freight & Packing Service #4",
+      "qty": "4",
+      "unit_price": "1210.50",
+      "tax_rate": "5",
+      "amount": "4842.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #5",
+      "qty": "11",
+      "unit_price": "1428.50",
+      "tax_rate": "0",
+      "amount": "15713.50"
+    },
+    {
+      "description": "CNC Bearing Block #6",
+      "qty": "16",
+      "unit_price": "881.00",
+      "tax_rate": "12",
+      "amount": "14096.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #7",
+      "qty": "20",
+      "unit_price": "350.50",
+      "tax_rate": "12",
+      "amount": "7010.00"
+    },
+    {
+      "description": "Steel Flange DN50 #8",
+      "qty": "8",
+      "unit_price": "233.00",
+      "tax_rate": "0",
+      "amount": "1864.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #9",
+      "qty": "9",
+      "unit_price": "787.00",
+      "tax_rate": "0",
+      "amount": "7083.00"
+    },
+    {
+      "description": "Control Relay 24VDC #10",
+      "qty": "14",
+      "unit_price": "467.00",
+      "tax_rate": "18",
+      "amount": "6538.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #11",
+      "qty": "6",
+      "unit_price": "187.00",
+      "tax_rate": "12",
+      "amount": "1122.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "88282.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "4300.14",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "92528.14",
+  "words_line": "Rupees Ninety-Two Thousand Five Hundred And Eighty-Two And Fourteen Paise Only",
+  "has_qr": false,
+  "template": "E",
+  "split": "subtle_tamper",
+  "seed": 12,
+  "original_grand_total": "92582.14",
+  "tamper_type": "subtle_tamper_stamp_tilt",
+  "expected_refuse": true
+}

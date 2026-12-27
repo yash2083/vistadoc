@@ -1,0 +1,48 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "18WMFCU3760D1Z2",
+  "buyer_gstin": "18EIVCJ4611V1ZU",
+  "invoice_number": "VD-C-2026-0013",
+  "invoice_date": "02-09-2026",
+  "place_of_supply": "18-Assam",
+  "line_items": [
+    {
+      "description": "Steel Flange DN50 #1",
+      "qty": "1",
+      "unit_price": "748.50",
+      "tax_rate": "0",
+      "amount": "748.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #2",
+      "qty": "13",
+      "unit_price": "62.00",
+      "tax_rate": "5",
+      "amount": "806.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #3",
+      "qty": "9",
+      "unit_price": "78.50",
+      "tax_rate": "12",
+      "amount": "706.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "2261.00",
+  "cgst": "62.54",
+  "sgst": "62.54",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "2368.08",
+  "words_line": "Rupees Two Thousand Three Hundred And Eighty-Six And Eight Paise Only",
+  "has_qr": true,
+  "template": "C",
+  "split": "subtle_tamper",
+  "seed": 13,
+  "original_grand_total": "2386.08",
+  "tamper_type": "subtle_tamper_stamp_tilt",
+  "expected_refuse": true
+}

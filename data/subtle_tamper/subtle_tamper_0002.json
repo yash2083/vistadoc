@@ -1,0 +1,76 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "01DGJCX8814V1Z0",
+  "buyer_gstin": "11STKCH6199L1ZI",
+  "invoice_number": "VD-D-2026-0002",
+  "invoice_date": "14 Nov 2026",
+  "place_of_supply": "11-Sikkim",
+  "line_items": [
+    {
+      "description": "Hydraulic Pump Seal #1",
+      "qty": "20",
+      "unit_price": "1096.00",
+      "tax_rate": "0",
+      "amount": "21920.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #2",
+      "qty": "17",
+      "unit_price": "719.00",
+      "tax_rate": "18",
+      "amount": "12223.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #3",
+      "qty": "19",
+      "unit_price": "333.00",
+      "tax_rate": "28",
+      "amount": "6327.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #4",
+      "qty": "18",
+      "unit_price": "918.00",
+      "tax_rate": "28",
+      "amount": "16524.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #5",
+      "qty": "17",
+      "unit_price": "1211.00",
+      "tax_rate": "12",
+      "amount": "20587.00"
+    },
+    {
+      "description": "CNC Bearing Block #6",
+      "qty": "1",
+      "unit_price": "1167.00",
+      "tax_rate": "18",
+      "amount": "1167.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #7",
+      "qty": "19",
+      "unit_price": "1036.00",
+      "tax_rate": "0",
+      "amount": "19684.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "98432.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "11278.92",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "109701.92",
+  "words_line": "Rupees One Lakh Nine Thousand Seven Hundred And Ten And Ninety-Two Paise Only",
+  "has_qr": false,
+  "template": "D",
+  "split": "subtle_tamper",
+  "seed": 2,
+  "original_grand_total": "109710.92",
+  "tamper_type": "subtle_tamper_stamp_tilt",
+  "expected_refuse": true
+}

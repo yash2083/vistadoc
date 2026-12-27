@@ -1,0 +1,104 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "35OQPCN7374G1ZN",
+  "buyer_gstin": "35HASCM6180X1ZW",
+  "invoice_number": "VD-C-2026-0013",
+  "invoice_date": "02-10-2026",
+  "place_of_supply": "35-Anadaman and Nicobar Islands",
+  "line_items": [
+    {
+      "description": "Freight & Packing Service #1",
+      "qty": "17",
+      "unit_price": "835.00",
+      "tax_rate": "12",
+      "amount": "14195.00"
+    },
+    {
+      "description": "Annual Support Retainer #2",
+      "qty": "3",
+      "unit_price": "94.00",
+      "tax_rate": "0",
+      "amount": "282.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #3",
+      "qty": "19",
+      "unit_price": "1287.00",
+      "tax_rate": "12",
+      "amount": "24453.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #4",
+      "qty": "6",
+      "unit_price": "211.00",
+      "tax_rate": "28",
+      "amount": "1266.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #5",
+      "qty": "12",
+      "unit_price": "930.50",
+      "tax_rate": "18",
+      "amount": "11166.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #6",
+      "qty": "14",
+      "unit_price": "698.50",
+      "tax_rate": "12",
+      "amount": "9779.00"
+    },
+    {
+      "description": "Freight & Packing Service #7",
+      "qty": "10",
+      "unit_price": "62.00",
+      "tax_rate": "5",
+      "amount": "620.00"
+    },
+    {
+      "description": "Annual Support Retainer #8",
+      "qty": "7",
+      "unit_price": "1407.50",
+      "tax_rate": "5",
+      "amount": "9852.50"
+    },
+    {
+      "description": "SS Fastener Kit M8 #9",
+      "qty": "2",
+      "unit_price": "1459.50",
+      "tax_rate": "12",
+      "amount": "2919.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #10",
+      "qty": "11",
+      "unit_price": "203.50",
+      "tax_rate": "28",
+      "amount": "2238.50"
+    },
+    {
+      "description": "Industrial Valve Assembly #11",
+      "qty": "4",
+      "unit_price": "1094.00",
+      "tax_rate": "12",
+      "amount": "4376.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "81147.00",
+  "cgst": "5100.70",
+  "sgst": "5100.70",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "91384.41",
+  "words_line": null,
+  "has_qr": true,
+  "template": "C",
+  "split": "qr_forged",
+  "seed": 13,
+  "original_grand_total": "91348.41",
+  "tamper_type": "qr_forged",
+  "expected_qr_state": "UNVERIFIED"
+}

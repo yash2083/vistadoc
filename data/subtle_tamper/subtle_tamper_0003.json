@@ -1,0 +1,76 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "10OFTCT3791W1ZI",
+  "buyer_gstin": "24MVECQ8062U1Z2",
+  "invoice_number": "VD-E-2026-0003",
+  "invoice_date": "09/09/2026",
+  "place_of_supply": "24-Gujarat",
+  "line_items": [
+    {
+      "description": "Industrial Valve Assembly #1",
+      "qty": "6",
+      "unit_price": "470.50",
+      "tax_rate": "0",
+      "amount": "2823.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #2",
+      "qty": "10",
+      "unit_price": "256.00",
+      "tax_rate": "5",
+      "amount": "2560.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #3",
+      "qty": "3",
+      "unit_price": "1073.50",
+      "tax_rate": "12",
+      "amount": "3220.50"
+    },
+    {
+      "description": "Hydraulic Pump Seal #4",
+      "qty": "12",
+      "unit_price": "1486.00",
+      "tax_rate": "12",
+      "amount": "17832.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #5",
+      "qty": "8",
+      "unit_price": "1173.50",
+      "tax_rate": "12",
+      "amount": "9388.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #6",
+      "qty": "12",
+      "unit_price": "1228.50",
+      "tax_rate": "5",
+      "amount": "14742.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #7",
+      "qty": "20",
+      "unit_price": "244.00",
+      "tax_rate": "0",
+      "amount": "4880.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "55445.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "4517.96",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "59936.46",
+  "words_line": "Rupees Fifty-Nine Thousand Nine Hundred And Sixty-Three And Forty-Six Paise Only",
+  "has_qr": true,
+  "template": "E",
+  "split": "subtle_tamper",
+  "seed": 3,
+  "original_grand_total": "59963.46",
+  "tamper_type": "subtle_tamper_stamp_tilt",
+  "expected_refuse": true
+}

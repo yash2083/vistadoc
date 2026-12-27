@@ -1,0 +1,111 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "23VRKCY5934P1Z0",
+  "buyer_gstin": "15USTCO6279D1ZE",
+  "invoice_number": "VD-C-2026-0007",
+  "invoice_date": "15-10-2026",
+  "place_of_supply": "15-Mizoram",
+  "line_items": [
+    {
+      "description": "LED High-Bay Luminaire #1",
+      "qty": "19",
+      "unit_price": "197.50",
+      "tax_rate": "0",
+      "amount": "3752.50"
+    },
+    {
+      "description": "Industrial Valve Assembly #2",
+      "qty": "10",
+      "unit_price": "1494.50",
+      "tax_rate": "28",
+      "amount": "14945.00"
+    },
+    {
+      "description": "Steel Flange DN50 #3",
+      "qty": "8",
+      "unit_price": "631.50",
+      "tax_rate": "28",
+      "amount": "5052.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #4",
+      "qty": "11",
+      "unit_price": "410.50",
+      "tax_rate": "28",
+      "amount": "4515.50"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #5",
+      "qty": "3",
+      "unit_price": "711.50",
+      "tax_rate": "0",
+      "amount": "2134.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #6",
+      "qty": "18",
+      "unit_price": "863.50",
+      "tax_rate": "28",
+      "amount": "15543.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #7",
+      "qty": "19",
+      "unit_price": "534.00",
+      "tax_rate": "18",
+      "amount": "10146.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #8",
+      "qty": "13",
+      "unit_price": "632.50",
+      "tax_rate": "12",
+      "amount": "8222.50"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #9",
+      "qty": "16",
+      "unit_price": "650.00",
+      "tax_rate": "28",
+      "amount": "10400.00"
+    },
+    {
+      "description": "Control Relay 24VDC #10",
+      "qty": "15",
+      "unit_price": "718.50",
+      "tax_rate": "28",
+      "amount": "10777.50"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #11",
+      "qty": "14",
+      "unit_price": "1383.50",
+      "tax_rate": "0",
+      "amount": "19369.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #12",
+      "qty": "2",
+      "unit_price": "1410.00",
+      "tax_rate": "18",
+      "amount": "2820.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "107677.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "20465.82",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "128134.32",
+  "words_line": "Rupees One Lakh Twenty-Eight Thousand One Hundred And Forty-Three And Thirty-Two Paise Only",
+  "has_qr": true,
+  "template": "C",
+  "split": "subtle_tamper",
+  "seed": 7,
+  "original_grand_total": "128143.32",
+  "tamper_type": "subtle_tamper_stamp_tilt",
+  "expected_refuse": true
+}

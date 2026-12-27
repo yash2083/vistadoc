@@ -1,0 +1,55 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "34EDACF7604H1ZM",
+  "buyer_gstin": "34OCQCT3370D1ZT",
+  "invoice_number": "VD-E-2026-0015",
+  "invoice_date": "05/09/2026",
+  "place_of_supply": "34-Puducherry",
+  "line_items": [
+    {
+      "description": "Annual Support Retainer #1",
+      "qty": "9",
+      "unit_price": "268.50",
+      "tax_rate": "5",
+      "amount": "2416.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #2",
+      "qty": "14",
+      "unit_price": "923.50",
+      "tax_rate": "5",
+      "amount": "12929.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #3",
+      "qty": "6",
+      "unit_price": "1288.00",
+      "tax_rate": "18",
+      "amount": "7728.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #4",
+      "qty": "20",
+      "unit_price": "590.00",
+      "tax_rate": "28",
+      "amount": "11800.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "34873.50",
+  "cgst": "2731.16",
+  "sgst": "2731.16",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "40353.82",
+  "words_line": null,
+  "has_qr": true,
+  "template": "E",
+  "split": "qr_forged",
+  "seed": 15,
+  "original_grand_total": "40335.82",
+  "tamper_type": "qr_forged",
+  "expected_qr_state": "UNVERIFIED"
+}

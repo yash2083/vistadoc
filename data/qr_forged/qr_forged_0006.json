@@ -1,0 +1,34 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "04EZECX1609N1ZO",
+  "buyer_gstin": "04URVCP8976C1ZA",
+  "invoice_number": "VD-E-2026-0006",
+  "invoice_date": "01/10/2026",
+  "place_of_supply": "04-Chandigarh",
+  "line_items": [
+    {
+      "description": "Industrial Valve Assembly #1",
+      "qty": "19",
+      "unit_price": "733.50",
+      "tax_rate": "0",
+      "amount": "13936.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "13936.50",
+  "cgst": "0.00",
+  "sgst": "0.00",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "13963.50",
+  "words_line": null,
+  "has_qr": true,
+  "template": "E",
+  "split": "qr_forged",
+  "seed": 6,
+  "original_grand_total": "13936.50",
+  "tamper_type": "qr_forged",
+  "expected_qr_state": "UNVERIFIED"
+}

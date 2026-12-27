@@ -1,0 +1,62 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "19QEZCE9233I1Z4",
+  "buyer_gstin": "24KBBCC9943B1ZL",
+  "invoice_number": "VD-E-2026-0006",
+  "invoice_date": "13/10/2026",
+  "place_of_supply": "24-Gujarat",
+  "line_items": [
+    {
+      "description": "Thermal Paste Tube 50g #1",
+      "qty": "7",
+      "unit_price": "909.50",
+      "tax_rate": "18",
+      "amount": "6366.50"
+    },
+    {
+      "description": "Hydraulic Pump Seal #2",
+      "qty": "6",
+      "unit_price": "312.00",
+      "tax_rate": "5",
+      "amount": "1872.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #3",
+      "qty": "5",
+      "unit_price": "749.50",
+      "tax_rate": "0",
+      "amount": "3747.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #4",
+      "qty": "6",
+      "unit_price": "689.50",
+      "tax_rate": "12",
+      "amount": "4137.00"
+    },
+    {
+      "description": "Control Relay 24VDC #5",
+      "qty": "2",
+      "unit_price": "330.00",
+      "tax_rate": "12",
+      "amount": "660.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "16783.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1815.21",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "18589.21",
+  "words_line": "Rupees Eighteen Thousand Five Hundred And Ninety-Eight And Twenty-One Paise Only",
+  "has_qr": false,
+  "template": "E",
+  "split": "subtle_tamper",
+  "seed": 6,
+  "original_grand_total": "18598.21",
+  "tamper_type": "subtle_tamper_stamp_tilt",
+  "expected_refuse": true
+}

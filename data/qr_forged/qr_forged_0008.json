@@ -1,0 +1,76 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "34ORCCI6269Z1Z2",
+  "buyer_gstin": "22MUZCU9574W1Z4",
+  "invoice_number": "VD-D-2026-0008",
+  "invoice_date": "26 Sep 2026",
+  "place_of_supply": "22-Chattisgarh",
+  "line_items": [
+    {
+      "description": "Annual Support Retainer #1",
+      "qty": "5",
+      "unit_price": "111.50",
+      "tax_rate": "18",
+      "amount": "557.50"
+    },
+    {
+      "description": "Annual Support Retainer #2",
+      "qty": "17",
+      "unit_price": "636.50",
+      "tax_rate": "5",
+      "amount": "10820.50"
+    },
+    {
+      "description": "SS Fastener Kit M8 #3",
+      "qty": "11",
+      "unit_price": "946.00",
+      "tax_rate": "0",
+      "amount": "10406.00"
+    },
+    {
+      "description": "Freight & Packing Service #4",
+      "qty": "14",
+      "unit_price": "259.50",
+      "tax_rate": "0",
+      "amount": "3633.00"
+    },
+    {
+      "description": "Freight & Packing Service #5",
+      "qty": "16",
+      "unit_price": "1100.50",
+      "tax_rate": "18",
+      "amount": "17608.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #6",
+      "qty": "6",
+      "unit_price": "1080.00",
+      "tax_rate": "12",
+      "amount": "6480.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #7",
+      "qty": "4",
+      "unit_price": "150.50",
+      "tax_rate": "12",
+      "amount": "602.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "50107.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "4660.66",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "54776.66",
+  "words_line": null,
+  "has_qr": true,
+  "template": "D",
+  "split": "qr_forged",
+  "seed": 8,
+  "original_grand_total": "54767.66",
+  "tamper_type": "qr_forged",
+  "expected_qr_state": "UNVERIFIED"
+}

@@ -1,0 +1,90 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "03PVLCK0274V1ZA",
+  "buyer_gstin": "03GUCCC7917F1ZN",
+  "invoice_number": "VD-D-2026-0014",
+  "invoice_date": "19 Aug 2026",
+  "place_of_supply": "03-Punjab",
+  "line_items": [
+    {
+      "description": "Annual Support Retainer #1",
+      "qty": "19",
+      "unit_price": "683.50",
+      "tax_rate": "12",
+      "amount": "12986.50"
+    },
+    {
+      "description": "SS Fastener Kit M8 #2",
+      "qty": "7",
+      "unit_price": "1473.50",
+      "tax_rate": "5",
+      "amount": "10314.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #3",
+      "qty": "4",
+      "unit_price": "203.00",
+      "tax_rate": "28",
+      "amount": "812.00"
+    },
+    {
+      "description": "Control Relay 24VDC #4",
+      "qty": "11",
+      "unit_price": "991.00",
+      "tax_rate": "0",
+      "amount": "10901.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #5",
+      "qty": "2",
+      "unit_price": "833.00",
+      "tax_rate": "5",
+      "amount": "1666.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #6",
+      "qty": "13",
+      "unit_price": "429.50",
+      "tax_rate": "5",
+      "amount": "5583.50"
+    },
+    {
+      "description": "SS Fastener Kit M8 #7",
+      "qty": "13",
+      "unit_price": "783.00",
+      "tax_rate": "18",
+      "amount": "10179.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #8",
+      "qty": "19",
+      "unit_price": "897.00",
+      "tax_rate": "0",
+      "amount": "17043.00"
+    },
+    {
+      "description": "Freight & Packing Service #9",
+      "qty": "3",
+      "unit_price": "1062.00",
+      "tax_rate": "18",
+      "amount": "3186.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "72671.50",
+  "cgst": "2534.82",
+  "sgst": "2534.82",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "77714.15",
+  "words_line": null,
+  "has_qr": true,
+  "template": "D",
+  "split": "qr_forged",
+  "seed": 14,
+  "original_grand_total": "77741.15",
+  "tamper_type": "qr_forged",
+  "expected_qr_state": "UNVERIFIED"
+}

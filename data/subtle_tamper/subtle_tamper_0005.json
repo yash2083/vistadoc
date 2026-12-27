@@ -1,0 +1,83 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "34GGCCY0560D1Z8",
+  "buyer_gstin": "26TCXCO2908R1ZS",
+  "invoice_number": "VD-D-2026-0005",
+  "invoice_date": "15 Aug 2026",
+  "place_of_supply": "26-Dadar and Nagar Haveli",
+  "line_items": [
+    {
+      "description": "Industrial Valve Assembly #1",
+      "qty": "8",
+      "unit_price": "1016.50",
+      "tax_rate": "12",
+      "amount": "8132.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #2",
+      "qty": "1",
+      "unit_price": "494.50",
+      "tax_rate": "12",
+      "amount": "494.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #3",
+      "qty": "3",
+      "unit_price": "625.50",
+      "tax_rate": "28",
+      "amount": "1876.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #4",
+      "qty": "9",
+      "unit_price": "1459.50",
+      "tax_rate": "28",
+      "amount": "13135.50"
+    },
+    {
+      "description": "Steel Flange DN50 #5",
+      "qty": "18",
+      "unit_price": "481.50",
+      "tax_rate": "28",
+      "amount": "8667.00"
+    },
+    {
+      "description": "Steel Flange DN50 #6",
+      "qty": "13",
+      "unit_price": "770.50",
+      "tax_rate": "12",
+      "amount": "10016.50"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #7",
+      "qty": "13",
+      "unit_price": "403.50",
+      "tax_rate": "0",
+      "amount": "5245.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #8",
+      "qty": "20",
+      "unit_price": "792.00",
+      "tax_rate": "28",
+      "amount": "15840.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "63407.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "13302.48",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "76790.98",
+  "words_line": "Rupees Seventy-Six Thousand Seven Hundred And Nine And Ninety-Eight Paise Only",
+  "has_qr": true,
+  "template": "D",
+  "split": "subtle_tamper",
+  "seed": 5,
+  "original_grand_total": "76709.98",
+  "tamper_type": "subtle_tamper_stamp_tilt",
+  "expected_refuse": true
+}

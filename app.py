@@ -4,6 +4,7 @@ Run:
   pip install -r requirements-ui.txt
   python app.py
 """
+import copy
 import html
 import inspect
 import json
@@ -20,9 +21,11 @@ if str(ROOT) not in sys.path:
 
 from eval.evaluate import _truth_fields, _val  # noqa: E402
 from eval.evaluate_cord import FIELDS as CORD_FIELDS, R1_CORD, R3_CORD, _norm_doc, cord_checks  # noqa: E402
+from eval.faults import _bump, _bump_gstin_char, _transpose, _valid_other_gstin, consistent_tamper, row_swap, rs, subtotal_as_total  # noqa: E402
 from vista.checks import run as run_checks  # noqa: E402
 from vista.decide import NON_CRITICAL, decide  # noqa: E402
 from vista.localise import suspects  # noqa: E402
+from vista.normalise import money  # noqa: E402
 from vista.pipeline import resized_copy  # noqa: E402
 from vista.prompts import R1, R2, R3, TARGETED  # noqa: E402
 from vista.qr import read_qr  # noqa: E402
@@ -785,6 +788,180 @@ def _reread_table() -> str:
     )
 
 
+def _scoping_fig():
+    data = _load("ablation_scoping.json").get("splits", {})
+    if not data:
+        return go.Figure()
+    names = ["dev", "test_clean", "test_degraded", "hard", "qr_edited", "injection"]
+    frozen = [data[k]["frozen_V_strict_silent_per_1000"] for k in names]
+    scoped = [data[k]["scoped_V_strict"]["silent_per_1000"] for k in names]
+    fig = go.Figure([
+        go.Bar(name="Frozen V-strict (desc bundled)", x=names, y=frozen, marker_color="#a8a29e", text=[f"{v:.1f}" for v in frozen], textposition="outside"),
+        go.Bar(name="Scoped V-strict (post-freeze)", x=names, y=scoped, marker_color="#166534", text=[f"{v:.1f}" for v in scoped], textposition="outside"),
+    ])
+    lay = _base_layout("Post-freeze ablation: sub-attribute witness scoping", "Silent errors / 1,000", 340)
+    lay.update(barmode="group", legend=dict(orientation="h", x=0.0, y=1.12, font=dict(size=12, color="#44403c")))
+    lay["yaxis"]["range"] = [0, max(frozen + [5]) * 1.28]
+    fig.update_layout(**lay)
+    return fig
+
+
+def _corr_fig():
+    data = _load("failure_correlation.json").get("by_field_group", {})
+    if not data:
+        return go.Figure()
+    items = sorted(data.items(), key=lambda x: x[1]["p_r3_agrees_on_wrong"])
+    labels = [f"{k} (n={v['r1_wrong']})" for k, v in items]
+    pcts = [100 * v["p_r3_agrees_on_wrong"] for _, v in items]
+    cols = ["#991b1b" if p >= 40 else ("#92400e" if p >= 20 else "#a8a29e") for p in pcts]
+    fig = go.Figure(go.Bar(
+        x=pcts, y=labels, orientation="h", marker_color=cols,
+        text=[f"{p:.1f}%" for p in pcts], textposition="outside", textfont=dict(size=12, color="#1c1917"),
+    ))
+    lay = _base_layout("How often R3 repeats R1's wrong value", "P(R3 agrees | R1 wrong) %", 340)
+    lay["xaxis"]["range"] = [0, max(pcts + [10]) * 1.25]
+    lay["margin"] = dict(l=170, r=24, t=54, b=48)
+    fig.update_layout(**lay)
+    return fig
+
+
+def _unlock_fig():
+    data = _load("unlock_analysis.json").get("splits", {})
+    if not data:
+        return go.Figure()
+    names = ["dev", "test_clean", "test_degraded", "hard"]
+    fig = go.Figure([
+        go.Bar(name="Current strict STP%", x=names, y=[data[k]["current_stp_pct"] for k in names], marker_color="#d6d3d1"),
+        go.Bar(name="With signed QR", x=names, y=[data[k]["with_qr_stp_pct"] for k in names], marker_color="#166534",
+               text=[f"{data[k]['with_qr_stp_pct']:.0f}%" for k in names], textposition="outside"),
+    ])
+    lay = _base_layout("Strict full-document pass rate when adding a signed QR", "Invoices cleared (%)", 340)
+    lay.update(barmode="group", legend=dict(orientation="h", x=0.0, y=1.12, font=dict(size=12, color="#44403c")))
+    lay["yaxis"]["range"] = [0, 78]
+    fig.update_layout(**lay)
+    return fig
+
+
+TAMPER_OPTIONS = (
+    "Original clean invoice (dev_0003)",
+    "Add ₹1 to Grand Total",
+    "Transpose two digits in Grand Total",
+    "Report Subtotal as Grand Total",
+    "Change 1 digit in Line 1 amount",
+    "Swap two line-item amounts",
+    "Flip 1 character in Seller GSTIN",
+    "Replace Seller GSTIN with another valid GSTIN (no QR)",
+    "Alter all numbers consistently (words intact, no QR)",
+    "Alter all numbers + remove words + forged QR",
+)
+
+
+def _run_tamper_lab(attack: str):
+    """Run live deterministic checks on dev_0003 under the selected tampering scenario."""
+    img = ROOT / "data" / "dev" / "dev_0003.png"
+    pub = (ROOT / "data" / "dev" / "qr_public_key.pem").read_bytes()
+    base_r1 = parse_json(READER.ask(img, R1))
+    base_w = READER.ask(img, R2)
+    base_state, base_qr = read_qr(img, pub)
+
+    d = copy.deepcopy(base_r1)
+    w = base_w
+    qr_state, qr = base_state, dict(base_qr)
+    target = None
+    lesson = "All critical fields carry independent witnesses and pass every check."
+
+    if attack == "Add ₹1 to Grand Total":
+        d["grand_total"] = rs(money(d["grand_total"]) + 100)
+        target = "grand_total"
+        lesson = "Caught by K4 (total reconciliation), K8 (amount in words), and W-QR."
+    elif attack == "Transpose two digits in Grand Total":
+        d["grand_total"] = _transpose(d["grand_total"])
+        target = "grand_total"
+        lesson = "Even a subtle digit swap fails arithmetic (K4), words (K8), and signed QR."
+    elif attack == "Report Subtotal as Grand Total":
+        subtotal_as_total(d)
+        target = "grand_total"
+        lesson = "Caught immediately by K4, K8, and QR — even when both reads agree on the subtotal."
+    elif attack == "Change 1 digit in Line 1 amount":
+        d["line_items"][0]["amount"] = _bump(d["line_items"][0]["amount"])
+        target = "line_items.0"
+        lesson = "Caught by K1.0, K2, and K3. The localiser isolates Line 1 as the sole suspect."
+    elif attack == "Swap two line-item amounts":
+        row_swap(d)
+        target = "line_items.0"
+        lesson = "Line sums still match the subtotal, so K2 passes — K1.0 catches the row mismatch."
+    elif attack == "Flip 1 character in Seller GSTIN":
+        d["seller_gstin"] = _bump_gstin_char(d["seller_gstin"])
+        target = "seller_gstin"
+        lesson = "Caught by GSTIN Mod-36 check digit (K6) and W-QR."
+    elif attack == "Replace Seller GSTIN with another valid GSTIN (no QR)":
+        d["seller_gstin"] = _valid_other_gstin(d["seller_gstin"])
+        qr_state, qr = "NONE", {}
+        target = "seller_gstin"
+        lesson = "Honest limitation: without a verified QR, a valid check-digit impostor passes K6."
+    elif attack == "Alter all numbers consistently (words intact, no QR)":
+        consistent_tamper(d)
+        qr_state, qr = "NONE", {}
+        target = "grand_total"
+        lesson = "Arithmetic K1-K4 all pass on consistent tampering — only Amount in words (K8) catches it."
+    elif attack == "Alter all numbers + remove words + forged QR":
+        consistent_tamper(d)
+        w = "NONE"
+        qr_state, qr = "UNVERIFIED", {}
+        target = "grand_total"
+        lesson = "Honest limitation: forged QR is rejected as UNVERIFIED (no witness), yet self-consistent math passes W-ARITH without words or a trusted QR."
+
+    # Simulate systematic VLM error: both R1 and R3 see the exact same tampered values.
+    checks = run_checks(d, w)
+    sus = suspects(d, w)
+    decisions = decide(d, d, checks, qr=qr, strict=True)
+
+    failed = [c for c in checks if c.status == "FAIL"]
+    crit = [v for k, v in decisions.items() if k not in NON_CRITICAL]
+    straight = crit and all(v["accept"] for v in crit)
+    sus_txt = ", ".join("{" + ", ".join(_field_label(x) for x in sorted(s)) + "}" for s in sus) or "none"
+
+    if straight:
+        status_cls = "ok"
+        head = "Cleared automatically (STRAIGHT_THROUGH)"
+    else:
+        status_cls = "warn"
+        head = "Blocked and sent for review (NEEDS_REVIEW)"
+
+    t_status = ""
+    if target and target in decisions:
+        td = decisions[target]
+        t_status = f" · Target field <b>{_e(_field_label(target))}</b>: {_tag(td['status'])}"
+        if td["accept"]:
+            t_status += " (slipped through)"
+
+    banner = (
+        f'<div class="vd-status-line"><b class="{status_cls}">{head}</b>'
+        f" · QR: <code>{_e(qr_state)}</code> · Suspects: <code>{_e(sus_txt)}</code>{t_status}</div>"
+        f'<p class="vd-note">{_e(lesson)}</p>'
+    )
+    fail_list = ", ".join(f"{CHECK_NAMES.get(c.id.split('.')[0], c.id)} ({c.id})" for c in failed) or "none"
+    rows = []
+    for k in ("seller_gstin", "taxable_value", "igst", "grand_total", "line_items.0", "line_items.1"):
+        if k not in decisions:
+            continue
+        dec = decisions[k]
+        val = _val_text(k, _val(d, k))
+        cls = ' class="flagged"' if (k == target and attack != TAMPER_OPTIONS[0]) else ""
+        wits = ", ".join(WITNESS_NAMES.get(x, x) for x in dec["witnesses"]) or "—"
+        fails = ", ".join(dec["failed"]) or "—"
+        rows.append(
+            f"<tr{cls}><td>{_e(_field_label(k))}</td><td class='mono'>{_e(val)}</td>"
+            f"<td>{_tag(dec['status'])}<span class='sub'>Witness: {_e(wits)} · Failed: {_e(fails)}</span></td></tr>"
+        )
+    tbl = (
+        f'<p class="vd-summary-rules"><b>Failed rules:</b> {_e(fail_list)}</p>'
+        '<table class="vd-tbl"><thead><tr><th>Field</th><th>Value submitted to gate</th><th>Decision</th></tr></thead>'
+        f"<tbody>{''.join(rows)}</tbody></table>"
+    )
+    return banner, tbl
+
+
 def _cord_view(cord_id: str):
     truths = json.loads((ROOT / "data" / "cord_v2" / "truth.json").read_text(encoding="utf-8"))
     t = next(r for r in truths if r["id"] == cord_id)
@@ -894,14 +1071,30 @@ def build_app():
                         outputs=[ex_split, ex_doc, ex_img, ex_status, ex_rules, ex_tbl, ex_raw],
                     )
 
+            with gr.Tab("Tamper lab"):
+                gr.HTML(
+                    '<p class="vd-note">Starts from a real cached clean invoice (<code>dev_0003</code>, cleared automatically). '
+                    'Pick any tampering scenario to simulate a systematic error where both reads agree on the altered value, and watch the verifier respond live. '
+                    'Includes two honest limitations where a check passes without a trusted QR.</p>'
+                )
+                tamper_radio = gr.Radio(choices=list(TAMPER_OPTIONS), value=TAMPER_OPTIONS[0], label="Scenario")
+                init_tb, init_tt = _run_tamper_lab(TAMPER_OPTIONS[0])
+                t_banner = gr.HTML(value=init_tb)
+                t_table = gr.HTML(value=init_tt)
+                tamper_radio.change(_run_tamper_lab, inputs=[tamper_radio], outputs=[t_banner, t_table])
+
             with gr.Tab("Faults & audits"):
                 gr.HTML(
-                    '<p class="vd-note">Fault injection measures the verifier itself (without a GPU). '
-                    'The contamination test checks whether Patram reads the amount-in-words line faithfully when printed digits are altered.</p>'
+                    '<p class="vd-note">Fault injection measures the verifier itself (no GPU). '
+                    'The post-freeze charts below show sub-attribute witness scoping, how often R3 repeats R1 errors, and how signed QR codes unlock strict straight-through approval.</p>'
                 )
                 with gr.Row():
                     gr.Plot(value=_fault_fig())
                     gr.Plot(value=_contamination_fig())
+                with gr.Row():
+                    gr.Plot(value=_scoping_fig())
+                    gr.Plot(value=_corr_fig())
+                gr.Plot(value=_unlock_fig())
 
                 wm_dd = gr.Dropdown(choices=wm_docs, value="words_mismatch_0003", label="Mismatched-words sample")
                 with gr.Row():
