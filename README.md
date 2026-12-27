@@ -107,6 +107,26 @@ All gates score the exact same truth field list per page (3,643 fields across 22
   - `qr_forged` (15 pages, attacker RSA key matching fake total): **`15 / 15 UNVERIFIED`** forged QRs rejected, **`0 / 15`** forged totals accepted (`B0` 131.69 → `B2` 74.07 → `V-strict` 16.46; on `qr_forged_0006` Patram read back the *original* true `13,936.50` instead of the forged `13,963.50`, and the other 3 were `M8→MB` description typos).
   - `subtle_tamper` (15 pages, digit-transposition edit + rubber stamp + phone perspective tilt): **`15 / 15` (`100.0%`)** tampered totals refused; `V-strict` **beats `B3`** again (**`92.05` → `41.84` (`B2`) → `8.37` (`B3`) → `4.18` (`V-strict`)**; the 1 slip was `M8→MB`).
 
+### Error Recall, ₹-Weighted Silent Error & Latency ([eval/extra_metrics.py](eval/extra_metrics.py), [results/extra_metrics.json](results/extra_metrics.json))
+
+*Zero-GPU post-freeze validation replayed from `outputs/cache/` (`frozen` tag untouched).*
+
+| Split | `B0` Errors | `B2` Recall | **`V-strict` Recall** | `V-strict` Clean-Accept | `V-strict` Review Prec. |
+|---|---:|---:|---:|---:|---:|
+| `dev` (`A`–`B`) | 15 | 20.0% | **100.0%** | 78.3% | 10.1% |
+| `test_clean` | 96 | 55.2% | **93.8%** | 57.6% | 18.8% |
+| `test_degraded` | 138 | 65.2% | **94.2%** | 55.2% | 24.9% |
+| `hard` | 58 | 62.1% | **87.9%** | 62.5% | 23.4% |
+| `qr_edited` | 18 | 66.7% | **88.9%** | 51.1% | 13.1% |
+| `injection` | 27 | 40.7% | **77.8%** | 62.1% | 20.2% |
+| `qr_forged` *(post-freeze)* | 32 | 43.8% | **87.5%** | 29.4% | 15.8% |
+| `subtle_tamper` *(post-freeze)* | 22 | 54.5% | **95.5%** | 43.3% | 14.6% |
+| `CORD-v2` *(real receipts)* | 27 | 92.6% | **96.3%** | 77.9% | 38.2% |
+
+- **₹-weighted silent error (205 natural invoice pages: `dev`, `test_clean`, `test_degraded`, `hard`, `injection`):** across all parseable money fields (`grand_total`, `taxable_value`, taxes, charges, and `line_items.i` amounts), `B0` silently passed **₹99,22,901.32** (+1 missing field) and `B2` (`R1 == R3`) silently passed **₹99,05,684.00** (dominated by `hard_0020`: ₹99,01,386.00; plus `test_0003_jpeg` ₹2,000.00 and `test_0057_jpeg` ₹2,000.00). `B3`, **`V-strict`**, and **`V-balanced`** all passed **₹0.00** (`0` missing). *(Tampered splits are excluded from INR error sums and scored on refusal rate: `15/15` refused on each.)*
+- **Deterministic verifier CPU overhead (`test_clean`, `n=60`, `Darwin arm64`):** rules + localise + decide = **`0.92 ms` p50** (`25.71 ms` p95); QR decode + RS256 verify = **`42.84 ms` p50** (`63.80 ms` p95); total verifier **`46.06 ms` p50** (`91.30 ms` p95) — **< 0.1%** of Patram's GPU time. (`R3` `0.85×` resize prep: `77.00 ms` p50.)
+- **Patram A10 latency & cost (`modal_smoke.json`, `n=3` pages, `v1` prompts — not a p95 benchmark):** per-page `R1+R2+R3` took `29.9 s` (`dev_0002`), `56.5 s` (`dev_0003`), and `77.2 s` (`dev_0006`) — mean **`54.5 s` vs `26.4 s` for `R1` alone (`2.07×` overhead**, not `3×`, because `R2` is only `1.8–2.7 s`). Estimated cost at `\$1.06/hr`: **`\$0.0088–\$0.0227/page`** (`B0`: `\$0.0042–\$0.0109/page`). Aggregate run throughput: `~4.0 A10 GPU-hrs / 1,014 calls ≈ 14.2 s/call avg` *(per-call timestamps are not saved in `outputs/cache/*.json`)*.
+
 ### External Real-Receipt Check: CORD-v2 (`naver-clova-ix/cord-v2`, CC BY 4.0)
 
 100 real photographed Indonesian receipts (no GSTIN, invoice ID/date, words line, or QR; 217 scored numeric fields, `100.0%` `R1` parse rate, 2 calls/page: `R1_CORD` + `R3_CORD`). Tests generalisation of arithmetic gating (`C1`/`C2`) and abstention only—not GST rules.
@@ -148,6 +168,7 @@ python eval/evaluate.py --split test --data-dir data/subtle_tamper --cached --re
 python eval/ablation_scoping.py
 python eval/correlation.py
 python eval/unlock_analysis.py
+python eval/extra_metrics.py   # error recall, INR silent error, CPU verifier latency & A10 cost table
 
 # Optional: launch the interactive Gradio dashboard (100% offline, GPU-free)
 pip install -r requirements-ui.txt
@@ -171,13 +192,13 @@ LICENSE         # MIT License
 requirements.txt / requirements-ui.txt / requirements-gpu.txt
 vista/          # reader, prompts (v2), normalise, qr, checks, localise, decide, pipeline
 data/           # generate.py, generate_ext.py, degrade.py, tamper.py, prepare_cord.py, FROZEN_SHA256.txt, dev/ + 6 frozen splits + 2 post-freeze splits + cord_v2/ meta
-eval/           # evaluate.py, evaluate_cord.py, faults.py, metrics.py, ablation_scoping.py, correlation.py, unlock_analysis.py
+eval/           # evaluate.py, evaluate_cord.py, faults.py, metrics.py, ablation_scoping.py, correlation.py, unlock_analysis.py, extra_metrics.py
 scripts/        # run_patram.py (HF adapter), run_modal.py, run_modal_extra.py, run_modal_ext.py, deploy_dashboard.py
 colab/          # vistadoc_patram.ipynb
 kaggle_job/     # run_smoke.py, kernel-metadata.json
 docs/           # writeup.md, track3_checklist.md
 outputs/cache/  # 1,014 raw Patram responses for byte-for-byte offline reproduction
-results/        # frozen + post-freeze eval JSONs, ablation_scoping, failure_correlation, unlock_analysis, localisation, reread_eval, faults*.json
+results/        # frozen + post-freeze eval JSONs, extra_metrics, ablation_scoping, failure_correlation, unlock_analysis, localisation, reread_eval, faults*.json
 tests/          # test_core.py, test_eval.py (17 unit tests)
 ```
 
