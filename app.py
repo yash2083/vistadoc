@@ -110,10 +110,15 @@ CSS = f"""
   font-size: 15px !important;
   line-height: 1.55 !important;
 }}
-html, body, gradio-app, gradio-app > .gradio-container-parent, .main, .app {{
+html, body, gradio-app {{
   background: #111111 !important;
   min-height: 100vh !important;
   margin: 0 !important;
+}}
+.gradio-container main,
+.gradio-container .main,
+.gradio-container .app {{
+  background: transparent !important;
 }}
 .gradio-container {{
   color-scheme: light !important;
@@ -963,7 +968,7 @@ def _build_light_theme():
         font_mono=gr.themes.GoogleFont("IBM Plex Mono"),
     )
     pairs = {
-        "body_background_fill": "#111111",
+        "body_background_fill": "#fafaf9",
         "body_text_color": "#1c1917",
         "body_text_color_subdued": "#57534e",
         "background_fill_primary": "#ffffff",
