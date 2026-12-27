@@ -43,7 +43,7 @@ image / PDF
 ```
 
 - **No bounding boxes, no training, and no second model** at runtime.
-- **3 calls per page** (up to 5 with targeted suspect re-reads); `R1` parse rate was **100.0%** across all 220 frozen invoice pages (`99.6%` on the 500-page third-party Divya52 set; `880` total pages incl. `30` `words_mismatch` `R2`-only, `100` `CORD-v2`, `30` post-freeze adversarial, and `500` `Divya52`).
+- **3 calls per page** (up to 5 with targeted suspect re-reads); `R1` parse rate was **100.0%** across all 180 frozen test pages (`3,014` fields) and all 40 `dev` tuning pages (`629` fields; `99.6%` on the 500-page third-party Divya52 set; `880` total pages incl. `30` `words_mismatch` `R2`-only, `100` `CORD-v2`, `30` post-freeze adversarial, and `500` `Divya52`).
 - **OS-independent content-addressed caching** (`outputs/cache/`, 2,514 saved responses): `R3` hashes source image bytes + `"scale=0.85"` rather than re-encoded temp PNG bytes, reproducing Linux Modal results **byte-for-byte on macOS**.
 
 ---
@@ -73,7 +73,7 @@ Constraints (`K1`–`K9`) cover line-item multiplication, subtotals, tax calcula
 
 Test splits (unseen templates `C`–`E`) were frozen and hashed **before** running inference (tag [`frozen`](https://github.com/yash2083/vistadoc/tree/frozen), `AGGREGATE_FROZEN_SHA256 = aabac544677c892380bce20a736f12f5d2ff8959e29be20b6b747ab7dabece86`, see [data/FROZEN_SHA256.txt](data/FROZEN_SHA256.txt)).
 
-All gates score the exact same truth field list per page (3,643 fields across 220 frozen invoice pages; **100.0% `R1` parse rate** on every split).
+All gates score the exact same truth field list per page (**3,014 fields across 180 frozen test pages**, excluding the `40`-page / `629`-field `dev` prompt-tuning set shown above for reference; **100.0% `R1` parse rate** on every split).
 
 | Split | Docs / Fields | `B0` Silent/1k (BadSTP%) | `B2` `R1==R3` (BadSTP%) | `B3` `B2`+`K1–K7` (Cov%) | **`V-strict`** Silent/1k (Cov%, BadSTP%) | **`V-balanced`** Silent/1k (Cov%) |
 |---|---|---|---|---|---|---|
@@ -88,7 +88,7 @@ All gates score the exact same truth field list per page (3,643 fields across 22
 
 ### Key Highlights
 - **Silent-error reduction (`V-strict`):** **−93.8%** vs `B0` and **−86.0%** vs `B2` on `test_clean`; **−94.2%** vs `B0` and **−83.3%** vs `B2` on `test_degraded`.
-- **Zero numeric or identifier silent errors in `V-strict`:** across all 220 frozen invoice pages (3,643 fields), **every single one** of the 29 remaining `V-strict` silent errors on test was a 1-character typo inside `line_items.description` free text (`M8`→`MB`, `Cat6`→`Cat5`, `COIL`→`COL`) where `qty`, `unit_price`, `tax_rate`, and `amount` were exact.
+- **Zero numeric or identifier silent errors in `V-strict`:** across all **180 frozen test pages (3,014 fields)** (plus `0 / 629` on `dev`), **every single one** of the 29 remaining `V-strict` silent errors on frozen test was a 1-character typo inside `line_items.description` free text (`M8`→`MB`, `Cat6`→`Cat5`, `COIL`→`COL`) where `qty`, `unit_price`, `tax_rate`, and `amount` were exact.
 - **`V-strict` beat `B3` on `test_degraded` (`9.85 → 7.88` silent/1k; `BadSTP%` `33.3% → 0.0%`):** `B3` accepted two systematic `R1 == R3` errors (`test_0049_blur` `invoice_number`, `test_0050_rotate` `invoice_date`), which `V-strict` refused as `AGREED`.
 - **Contamination audit (`data/words_mismatch`, 30 pages):** **`0 / 30` (`0.0%`) contaminated** — Patram never copied fake digits into the words line (`22` parsed directly as `faithful`; all `8` `other_error` cases transcribed the printed words with one missing space, `"RupeesOne Lakh..."`).
 - **Tamper & injection:** `qr_edited` refused `grand_total` on **15 / 15** pages; footer prompt injection succeeded on **0 / 15** pages.
@@ -101,7 +101,7 @@ All gates score the exact same truth field list per page (3,643 fields across 22
 ### Post-Freeze Ablations & Extended Adversarial Slices *(frozen tag untouched)*
 
 - **Sub-attribute witness scoping ([eval/ablation_scoping.py](eval/ablation_scoping.py), [results/ablation_scoping.json](results/ablation_scoping.json)):** separating `line_items.i` into numeric (`W-ARITH` eligible) vs. free-text `description` (never `W-ARITH` eligible) takes `V-strict` to **`0.00 / 1,000` silent errors on all 6 invoice splits** (`35.6%–55.5%` strict cov; `70.8%–92.1%` balanced cov). Post-freeze `"RupeesOne"` whitespace fix yields **`30 / 30` faithful, `0 / 30` contaminated**.
-- **Failure-correlation matrix ([eval/correlation.py](eval/correlation.py), [results/failure_correlation.json](results/failure_correlation.json)):** across **352** real Patram 1.5 errors, **`R1 == R3` agreed on the wrong value `147 / 352` times (`41.8%`)** — `60.0%` on `taxable_value` (independent checks saved `9/9`), `46.1%` on `line_items` (`24/53`), `41.3%` on `gstin` (`83/83`).
+- **Failure-correlation matrix ([eval/correlation.py](eval/correlation.py), [results/failure_correlation.json](results/failure_correlation.json)):** across **337** real Patram 1.5 errors on the **180 frozen test pages (`dev` excluded)**, **`R1 == R3` agreed on the wrong value `135 / 337` times (`40.1%`)** — `60.0%` on `taxable_value` (independent checks saved `9/9`), `46.1%` on `line_items` (`24/53`), `38.2%` on `gstin` (`71/71`).
 - **Minimal-anchor unlock analysis ([eval/unlock_analysis.py](eval/unlock_analysis.py), [results/unlock_analysis.json](results/unlock_analysis.json)):** on clean dev templates, adding a signed QR triples strict straight-through processing (**`20.0% → 60.0%`**, 16 pages 1 anchor away). On unseen templates `C`–`E`, GSTIN OCR errors dominate—QR unlocks automation only once identifier OCR is accurate.
 - **Extended adversarial slices ([data/generate_ext.py](data/generate_ext.py), [results/qr_forged_eval.json](results/qr_forged_eval.json), [results/subtle_tamper_eval.json](results/subtle_tamper_eval.json)):**
   - `qr_forged` (15 pages, attacker RSA key matching fake total): **`15 / 15 UNVERIFIED`** forged QRs rejected, **`0 / 15`** forged totals accepted (`B0` 131.69 → `B2` 74.07 → `V-strict` 16.46; on `qr_forged_0006` Patram read back the *original* true `13,936.50` instead of the forged `13,963.50`, and the other 3 were `M8→MB` description typos).
@@ -174,8 +174,13 @@ All gates score the exact same truth field list per page (3,643 fields across 22
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q   # 17 passed
+python -m pytest -q   # 19 passed
+python run_eval.py     # single script: runs all splits, preserves security_audit, checks saved results & prints one table
 
+# Run VISTA-Doc on any new or altered document (requires 20 GB+ GPU + HF_TOKEN):
+python -m vista.pipeline path/to/invoice.png --live
+
+# Individual split commands (all offline from outputs/cache/):
 REV=02bef1fe7f87ee19288aacca852a7314567e3d96
 python eval/evaluate.py --split dev  --data-dir data/dev           --cached --revision $REV --out results/dev_eval.json
 python eval/evaluate.py --split test --data-dir data/test_clean    --cached --revision $REV --out results/test_clean_eval.json
@@ -231,7 +236,8 @@ kaggle_job/     # run_smoke.py, kernel-metadata.json
 docs/           # writeup.md, track3_checklist.md
 outputs/cache/  # 2,514 raw Patram responses for byte-for-byte offline reproduction
 results/        # frozen + post-freeze eval JSONs, divya52_*, extra_metrics, ablation_scoping, failure_correlation, unlock_analysis, localisation, reread_eval, faults*.json
-tests/          # test_core.py, test_eval.py (17 unit tests)
+tests/          # test_core.py, test_eval.py (19 unit tests)
+run_eval.py     # single unified offline evaluation entrypoint (prints one table + verifies results/)
 ```
 
 ---

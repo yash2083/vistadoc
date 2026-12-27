@@ -492,9 +492,9 @@ def _masthead() -> str:
         <div class="note">Degraded scans, strict mode (−94% vs no checks)</div>
       </div>
       <div class="vd-stat">
-        <div class="val">0 / 3,643</div>
-        <div class="key">Numeric or ID errors accepted</div>
-        <div class="note">29 text typos remained in item descriptions</div>
+        <div class="val">0 / 3,014</div>
+        <div class="key">Frozen test numeric / ID errors</div>
+        <div class="note">180 frozen test pages (29 text typos in descriptions)</div>
       </div>
       <div class="vd-stat">
         <div class="val">4.6 / 1,000</div>
@@ -927,7 +927,7 @@ def _corr_fig():
         x=pcts, y=labels, orientation="h", marker_color=cols,
         text=[f"{p:.1f}%" for p in pcts], textposition="outside", textfont=dict(size=12, color="#1c1917"),
     ))
-    lay = _base_layout("How often R3 repeats R1's wrong value", "P(R3 agrees | R1 wrong) %", 340)
+    lay = _base_layout("How often R3 repeats R1's wrong value (180 frozen test pages)", "P(R3 agrees | R1 wrong) %", 340)
     lay["xaxis"]["range"] = [0, max(pcts + [10]) * 1.25]
     lay["margin"] = dict(l=170, r=24, t=54, b=48)
     fig.update_layout(**lay)

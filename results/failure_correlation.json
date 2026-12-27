@@ -1,11 +1,19 @@
 {
-  "label": "POST-FREEZE ANALYSIS (220 invoice pages, real Patram 1.5 errors)",
-  "total_r1_wrong_fields": 352,
-  "total_r1_r3_agreed_wrong_fields": 147,
-  "overall_p_r3_agrees_on_wrong": 0.4176,
+  "label": "POST-FREEZE ANALYSIS (180 frozen test pages; dev excluded)",
+  "dev_excluded": true,
+  "splits": [
+    "test_clean",
+    "test_degraded",
+    "hard",
+    "qr_edited",
+    "injection"
+  ],
+  "total_r1_wrong_fields": 337,
+  "total_r1_r3_agreed_wrong_fields": 135,
+  "overall_p_r3_agrees_on_wrong": 0.4006,
   "by_field_group": {
     "grand_total": {
-      "n": 220,
+      "n": 180,
       "r1_wrong": 7,
       "both_wrong_same": 0,
       "both_wrong_any": 1,
@@ -16,18 +24,18 @@
       "p_rule_saves_when_agree_wrong": null
     },
     "gstin": {
-      "n": 440,
-      "r1_wrong": 201,
-      "both_wrong_same": 83,
-      "both_wrong_any": 165,
-      "r3_caught": 118,
-      "rule_caught_when_agree_wrong": 83,
-      "p_r3_agrees_on_wrong": 0.4129,
-      "p_r3_also_wrong": 0.8209,
+      "n": 360,
+      "r1_wrong": 186,
+      "both_wrong_same": 71,
+      "both_wrong_any": 152,
+      "r3_caught": 115,
+      "rule_caught_when_agree_wrong": 71,
+      "p_r3_agrees_on_wrong": 0.3817,
+      "p_r3_also_wrong": 0.8172,
       "p_rule_saves_when_agree_wrong": 1.0
     },
     "invoice_date": {
-      "n": 220,
+      "n": 180,
       "r1_wrong": 3,
       "both_wrong_same": 1,
       "both_wrong_any": 3,
@@ -38,7 +46,7 @@
       "p_rule_saves_when_agree_wrong": 0.0
     },
     "invoice_number": {
-      "n": 220,
+      "n": 180,
       "r1_wrong": 4,
       "both_wrong_same": 1,
       "both_wrong_any": 3,
@@ -49,7 +57,7 @@
       "p_rule_saves_when_agree_wrong": 0.0
     },
     "line_items": {
-      "n": 1488,
+      "n": 1251,
       "r1_wrong": 115,
       "both_wrong_same": 53,
       "both_wrong_any": 78,
@@ -60,7 +68,7 @@
       "p_rule_saves_when_agree_wrong": 0.4528
     },
     "seller_name": {
-      "n": 220,
+      "n": 180,
       "r1_wrong": 2,
       "both_wrong_same": 0,
       "both_wrong_any": 2,
@@ -71,7 +79,7 @@
       "p_rule_saves_when_agree_wrong": null
     },
     "tax": {
-      "n": 336,
+      "n": 275,
       "r1_wrong": 5,
       "both_wrong_same": 0,
       "both_wrong_any": 0,
@@ -82,7 +90,7 @@
       "p_rule_saves_when_agree_wrong": null
     },
     "taxable_value": {
-      "n": 220,
+      "n": 180,
       "r1_wrong": 15,
       "both_wrong_same": 9,
       "both_wrong_any": 12,
@@ -102,37 +110,37 @@
     "QR"
   ],
   "signal_miss_counts": {
-    "R1": 352,
-    "K1_K4_arith": 253,
-    "K8_words": 347,
-    "R3_agree": 147,
-    "QR": 276,
+    "R1": 337,
+    "R3_agree": 135,
+    "K1_K4_arith": 238,
+    "K8_words": 332,
+    "QR": 267,
     "K6_gstin": 154
   },
   "p_col_misses_given_row_misses": {
     "R1": {
       "R1": 1.0,
-      "R3_agree": 0.4176,
-      "K1_K4_arith": 0.7188,
-      "K6_gstin": 0.4375,
-      "K8_words": 0.9858,
-      "QR": 0.7841
+      "R3_agree": 0.4006,
+      "K1_K4_arith": 0.7062,
+      "K6_gstin": 0.457,
+      "K8_words": 0.9852,
+      "QR": 0.7923
     },
     "R3_agree": {
       "R1": 1.0,
       "R3_agree": 1.0,
-      "K1_K4_arith": 0.7755,
-      "K6_gstin": 0.4354,
+      "K1_K4_arith": 0.7556,
+      "K6_gstin": 0.4741,
       "K8_words": 1.0,
-      "QR": 0.8503
+      "QR": 0.8667
     },
     "K1_K4_arith": {
       "R1": 1.0,
-      "R3_agree": 0.4506,
+      "R3_agree": 0.4286,
       "K1_K4_arith": 1.0,
-      "K6_gstin": 0.2174,
-      "K8_words": 0.9881,
-      "QR": 0.7036
+      "K6_gstin": 0.2311,
+      "K8_words": 0.9874,
+      "QR": 0.7101
     },
     "K6_gstin": {
       "R1": 1.0,
@@ -144,18 +152,18 @@
     },
     "K8_words": {
       "R1": 1.0,
-      "R3_agree": 0.4236,
-      "K1_K4_arith": 0.7205,
-      "K6_gstin": 0.4294,
+      "R3_agree": 0.4066,
+      "K1_K4_arith": 0.7078,
+      "K6_gstin": 0.4488,
       "K8_words": 1.0,
-      "QR": 0.7839
+      "QR": 0.7922
     },
     "QR": {
       "R1": 1.0,
-      "R3_agree": 0.4529,
-      "K1_K4_arith": 0.6449,
-      "K6_gstin": 0.5471,
-      "K8_words": 0.9855,
+      "R3_agree": 0.4382,
+      "K1_K4_arith": 0.633,
+      "K6_gstin": 0.5655,
+      "K8_words": 0.985,
       "QR": 1.0
     }
   }

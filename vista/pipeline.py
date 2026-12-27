@@ -96,17 +96,43 @@ def process(image_path, reader, pub_key=None, strict=True, as_of=None, rereads=F
 
 
 def main():
+    import sys
+
     ap = argparse.ArgumentParser(description="Run VISTA-Doc on one invoice image or single-page PDF")
     ap.add_argument("input", help="Path to PNG, JPG, or single-page PDF")
     ap.add_argument("--cache-dir", default="outputs/cache")
-    ap.add_argument("--revision", required=True, help="Model revision hash matching cache")
+    ap.add_argument("--revision", default="02bef1fe7f87ee19288aacca852a7314567e3d96", help="Model revision hash matching cache")
+    ap.add_argument("--live", action="store_true", help="Run Patram 1.5 live via scripts/run_patram.py on cache misses (requires GPU + HF_TOKEN)")
+    ap.add_argument("--dtype", default="auto", choices=("auto", "float16", "bfloat16"), help="Model dtype when using --live")
+    ap.add_argument("--device-map", default="auto", help="Transformers device_map when using --live")
+    ap.add_argument("--max-new-tokens", type=int, default=2048, help="Max new tokens per call when using --live")
     ap.add_argument("--pub-key", default=None, help="Optional PEM public key for QR verification")
     ap.add_argument("--mode", choices=("strict", "balanced"), default="strict")
     ap.add_argument("--rereads", action="store_true", help="Enable up to 2 targeted suspect re-reads")
     args = ap.parse_args()
     pub = Path(args.pub_key).read_bytes() if args.pub_key else None
-    reader = CachedReader(args.cache_dir, args.revision)
-    print(json.dumps(process(args.input, reader, pub_key=pub, strict=args.mode == "strict", rereads=args.rereads), indent=2))
+    live_fn = None
+    if args.live:
+        root = str(Path(__file__).resolve().parents[1])
+        if root not in sys.path:
+            sys.path.insert(0, root)
+        from scripts.run_patram import make_live_reader
+        live_fn = make_live_reader(
+            revision=args.revision,
+            dtype=args.dtype,
+            device_map=args.device_map,
+            max_new_tokens=args.max_new_tokens,
+        )
+    reader = CachedReader(args.cache_dir, args.revision, live=live_fn)
+    try:
+        out = process(args.input, reader, pub_key=pub, strict=args.mode == "strict", rereads=args.rereads)
+    except KeyError as exc:
+        print(
+            f"Error: {exc}. Pass --live (requires 20 GB+ GPU and HF_TOKEN) to run Patram 1.5 on a new or altered document.",
+            file=sys.stderr,
+        )
+        raise SystemExit(2) from exc
+    print(json.dumps(out, indent=2))
 
 
 if __name__ == "__main__":

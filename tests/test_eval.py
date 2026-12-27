@@ -121,3 +121,59 @@ def test_evaluate_cached_and_contamination(tmp_path):
     )
     cont = evaluate_contamination(wm, wm_reader)
     assert cont["summary"]["faithful"] == 3 and not cont["summary"]["demote_words_witness"]
+
+
+def test_pipeline_live_flag_and_cache_miss(tmp_path, monkeypatch, capsys):
+    import sys
+    import scripts.run_patram as run_patram
+    import vista.pipeline as vp
+
+    img = tmp_path / "altered.png"
+    Image.new("RGB", (64, 64), "white").save(img)
+    cache = tmp_path / "c"
+
+    # Without --live, a new document fails with exit code 2 and a helpful message pointing to --live.
+    monkeypatch.setattr(sys, "argv", ["vista.pipeline", str(img), "--cache-dir", str(cache)])
+    with pytest.raises(SystemExit) as exc:
+        vp.main()
+    assert exc.value.code == 2
+    assert "--live" in capsys.readouterr().err
+
+    # With --live, make_live_reader is called and the fresh document succeeds end-to-end.
+    called = {}
+
+    def fake_make_live(revision, dtype="auto", device_map="auto", max_new_tokens=2048):
+        called["args"] = (revision, dtype, device_map, max_new_tokens)
+
+        def live(image_path, prompt):
+            if "amount in words" in prompt:
+                return WORDS
+            return json.dumps(DOC)
+
+        return live
+
+    monkeypatch.setattr(run_patram, "make_live_reader", fake_make_live)
+    monkeypatch.setattr(sys, "argv", ["vista.pipeline", str(img), "--cache-dir", str(cache), "--live"])
+    vp.main()
+    assert called["args"][0] == "02bef1fe7f87ee19288aacca852a7314567e3d96"
+    out = json.loads(capsys.readouterr().out)
+    assert out["document_id"] == "altered" and out["fields"]["grand_total"]["accept"] is True
+
+
+def test_evaluate_preserves_security_audit(tmp_path):
+    qf = tmp_path / "qr_forged"
+    generate_split(qf, split="dev", count=2, seed=7)
+    pub = (qf / "qr_public_key.pem").read_bytes()
+    truths = {
+        p.with_suffix(".png").read_bytes(): json.loads(p.read_text(encoding="utf-8"))
+        for p in qf.glob("dev_*.json")
+    }
+    first = json.dumps(next(iter(truths.values())))
+    r = CachedReader(
+        tmp_path / "c", "mock-1",
+        live=lambda ip, pr: ((truths.get(ip.read_bytes()) or {}).get("words_line") or "NONE")
+        if "amount in words" in pr else json.dumps(truths.get(ip.read_bytes())) if ip.read_bytes() in truths else first,
+    )
+    rep = evaluate_dir(qf, r, pub_key=pub, n_boot=20, as_of=date(2026, 12, 27))
+    assert "security_audit" in rep and rep["security_audit"]["docs"] == 2
+    assert "label" in rep and "qr_forged" in rep["label"]

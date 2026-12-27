@@ -19,6 +19,34 @@ from vista.reader import CachedReader, parse_json  # noqa: E402
 
 GATES = ("B0", "B1", "B2", "B3", "V-strict", "V-balanced")
 B3_CHECKS = {"K1", "K2", "K3", "K4", "K5", "K6", "K7"}
+EXT_ADV_SPLITS = {"qr_forged", "subtle_tamper"}
+
+
+def compute_security_audit(data_dir, reader, pub_key=None, as_of=None):
+    """Count QR verification states and V-strict grand_total refusals (matches scripts/run_modal_ext.py)."""
+    data_dir = Path(data_dir)
+    qr_states = {}
+    gt_refused = 0
+    docs = 0
+    for img_path in sorted(data_dir.glob("*.png")):
+        if not img_path.with_suffix(".json").exists():
+            continue
+        docs += 1
+        with tempfile.TemporaryDirectory() as tmp:
+            r1 = parse_json(reader.ask(img_path, R1))
+            words = reader.ask(img_path, R2)
+            r3 = parse_json(reader.ask(resized_copy(img_path, tmp, 0.85), R3, key_path=img_path, key_tag="scale=0.85"))
+        st, qr = read_qr(img_path, pub_key) if pub_key else ("NONE", {})
+        qr_states[st] = qr_states.get(st, 0) + 1
+        dec = decide(r1, r3, run(r1, words, as_of=as_of), qr=qr, strict=True)
+        if not dec.get("grand_total", {}).get("accept", False):
+            gt_refused += 1
+    return {
+        "docs": docs,
+        "qr_states": qr_states,
+        "grand_total_refused_by_v_strict": gt_refused,
+        "grand_total_refused_pct": round(100 * gt_refused / docs, 1) if docs else 0,
+    }
 
 
 def _truth_fields(truth):
@@ -127,13 +155,17 @@ def evaluate_dir(data_dir, reader, pub_key=None, n_boot=2000, as_of=None):
             slices[w_slice][g].extend(doc_rows[g])
             slices[q_slice][g].extend(doc_rows[g])
 
-    return {
+    report = {
         "data_dir": str(data_dir),
         "docs": len(docs),
         "r1_parse_rate": parse_ok / len(docs) if docs else 0.0,
         "overall": _summarise(all_rows, n_boot=n_boot),
         "slices": {k: _summarise(v, n_boot=n_boot) for k, v in slices.items() if any(v.values())},
     }
+    if data_dir.name in EXT_ADV_SPLITS:
+        report["security_audit"] = compute_security_audit(data_dir, reader, pub_key=pub_key, as_of=as_of)
+        report["label"] = f"POST-FREEZE EXTENDED ADVERSARIAL SLICE ({data_dir.name})"
+    return report
 
 
 def evaluate_contamination(data_dir, reader):

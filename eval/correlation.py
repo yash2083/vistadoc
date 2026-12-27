@@ -1,6 +1,6 @@
 """Post-freeze analysis: failure-correlation matrix across signals (#5).
 
-Measures quantitatively on real cached Patram 1.5 outputs (220 invoice pages):
+Measures quantitatively on real cached Patram 1.5 outputs (180 frozen test pages; dev excluded):
   1. P(R3 wrong | R1 wrong) by field type — why self-agreement fails on systematic errors.
   2. P(caught by check | R1 == R3 both wrong) — which independent anchor saves the day.
   3. Pairwise failure-correlation heatmap (R1, R3, K1-K4, K6, K8, QR) over error fields.
@@ -26,7 +26,8 @@ from vista.qr import read_qr  # noqa: E402
 from vista.reader import CachedReader, parse_json  # noqa: E402
 
 REV = "02bef1fe7f87ee19288aacca852a7314567e3d96"
-SPLITS = ("dev", "test_clean", "test_degraded", "hard", "qr_edited", "injection")
+# Strictly the 180 frozen test pages (dev excluded so prompt-tuning data never mixes with test).
+SPLITS = ("test_clean", "test_degraded", "hard", "qr_edited", "injection")
 
 
 def _group(f: str) -> str:
@@ -127,7 +128,9 @@ def main():
         }
 
     out = {
-        "label": "POST-FREEZE ANALYSIS (220 invoice pages, real Patram 1.5 errors)",
+        "label": "POST-FREEZE ANALYSIS (180 frozen test pages; dev excluded)",
+        "dev_excluded": True,
+        "splits": list(SPLITS),
         "total_r1_wrong_fields": n_r1_wrong_total,
         "total_r1_r3_agreed_wrong_fields": n_agree_wrong_total,
         "overall_p_r3_agrees_on_wrong": round(n_agree_wrong_total / n_r1_wrong_total, 4) if n_r1_wrong_total else 0,
