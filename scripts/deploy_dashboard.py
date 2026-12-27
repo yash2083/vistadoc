@@ -29,6 +29,7 @@ image = (
         "fastapi",
     )
     .add_local_file(ROOT / "app.py", remote_path="/app/app.py")
+    .add_local_file(ROOT / "ui_data.py", remote_path="/app/ui_data.py")
     .add_local_file(ROOT / "README.md", remote_path="/app/README.md")
     .add_local_dir(ROOT / "vista", remote_path="/app/vista")
     .add_local_dir(ROOT / "eval", remote_path="/app/eval")

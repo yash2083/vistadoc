@@ -1,624 +1,1287 @@
-"""VISTA-Doc invoice verification viewer (offline, backed by outputs/cache/).
+"""VISTA-Doc Enterprise Document Verification Platform (Gradio, CPU-only, offline replay).
 
-Run:
+Run locally:
   pip install -r requirements-ui.txt
   python app.py
+
+Uses `ui_data.py` to read exclusively from committed `results/*.json`, `data/`, and
+`outputs/cache/` — never modifies frozen datasets, cached Patram responses, or prompts.
 """
-import copy
+import base64
 import html
 import inspect
 import json
 from pathlib import Path
-import sys
 import tempfile
 
 import gradio as gr
+from PIL import Image, ImageDraw
 import plotly.graph_objects as go
 
-ROOT = Path(__file__).resolve().parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+import ui_data as ud
+from eval.evaluate_cord import FIELDS as CORD_FIELDS, R1_CORD, R3_CORD, _norm_doc, cord_checks
+from vista.pipeline import resized_copy
+from vista.prompts import TARGETED
+from vista.reader import CachedReader, parse_json
 
-from eval.evaluate import _truth_fields, _val  # noqa: E402
-from eval.evaluate_cord import FIELDS as CORD_FIELDS, R1_CORD, R3_CORD, _norm_doc, cord_checks  # noqa: E402
-from eval.faults import _bump, _bump_gstin_char, _transpose, _valid_other_gstin, consistent_tamper, row_swap, rs, subtotal_as_total  # noqa: E402
-from vista.checks import run as run_checks  # noqa: E402
-from vista.decide import NON_CRITICAL, decide  # noqa: E402
-from vista.localise import suspects  # noqa: E402
-from vista.normalise import money  # noqa: E402
-from vista.pipeline import resized_copy  # noqa: E402
-from vista.prompts import R1, R2, R3, TARGETED  # noqa: E402
-from vista.qr import read_qr  # noqa: E402
-from vista.reader import CachedReader, parse_json  # noqa: E402
+ROOT = ud.ROOT
+READER = CachedReader(ud.CACHE_DIR, ud.MODEL_REVISION)
+N_CACHED = ud.count_cached_responses(ud.CACHE_DIR)
 
-REV = "02bef1fe7f87ee19288aacca852a7314567e3d96"
-RESULTS = ROOT / "results"
-CACHE = ROOT / "outputs" / "cache"
-READER = CachedReader(CACHE, REV)
-
-SPLIT_LABELS = {
-    "Degraded invoices (60 pages)": "test_degraded_eval.json",
-    "Clean unseen invoices (60 pages)": "test_clean_eval.json",
-    "Hard cases (30 pages)": "hard_eval.json",
-    "Edited totals with QR (15 pages)": "qr_edited_eval.json",
-    "Prompt injection footer (15 pages)": "injection_eval.json",
-    "Forged attacker QR — post-freeze (15 pages)": "qr_forged_eval.json",
-    "Subtle transposition + stamp/tilt — post-freeze (15 pages)": "subtle_tamper_eval.json",
-    "Divya52 third-party GST — post-freeze (500 pages)": "divya52_eval.json",
-    "CORD-v2 store receipts (100 receipts)": "cord_v2_eval.json",
-    "Dev set (40 pages)": "dev_eval.json",
-}
-EXPLORER_SPLITS = {
-    "Hard cases": "hard",
-    "Degraded invoices": "test_degraded",
-    "Clean unseen": "test_clean",
-    "Dev set": "dev",
-    "Edited QR": "qr_edited",
-    "Injection footer": "injection",
-    "Forged QR (post-freeze)": "qr_forged",
-    "Subtle tamper (post-freeze)": "subtle_tamper",
-}
-GATES = ("B0", "B2", "B3", "V-strict", "V-balanced")
-GATE_META = {
-    "B0": ("No checks", "Accept everything the model outputs"),
-    "B2": ("Ask twice", "Accept only if both reads match"),
-    "B3": ("Checks + ask twice", "Reject rule failures; accept remaining matches"),
-    "V-strict": ("VISTA-Doc (strict)", "Require independent evidence for every field"),
-    "V-balanced": ("VISTA-Doc (balanced)", "Strict on numbers and IDs; allow matching names"),
-}
-GATE_COLORS = {
-    "B0": "#d6d3d1",
-    "B2": "#a8a29e",
-    "B3": "#57534e",
-    "V-strict": "#166534",
-    "V-balanced": "#3f6212",
-}
-FIELD_NAMES = {
-    "seller_name": "Seller name",
-    "seller_gstin": "Seller GSTIN",
-    "buyer_gstin": "Buyer GSTIN",
-    "invoice_number": "Invoice number",
-    "invoice_date": "Invoice date",
-    "place_of_supply": "Place of supply",
-    "taxable_value": "Subtotal",
-    "cgst": "CGST",
-    "sgst": "SGST",
-    "igst": "IGST",
-    "discount": "Discount",
-    "cess": "Cess",
-    "other_charges": "Other charges",
-    "round_off": "Round off",
-    "grand_total": "Grand total",
-}
-WITNESS_NAMES = {
-    "W-QR": "Signed QR matches",
-    "W-WORDS": "Amount in words matches",
-    "W-ARITH": "Arithmetic reconciles",
-    "W-CHECK": "GSTIN check digit valid",
-}
-CHECK_NAMES = {
-    "K1": "Line qty × rate = amount",
-    "K2": "Line sum = subtotal",
-    "K3": "Tax rate × base = tax",
-    "K4": "Subtotal + tax = total",
-    "K5": "Tax split matches state",
-    "K6": "GSTIN check digit",
-    "K7": "State code",
-    "K8": "Words match total",
-    "K9": "Date valid",
-}
-
-FONT_SANS = '"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'
+FONT_SANS = '"Inter", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'
 FONT_MONO = '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace'
+
+GATE_COLORS = {
+    "B0": "#94A3B8",
+    "B1": "#CBD5E1",
+    "B2": "#64748B",
+    "B3": "#334155",
+    "V-strict": "#0F766E",
+    "V-balanced": "#0284C7",
+}
+
+NAV_ITEMS = [
+    ("overview", "Overview", "Executive metrics, risk-coverage trade-offs, and cross-benchmark verification performance."),
+    ("verify", "Document Verification", "Inspect extracted fields, independent witnesses, K1–K9 constraints, and field-level decisions."),
+    ("tamper", "Tamper Lab", "Simulate systematic extraction errors and replay cached adversarial attacks step by step."),
+    ("eval", "Evaluation & Benchmarks", "Compare B0–B3 against VISTA-Doc with confidence intervals, breakdowns, and ablations."),
+    ("audits", "Fault Analysis & Audits", "Deterministic fault matrix, words contamination check, re-read negative result, and latency."),
+    ("method", "Research & Methodology", "Verification architecture, witness hierarchy, K1–K9 specifications, and honest limitations."),
+    ("docs", "Documentation", "Project README, 2-page technical write-up, official Track 3 checklist, and reproduction commands."),
+]
+NAV_META = {k: (title, desc) for k, title, desc in NAV_ITEMS}
+
+LOGO_SVG = """
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect width="28" height="28" rx="6" fill="#0F172A"/>
+  <path d="M14 5.2L21 8.1V13.6C21 17.9 18 21.4 14 22.8C10 21.4 7 17.9 7 13.6V8.1L14 5.2Z" stroke="#2DD4BF" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M10.7 13.9L12.9 16.1L17.6 11.4" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+"""
 
 CSS = f"""
 :root {{
   color-scheme: light !important;
+  --vd-bg: #F8F9FB;
+  --vd-surface: #FFFFFF;
+  --vd-surface-alt: #F1F5F9;
+  --vd-border: #E2E8F0;
+  --vd-border-strong: #CBD5E1;
+  --vd-ink: #0F172A;
+  --vd-ink-2: #334155;
+  --vd-muted: #64748B;
+  --vd-accent: #0F766E;
+  --vd-accent-soft: #F0FDFA;
+  --vd-green: #15803D;
+  --vd-green-bg: #F0FDF4;
+  --vd-green-bd: #BBF7D0;
+  --vd-amber: #B45309;
+  --vd-amber-bg: #FFFBEB;
+  --vd-amber-bd: #FDE68A;
+  --vd-blue: #0369A1;
+  --vd-blue-bg: #F0F9FF;
+  --vd-blue-bd: #BAE6FD;
+  --vd-red: #B91C1C;
+  --vd-red-bg: #FEF2F2;
+  --vd-red-bd: #FECACA;
   font-family: {FONT_SANS} !important;
-  font-size: 15px !important;
-  line-height: 1.55 !important;
 }}
 html, body, gradio-app {{
-  background: #fafaf9 !important;
-  min-height: 100vh !important;
+  background: var(--vd-bg) !important;
+  color: var(--vd-ink) !important;
   margin: 0 !important;
-}}
-.gradio-container main,
-.gradio-container .main,
-.gradio-container .app {{
-  background: transparent !important;
+  min-height: 100vh !important;
 }}
 .gradio-container {{
   color-scheme: light !important;
-  background: #fafaf9 !important;
-  color: #1c1917 !important;
+  background: var(--vd-bg) !important;
+  color: var(--vd-ink) !important;
   font-family: {FONT_SANS} !important;
-  font-size: 15px !important;
-  line-height: 1.55 !important;
-  max-width: 1120px !important;
-  min-height: 100vh !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  max-width: 1480px !important;
   margin: 0 auto !important;
-  padding: 28px 24px 64px 24px !important;
-  box-sizing: border-box !important;
+  padding: 0 !important;
+  min-height: 100vh !important;
+}}
+.gradio-container main,
+.gradio-container .main,
+.gradio-container .app,
+.gradio-container .contain {{
+  background: transparent !important;
+  padding: 0 !important;
+  max-width: none !important;
 }}
 .gradio-container .block,
 .gradio-container .form,
 .gradio-container .wrap,
-.gradio-container .panel {{
+.gradio-container .panel,
+.gradio-container .gr-group,
+.gradio-container .styler,
+.gradio-container .html-container,
+.gradio-container .prose.vd-bare {{
   background: transparent !important;
-  border-color: #e7e5e4 !important;
+  border: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+}}
+.gradio-container .form > *,
+.gradio-container .gr-box {{
+  border: none !important;
+  background: transparent !important;
   box-shadow: none !important;
 }}
-.gradio-container p,
-.gradio-container li,
-.gradio-container label,
-.gradio-container span {{
-  color: #292524;
+.gradio-container .gradio-html {{
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  min-height: 0 !important;
 }}
-.gradio-container .tabs .tab-nav {{
-  border-bottom: 1px solid #d6d3d1 !important;
+.gradio-container .prose:not(.vd-doc-md),
+.gradio-container .md:not(.vd-doc-md),
+.gradio-container .markdown-text:not(.vd-doc-md) {{
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  max-width: none !important;
+  box-shadow: none !important;
+}}
+.gradio-container .vd-doc-md,
+.gradio-container .vd-doc-md .prose,
+.gradio-container .vd-doc-md .md {{
+  background: var(--vd-surface) !important;
+  color: var(--vd-ink) !important;
+  border: 1px solid var(--vd-border) !important;
+  border-radius: 8px !important;
+  padding: 22px 26px !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+  max-width: 96ch !important;
+}}
+.gradio-container footer {{ display: none !important; }}
+
+/* App Shell */
+.vd-shell {{
+  gap: 0 !important;
+  align-items: stretch !important;
+  min-height: 100vh !important;
+  background: var(--vd-bg) !important;
+}}
+.vd-sidebar {{
+  background: var(--vd-surface) !important;
+  border-right: 1px solid var(--vd-border) !important;
+  padding: 18px 12px !important;
+  flex: 0 0 244px !important;
+  max-width: 244px !important;
+  min-width: 224px !important;
+  gap: 2px !important;
+}}
+.vd-brand {{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 16px 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--vd-border);
+}}
+.vd-brand-name {{
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--vd-ink) !important;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}}
+.vd-brand-sub {{
+  font-size: 11px;
+  color: var(--vd-muted) !important;
+  font-weight: 500;
+  margin-top: 2px;
+}}
+.vd-nav-section {{
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vd-muted) !important;
+  padding: 12px 10px 4px 10px;
+  margin: 0;
+  line-height: 1.2;
+}}
+.gradio-container .vd-sidebar button.vd-nav-btn,
+.gradio-container button.vd-nav-btn,
+.gradio-container button.secondary.vd-nav-btn {{
+  width: 100% !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  background: transparent !important;
+  color: var(--vd-ink-2) !important;
+  border: 0 !important;
+  border-left: 3px solid transparent !important;
+  border-radius: 6px !important;
+  padding: 8px 11px !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  margin: 1px 0 !important;
+  box-shadow: none !important;
+  transition: background 0.12s ease, color 0.12s ease !important;
+}}
+.gradio-container .vd-sidebar button.vd-nav-btn:hover,
+.gradio-container button.secondary.vd-nav-btn:hover {{
+  background: var(--vd-surface-alt) !important;
+  color: var(--vd-ink) !important;
+  border: 0 !important;
+  border-left: 3px solid transparent !important;
+}}
+.gradio-container .vd-sidebar button.vd-nav-btn.vd-active,
+.gradio-container button.secondary.vd-nav-btn.vd-active {{
+  background: var(--vd-accent-soft) !important;
+  color: var(--vd-accent) !important;
+  border: 0 !important;
+  border-left: 3px solid var(--vd-accent) !important;
+  font-weight: 600 !important;
+}}
+.vd-side-footer {{
+  margin-top: 22px;
+  padding: 14px 10px 0 10px;
+  border-top: 1px solid var(--vd-border);
+  font-size: 11.5px;
+  color: var(--vd-muted) !important;
+  line-height: 1.55;
+}}
+.vd-side-footer b {{ color: var(--vd-ink-2) !important; }}
+.vd-side-footer code {{
+  background: #F1F5F9;
+  color: #0F172A;
+  font-family: {FONT_MONO};
+  font-size: 10.5px;
+  padding: 1px 4px;
+  border-radius: 3px;
+}}
+
+/* Main Content Area */
+.vd-content {{
+  background: var(--vd-bg) !important;
+  padding: 0 28px 48px 28px !important;
+  min-width: 0 !important;
+  gap: 14px !important;
+}}
+.vd-controls-bar {{
+  background: var(--vd-surface) !important;
+  border: 1px solid var(--vd-border) !important;
+  border-radius: 8px !important;
+  padding: 12px 16px !important;
+  gap: 16px !important;
+  align-items: center !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+}}
+.vd-topbar {{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0 14px 0;
+  border-bottom: 1px solid var(--vd-border);
+  margin-bottom: 4px;
+}}
+.vd-topbar h1 {{
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--vd-ink) !important;
+}}
+.vd-topbar .vd-top-desc {{
+  margin: 2px 0 0 0;
+  font-size: 13px;
+  color: var(--vd-muted) !important;
+}}
+.vd-topbar-meta {{
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 20px;
+  align-items: center;
+}}
+.vd-pill {{
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid var(--vd-border);
+  background: var(--vd-surface);
+  color: var(--vd-ink-2) !important;
+  white-space: nowrap;
+}}
+.vd-pill.mono {{ font-family: {FONT_MONO}; font-weight: 500; }}
+.vd-pill.accent {{
+  background: var(--vd-accent-soft);
+  border-color: #99F6E4;
+  color: var(--vd-accent) !important;
+}}
+.vd-pill.warn {{
+  background: var(--vd-amber-bg);
+  border-color: var(--vd-amber-bd);
+  color: var(--vd-amber) !important;
+}}
+.vd-pill.ok {{
+  background: var(--vd-green-bg);
+  border-color: var(--vd-green-bd);
+  color: var(--vd-green) !important;
+}}
+.vd-pill.err {{
+  background: var(--vd-red-bg);
+  border-color: var(--vd-red-bd);
+  color: var(--vd-red) !important;
+}}
+.vd-pill.neutral {{
+  background: var(--vd-surface-alt);
+  border-color: var(--vd-border-strong);
+  color: var(--vd-ink-2) !important;
+}}
+
+/* Cards & KPIs */
+.vd-card {{
+  background: var(--vd-surface);
+  border: 1px solid var(--vd-border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}}
+.vd-card-title {{
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--vd-ink) !important;
+  margin: 0 0 8px 0;
+}}
+.vd-kpi-grid {{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 4px 0 8px 0;
+}}
+.vd-kpi {{
+  background: var(--vd-surface);
+  border: 1px solid var(--vd-border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}}
+.vd-kpi-top {{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vd-muted) !important;
+}}
+.vd-info-dot {{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--vd-border-strong);
+  font-size: 10px;
+  color: var(--vd-muted) !important;
+  cursor: help;
+}}
+.vd-kpi-val {{
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--vd-ink) !important;
+  font-variant-numeric: tabular-nums;
+  margin-top: 6px;
+  line-height: 1.15;
+}}
+.vd-kpi-sub {{
+  font-size: 12px;
+  color: var(--vd-muted) !important;
+  margin-top: 4px;
+  line-height: 1.35;
+}}
+
+/* Alert / Banner */
+.vd-banner {{
+  padding: 11px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--vd-border);
+  background: var(--vd-surface);
+  font-size: 13px;
+  color: var(--vd-ink-2) !important;
+  line-height: 1.5;
+}}
+.vd-banner.ok {{ background: var(--vd-green-bg); border-color: var(--vd-green-bd); color: #14532D !important; }}
+.vd-banner.warn {{ background: var(--vd-amber-bg); border-color: var(--vd-amber-bd); color: #78350F !important; }}
+.vd-banner.err {{ background: var(--vd-red-bg); border-color: var(--vd-red-bd); color: #7F1D1D !important; }}
+.vd-banner.info {{ background: var(--vd-blue-bg); border-color: var(--vd-blue-bd); color: #0C4A6E !important; }}
+.vd-banner b {{ color: inherit !important; }}
+
+/* Tables */
+.vd-tbl-wrap {{
+  overflow-x: auto;
+  border: 1px solid var(--vd-border);
+  border-radius: 8px;
+  background: var(--vd-surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}}
+.vd-tbl {{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}}
+.vd-tbl th {{
+  text-align: left;
+  padding: 9px 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--vd-muted) !important;
+  background: #F8FAFC;
+  border-bottom: 1px solid var(--vd-border);
+  white-space: nowrap;
+}}
+.vd-tbl td {{
+  padding: 9px 10px;
+  border-bottom: 1px solid #F1F5F9;
+  color: var(--vd-ink) !important;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}}
+.vd-tbl.vd-verify-tbl {{ table-layout: fixed; }}
+.vd-tbl.vd-verify-tbl th:nth-child(1), .vd-tbl.vd-verify-tbl td:nth-child(1) {{ width: 17%; }}
+.vd-tbl.vd-verify-tbl th:nth-child(2), .vd-tbl.vd-verify-tbl td:nth-child(2) {{ width: 32%; }}
+.vd-tbl.vd-verify-tbl th:nth-child(3), .vd-tbl.vd-verify-tbl td:nth-child(3) {{ width: 36%; }}
+.vd-tbl.vd-verify-tbl th:nth-child(4), .vd-tbl.vd-verify-tbl td:nth-child(4) {{ width: 15%; text-align: left; }}
+.vd-tbl.vd-eval-tbl th:nth-child(1), .vd-tbl.vd-eval-tbl td:nth-child(1) {{ min-width: 205px; }}
+.vd-tbl.vd-eval-tbl td:not(:first-child) {{ white-space: nowrap; }}
+.vd-tbl tr:last-child td {{ border-bottom: none; }}
+.vd-tbl tr.em td {{ background: #F0FDFA !important; font-weight: 500; }}
+.vd-tbl tr.flagged td {{ background: #FEF2F2 !important; }}
+.vd-tbl .sub {{
+  display: block;
+  font-size: 11.5px;
+  color: var(--vd-muted) !important;
+  font-weight: 400;
+  margin-top: 2px;
+}}
+.vd-tbl .mono {{ font-family: {FONT_MONO}; font-size: 12px; }}
+
+/* Badges */
+.vd-badge {{
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}}
+.vd-badge.verified {{ color: var(--vd-green) !important; background: var(--vd-green-bg); border-color: var(--vd-green-bd); }}
+.vd-badge.review {{ color: var(--vd-amber) !important; background: var(--vd-amber-bg); border-color: var(--vd-amber-bd); }}
+.vd-badge.agreed {{ color: var(--vd-blue) !important; background: var(--vd-blue-bg); border-color: var(--vd-blue-bd); }}
+.vd-badge.abstain {{ color: var(--vd-ink-2) !important; background: var(--vd-surface-alt); border-color: var(--vd-border-strong); }}
+.vd-badge.fail {{ color: var(--vd-red) !important; background: var(--vd-red-bg); border-color: var(--vd-red-bd); }}
+
+/* Document Zoom Viewer */
+.vd-viewer-frame {{
+  background: #F1F5F9;
+  border: 1px solid var(--vd-border);
+  border-radius: 8px;
+  padding: 12px;
+  max-height: 700px;
+  overflow: auto;
+  text-align: center;
+}}
+.vd-viewer-frame img {{
+  display: block;
+  margin: 0 auto;
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  background: #FFFFFF;
+  max-width: none !important;
+}}
+.vd-viewer-cap {{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--vd-muted) !important;
+  margin-bottom: 8px;
+}}
+
+/* Field Details Card */
+.vd-detail-grid {{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin-top: 8px;
+  font-size: 13px;
+}}
+.vd-detail-k {{
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--vd-muted) !important;
+  font-weight: 600;
+}}
+.vd-detail-v {{
+  color: var(--vd-ink) !important;
+  font-weight: 500;
+  margin-top: 2px;
+  word-break: break-word;
+}}
+
+/* Timeline */
+.vd-timeline {{
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0 4px 0;
+}}
+.vd-step {{
+  background: var(--vd-surface);
+  border: 1px solid var(--vd-border);
+  border-top: 3px solid var(--vd-accent);
+  border-radius: 6px;
+  padding: 9px 10px;
+}}
+.vd-step-t {{ font-size: 11px; font-weight: 700; color: var(--vd-ink) !important; }}
+.vd-step-d {{ font-size: 11.5px; color: var(--vd-muted) !important; margin-top: 2px; line-height: 1.35; }}
+
+/* Architecture Flow */
+.vd-arch {{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 6px;
+  margin: 10px 0 4px 0;
+}}
+.vd-arch-node {{
+  background: var(--vd-surface);
+  border: 1px solid var(--vd-border-strong);
+  border-radius: 6px;
+  padding: 9px 7px;
+  flex: 1 1 102px;
+  min-width: 96px;
+  text-align: center;
+}}
+.vd-arch-node.accent {{
+  background: var(--vd-accent-soft);
+  border-color: #5EEAD4;
+}}
+.vd-arch-node .t {{ font-size: 11.5px; font-weight: 700; color: var(--vd-ink) !important; }}
+.vd-arch-node .s {{ font-size: 10.5px; color: var(--vd-muted) !important; margin-top: 2px; }}
+.vd-arch-arrow {{ color: var(--vd-muted) !important; font-size: 14px; font-weight: 600; display: flex; align-items: center; }}
+
+/* Gradio component overrides */
+.gradio-container .tabs .tab-nav {{
+  border-bottom: 1px solid var(--vd-border) !important;
+  gap: 4px;
+  margin-bottom: 14px;
 }}
 .gradio-container .tabs .tab-nav button {{
   background: transparent !important;
   border: none !important;
   border-bottom: 2px solid transparent !important;
   border-radius: 0 !important;
-  padding: 10px 14px !important;
-  font-size: 14.5px !important;
+  padding: 8px 14px !important;
+  font-size: 13.5px !important;
   font-weight: 500 !important;
-  color: #57534e !important;
+  color: var(--vd-muted) !important;
 }}
 .gradio-container .tabs .tab-nav button.selected {{
-  color: #1c1917 !important;
-  border-bottom: 2px solid #1c1917 !important;
+  color: var(--vd-accent) !important;
+  border-bottom: 2px solid var(--vd-accent) !important;
   font-weight: 600 !important;
 }}
 .gradio-container select,
-.gradio-container input,
+.gradio-container input:not([type="radio"]):not([type="checkbox"]),
 .gradio-container textarea {{
-  background: #ffffff !important;
-  color: #1c1917 !important;
-  border: 1px solid #d6d3d1 !important;
-  border-radius: 4px !important;
-  font-size: 14px !important;
+  background: var(--vd-surface) !important;
+  color: var(--vd-ink) !important;
+  border: 1px solid var(--vd-border-strong) !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
   box-shadow: none !important;
 }}
+.gradio-container input[type="radio"],
+.gradio-container input[type="checkbox"] {{
+  accent-color: #0F766E !important;
+  cursor: pointer !important;
+}}
+.gradio-container input[type="radio"]:checked {{
+  background-color: #0F766E !important;
+  border-color: #0F766E !important;
+}}
 .gradio-container button.secondary {{
-  background: #ffffff !important;
-  color: #1c1917 !important;
-  border: 1px solid #d6d3d1 !important;
-  border-radius: 4px !important;
-  font-size: 13.5px !important;
+  background: var(--vd-surface) !important;
+  color: var(--vd-ink) !important;
+  border: 1px solid var(--vd-border-strong) !important;
+  border-radius: 6px !important;
+  font-size: 12.5px !important;
   font-weight: 500 !important;
-  padding: 7px 12px !important;
+  padding: 6px 11px !important;
   box-shadow: none !important;
 }}
 .gradio-container button.secondary:hover {{
-  background: #f5f5f4 !important;
-  border-color: #a8a29e !important;
+  background: var(--vd-surface-alt) !important;
+  border-color: #94A3B8 !important;
 }}
 .gradio-container .prose,
 .gradio-container .md,
 .gradio-container .markdown-text {{
-  background: #ffffff !important;
-  color: #1c1917 !important;
-  border: 1px solid #e7e5e4 !important;
-  border-radius: 4px !important;
-  padding: 24px 28px !important;
-  font-size: 15px !important;
-  line-height: 1.7 !important;
-  max-width: 78ch;
+  background: var(--vd-surface) !important;
+  color: var(--vd-ink) !important;
+  border: 1px solid var(--vd-border) !important;
+  border-radius: 8px !important;
+  padding: 22px 26px !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+  max-width: 92ch;
 }}
-.gradio-container .prose h1,
-.gradio-container .prose h2,
-.gradio-container .prose h3 {{
-  color: #1c1917 !important;
-  font-weight: 600 !important;
-  letter-spacing: -0.015em;
-  margin-top: 1.4em;
-}}
-.gradio-container .prose pre,
-.gradio-container .md pre,
-.gradio-container .markdown-text pre,
-.gradio-container pre {{
-  background: #f5f5f4 !important;
-  color: #1c1917 !important;
-  border: 1px solid #e7e5e4 !important;
-  border-radius: 4px !important;
-  padding: 12px 14px !important;
-  overflow-x: auto !important;
-}}
-.gradio-container pre code,
-.gradio-container pre code span,
 .gradio-container .prose code,
 .gradio-container .md code,
-.gradio-container .markdown-text code,
-.vd-masthead code {{
-  background: #f0efed !important;
-  color: #1c1917 !important;
+.gradio-container pre code {{
+  background: #F1F5F9 !important;
+  color: var(--vd-ink) !important;
   font-family: {FONT_MONO} !important;
   font-size: 0.88em;
   padding: 1px 5px;
   border-radius: 3px;
 }}
-.gradio-container ul.options,
-.gradio-container [role="listbox"],
-.gradio-container .dropdown-options {{
-  background: #ffffff !important;
-  color: #1c1917 !important;
-  border: 1px solid #d6d3d1 !important;
+.gradio-container pre {{
+  background: #F8FAFC !important;
+  color: var(--vd-ink) !important;
+  border: 1px solid var(--vd-border) !important;
+  border-radius: 6px !important;
+  padding: 12px 14px !important;
+  overflow-x: auto !important;
 }}
-.gradio-container ul.options li,
-.gradio-container [role="option"] {{
-  background: #ffffff !important;
-  color: #1c1917 !important;
+.gradio-container .prose a {{ color: var(--vd-accent) !important; text-decoration: underline; }}
+.gradio-container .prose table {{ width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }}
+.gradio-container .prose th, .gradio-container .prose td {{
+  border: none; border-bottom: 1px solid var(--vd-border); padding: 8px 10px; color: var(--vd-ink) !important;
 }}
-.gradio-container ul.options li:hover,
-.gradio-container ul.options li.selected,
-.gradio-container [role="option"]:hover,
-.gradio-container [role="option"][aria-selected="true"] {{
-  background: #f5f5f4 !important;
-  color: #1c1917 !important;
-}}
-.gradio-container .label-wrap,
+.gradio-container .prose th {{ background: #F8FAFC; font-weight: 600; color: var(--vd-ink-2) !important; }}
 .gradio-container .label-wrap span,
-.gradio-container button.label-wrap,
 .gradio-container [data-testid="block-label"],
 .gradio-container [data-testid="block-info"],
 .gradio-container fieldset legend,
 .gradio-container fieldset label,
-.gradio-container fieldset label span,
-.gradio-container .prose a,
-.gradio-container footer,
-.gradio-container footer * {{
-  color: #292524 !important;
-  background-color: transparent !important;
+.gradio-container fieldset label span {{
+  color: var(--vd-ink-2) !important;
+  background: transparent !important;
 }}
-.gradio-container .prose a {{
-  color: #166534 !important;
-  text-decoration: underline;
+.gradio-container ul.options,
+.gradio-container [role="listbox"] {{
+  background: var(--vd-surface) !important;
+  border: 1px solid var(--vd-border-strong) !important;
 }}
-.gradio-container .prose table {{
-  width: 100%;
-  border-collapse: collapse;
-  margin: 16px 0;
-  font-size: 13.5px;
-  font-variant-numeric: tabular-nums;
+.gradio-container ul.options li,
+.gradio-container [role="option"] {{
+  background: var(--vd-surface) !important;
+  color: var(--vd-ink) !important;
 }}
-.gradio-container .prose th,
-.gradio-container .prose td {{
-  border: none;
-  border-bottom: 1px solid #e7e5e4;
-  padding: 8px 10px;
-  text-align: left;
-  color: #1c1917 !important;
-}}
-.gradio-container .prose th {{
-  border-bottom: 1px solid #a8a29e;
-  font-weight: 600;
-  color: #44403c !important;
-}}
-.vd-masthead {{
-  border-bottom: 1px solid #d6d3d1;
-  padding-bottom: 18px;
-  margin-bottom: 18px;
-}}
-.vd-masthead h1 {{
-  margin: 0 0 6px 0;
-  font-size: 1.75rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  color: #1c1917 !important;
-}}
-.vd-masthead .deck {{
-  margin: 0;
-  font-size: 0.98rem;
-  color: #57534e !important;
-  max-width: 72ch;
-}}
-.vd-stats {{
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-bottom: 1px solid #e7e5e4;
-  padding-bottom: 18px;
-  margin-bottom: 14px;
-  gap: 20px;
-}}
-@media (max-width: 780px) {{
-  .vd-stats {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
-}}
-.vd-stat .val {{
-  font-size: 1.6rem;
-  font-weight: 600;
-  color: #1c1917 !important;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.2;
-}}
-.vd-stat .key {{
-  font-size: 0.85rem;
-  color: #44403c !important;
-  font-weight: 500;
-  margin-top: 3px;
-}}
-.vd-stat .note {{
-  font-size: 0.82rem;
-  color: #57534e !important;
-  margin-top: 2px;
-  line-height: 1.4;
+.gradio-container ul.options li:hover,
+.gradio-container [role="option"]:hover,
+.gradio-container [role="option"][aria-selected="true"] {{
+  background: var(--vd-accent-soft) !important;
+  color: var(--vd-ink) !important;
 }}
 .vd-note {{
-  font-size: 0.94rem;
-  color: #44403c !important;
-  max-width: 76ch;
-  margin: 4px 0 16px 0;
-  line-height: 1.6;
+  font-size: 13px;
+  color: var(--vd-ink-2) !important;
+  margin: 2px 0 8px 0;
+  line-height: 1.55;
 }}
-.vd-subhead {{
-  font-size: 1.02rem;
+.vd-section-title {{
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--vd-ink) !important;
+  margin: 14px 0 4px 0;
+}}
+.vd-plot-wrap {{
+  background: var(--vd-surface) !important;
+  border: 1px solid var(--vd-border) !important;
+  border-radius: 8px !important;
+  padding: 10px 10px 4px 10px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+  min-width: 0 !important;
+}}
+.gradio-container .plot-container,
+.gradio-container .gradio-plot {{
+  background: var(--vd-surface) !important;
+  border: none !important;
+  padding: 0 !important;
+}}
+.gradio-container .vd-img-card {{
+  background: var(--vd-surface) !important;
+  border: 1px solid var(--vd-border) !important;
+  border-radius: 8px !important;
+  padding: 10px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+}}
+.vd-img-cap {{
+  font-size: 12px;
   font-weight: 600;
-  color: #1c1917 !important;
-  margin: 22px 0 6px 0;
+  color: var(--vd-ink-2) !important;
+  margin-bottom: 6px;
 }}
-.vd-status-line {{
-  font-size: 0.95rem;
-  color: #1c1917 !important;
-  padding: 11px 0;
-  border-top: 1px solid #d6d3d1;
-  border-bottom: 1px solid #d6d3d1;
-  margin: 12px 0 14px 0;
+
+/* Responsive layout */
+@media (max-width: 1080px) {{
+  .vd-kpi-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+  .vd-timeline {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
 }}
-.vd-status-line b.ok {{ color: #166534 !important; }}
-.vd-status-line b.warn {{ color: #991b1b !important; }}
-.vd-tbl {{
-  width: 100%;
-  border-collapse: collapse;
-  background: #ffffff;
-  border-top: 1px solid #1c1917;
-  border-bottom: 1px solid #d6d3d1;
-  font-size: 0.9rem;
-  font-variant-numeric: tabular-nums;
+@media (max-width: 860px) {{
+  .vd-shell {{ flex-direction: column !important; }}
+  .vd-sidebar {{
+    flex: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--vd-border) !important;
+    padding: 12px !important;
+  }}
+  .vd-content {{ padding: 0 14px 36px 14px !important; }}
+  .vd-kpi-grid {{ grid-template-columns: 1fr; }}
+  .vd-detail-grid {{ grid-template-columns: 1fr; }}
+  .vd-timeline {{ grid-template-columns: 1fr; }}
+  .vd-chart-row {{ flex-direction: column !important; }}
+  .vd-chart-row > div {{ width: 100% !important; min-width: 100% !important; }}
 }}
-.vd-tbl th {{
-  text-align: left;
-  padding: 10px 12px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: #57534e !important;
-  border-bottom: 1px solid #d6d3d1;
-  background: #fafaf9;
-}}
-.vd-tbl td {{
-  padding: 10px 12px;
-  border-bottom: 1px solid #f0efed;
-  color: #1c1917 !important;
-  vertical-align: top;
-}}
-.vd-tbl tr.em td {{ background: #f5f7f4 !important; font-weight: 500; }}
-.vd-tbl tr.flagged td {{ background: #fdf6f3 !important; }}
-.vd-tbl .sub {{
-  display: block;
-  font-size: 0.82rem;
-  color: #57534e !important;
-  font-weight: 400;
-  margin-top: 2px;
-}}
-.vd-tbl .mono {{ font-family: {FONT_MONO}; font-size: 0.84rem; }}
-.vd-tag {{ font-size: 0.82rem; font-weight: 600; white-space: nowrap; }}
-.vd-tag.ok {{ color: #166534 !important; }}
-.vd-tag.hold {{ color: #92400e !important; }}
-.vd-tag.flag {{ color: #991b1b !important; }}
-.vd-tag.na {{ color: #57534e !important; }}
-.vd-summary-rules {{
-  font-size: 0.84rem;
-  color: #57534e !important;
-  margin: 0 0 12px 0;
-  line-height: 1.65;
-}}
-.vd-summary-rules .bad {{ color: #991b1b !important; font-weight: 600; }}
 """
-
-
-def _load(name: str):
-    p = RESULTS / name
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
 def _e(x) -> str:
     return html.escape("" if x is None else str(x))
 
 
-def _inr(paise) -> str:
-    if paise is None:
-        return "—"
-    neg = paise < 0
-    r, p = divmod(abs(int(paise)), 100)
-    s = str(r)
-    if len(s) > 3:
-        head, tail = s[:-3], s[-3:]
-        parts = []
-        while len(head) > 2:
-            parts.append(head[-2:])
-            head = head[:-2]
-        if head:
-            parts.append(head)
-        s = ",".join(reversed(parts)) + "," + tail
-    return f"{'-' if neg else ''}₹{s}.{p:02d}"
-
-
-def _field_label(f: str) -> str:
-    if f.startswith("line_items."):
-        return f"Line {int(f.split('.')[1]) + 1}"
-    return FIELD_NAMES.get(f, f.replace("_", " ").capitalize())
-
-
-def _val_text(field: str, v) -> str:
-    if v is None:
-        return "blank"
-    if isinstance(v, tuple):
-        desc, qty, unit_p, tax_r, amt = v
-        return f"{qty} × {_inr(unit_p)}, {tax_r}% = {_inr(amt)} ({desc})"
-    if field in ("taxable_value", "cgst", "sgst", "igst", "grand_total", "discount", "cess", "other_charges", "round_off"):
-        if isinstance(v, int):
-            return _inr(v)
-    return str(v)
-
-
-def _tag(status: str) -> str:
+def _status_badge(status: str) -> str:
     if status == "VERIFIED":
-        return '<span class="vd-tag ok">Accept (verified)</span>'
+        return '<span class="vd-badge verified">VERIFIED</span>'
     if status == "AGREED":
-        return '<span class="vd-tag hold">Review (no witness)</span>'
+        return '<span class="vd-badge agreed">AGREED</span>'
     if status == "REVIEW":
-        return '<span class="vd-tag flag">Review (failed check)</span>'
-    return '<span class="vd-tag na">Abstain (missing)</span>'
+        return '<span class="vd-badge review">REVIEW</span>'
+    return '<span class="vd-badge abstain">ABSTAIN</span>'
 
 
-def _masthead() -> str:
-    return """
-    <div class="vd-masthead">
-      <h1>VISTA-Doc</h1>
-      <p class="deck">Field-level verification for Patram 1.5 invoice extraction.
-      Auto-accepts a value only when arithmetic, GSTIN checksums, amount in words, or a signed e-invoice QR independently confirms it.
-      Model revision <code>02bef1fe7f</code> · v2 prompts · offline replay of 2,514 cached responses.</p>
-    </div>
-    <div class="vd-stats">
-      <div class="vd-stat">
-        <div class="val">136 → 7.9</div>
-        <div class="key">Silent errors / 1,000 fields</div>
-        <div class="note">Degraded scans, strict mode (−94% vs no checks)</div>
+def _topbar_html(view_key: str) -> str:
+    title, desc = NAV_META[view_key]
+    return f"""
+    <div class="vd-topbar">
+      <div>
+        <h1>{_e(title)}</h1>
+        <p class="vd-top-desc">{_e(desc)} · Evidence-backed document verification powered by Patram 1.5.</p>
       </div>
-      <div class="vd-stat">
-        <div class="val">0 / 3,014</div>
-        <div class="key">Frozen test numeric / ID errors</div>
-        <div class="note">180 frozen test pages (29 text typos in descriptions)</div>
-      </div>
-      <div class="vd-stat">
-        <div class="val">4.6 / 1,000</div>
-        <div class="key">CORD-v2 real receipts</div>
-        <div class="note">99.3% accurate on accepted fields, 74% cleared</div>
-      </div>
-      <div class="vd-stat">
-        <div class="val">0 / 30</div>
-        <div class="key">Words contamination</div>
-        <div class="note">22 parsed directly; 8 dropped one space</div>
+      <div class="vd-topbar-meta">
+        <span class="vd-pill">{_e(ud.MODEL_NAME)}</span>
+        <span class="vd-pill mono" title="Pinned model revision: {_e(ud.MODEL_REVISION)}">{_e(ud.MODEL_REVISION[:10])}</span>
+        <span class="vd-pill accent">OFFLINE REPLAY · {N_CACHED:,} cached</span>
       </div>
     </div>
     """
 
 
-def _base_layout(title: str, y_title: str, height: int = 360):
+def _base_layout(title: str, y_title: str = "", height: int = 330):
     return dict(
-        title=dict(text=title, x=0.0, xanchor="left", font=dict(size=15, color="#1c1917", family=FONT_SANS)),
+        title=dict(text=title, x=0.0, xanchor="left", font=dict(size=13.5, color="#0F172A", family=FONT_SANS)),
         yaxis=dict(
-            title=y_title, gridcolor="#e7e5e4", zerolinecolor="#d6d3d1",
-            tickfont=dict(size=12, color="#57534e"), title_font=dict(size=12, color="#57534e"),
+            title=y_title, gridcolor="#F1F5F9", zerolinecolor="#CBD5E1",
+            tickfont=dict(size=11.5, color="#64748B"), title_font=dict(size=11.5, color="#64748B"),
         ),
-        xaxis=dict(tickfont=dict(size=12, color="#292524"), linecolor="#d6d3d1"),
-        plot_bgcolor="#fafaf9",
-        paper_bgcolor="#fafaf9",
-        hoverlabel=dict(bgcolor="#ffffff", bordercolor="#d6d3d1", font=dict(color="#1c1917", size=12.5, family=FONT_SANS)),
-        font=dict(family=FONT_SANS, color="#1c1917"),
+        xaxis=dict(tickfont=dict(size=11.5, color="#334155"), linecolor="#E2E8F0"),
+        plot_bgcolor="#FFFFFF",
+        paper_bgcolor="#FFFFFF",
+        hoverlabel=dict(bgcolor="#0F172A", bordercolor="#0F172A", font=dict(color="#FFFFFF", size=12, family=FONT_SANS)),
+        font=dict(family=FONT_SANS, color="#0F172A"),
         height=height,
-        margin=dict(l=58, r=24, t=54, b=52),
+        margin=dict(l=54, r=20, t=52, b=50),
     )
 
 
-def _split_chart(label: str):
-    data = _load(SPLIT_LABELS[label])
-    overall = data.get("overall", {})
-    gates = [g for g in GATES if g in overall]
-    xs = [GATE_META[g][0] for g in gates]
-    ys = [overall[g]["silent_per_1000"] for g in gates]
+def _kpi_grid_html(kpis: list[dict[str, str]]) -> str:
+    cards = []
+    for k in kpis:
+        cards.append(
+            f'<div class="vd-kpi" title="{_e(k["tooltip"])}">'
+            f'<div class="vd-kpi-top"><span>{_e(k["title"])}</span>'
+            f'<span class="vd-info-dot" title="{_e(k["tooltip"])}">?</span></div>'
+            f'<div class="vd-kpi-val">{_e(k["value"])}</div>'
+            f'<div class="vd-kpi-sub">{_e(k["sub"])}</div>'
+            "</div>"
+        )
+    return f'<div class="vd-kpi-grid">{"".join(cards)}</div>'
+
+
+# ── Module A: Overview ───────────────────────────────────────────────────────
+
+def _overview_scope_banner(scope_label: str) -> str:
+    spec = ud.OVERVIEW_SCOPES[scope_label]
+    badge_cls = "ok" if "OFFICIAL" in spec["badge"] else ("warn" if "SUPPLEMENTARY" in spec["badge"] or "ADVERSARIAL" in spec["badge"] else "neutral")
+    warn_html = f" &nbsp;·&nbsp; {_e(spec['warning'])}" if spec["warning"] else ""
+    return f'<div class="vd-banner info"><span class="vd-pill {badge_cls}">{_e(spec["badge"])}</span>{warn_html}</div>'
+
+
+def _overview_model_fig(scope_label: str, metric: str):
+    agg = ud.aggregate_scope(ud.OVERVIEW_SCOPES[scope_label]["keys"])
+    gates = [g for g in ("B0", "B2", "B3", "V-strict", "V-balanced") if g in agg["gates"]]
+    if not gates:
+        return go.Figure().update_layout(**_base_layout("No evaluation data loaded", "", 310))
+    xs = [ud.GATE_INFO[g][0] for g in gates]
     cols = [GATE_COLORS[g] for g in gates]
+    if metric == "Accepted accuracy (%)":
+        ys = [100 * (agg["gates"][g]["accepted_accuracy"] or 0.0) for g in gates]
+        ytitle, fmt, ymax = "Accuracy (%)", "{:.2f}%", 108
+    elif metric == "Field coverage (%)":
+        ys = [100 * (agg["gates"][g]["coverage"] or 0.0) for g in gates]
+        ytitle, fmt, ymax = "Auto-accepted (%)", "{:.1f}%", 116
+    else:
+        ys = [agg["gates"][g]["silent_per_1000"] for g in gates]
+        ytitle, fmt, ymax = "Wrong / 1,000 fields", "{:.1f}", max(ys + [10]) * 1.28
+
     fig = go.Figure(go.Bar(
-        x=xs, y=ys, marker_color=cols, width=0.58,
-        text=[f"{v:.1f}" for v in ys], textposition="outside",
-        textfont=dict(size=12, color="#1c1917"),
-        hovertemplate="%{x}: %{y:.2f} wrong / 1,000<extra></extra>",
+        x=xs, y=ys, marker_color=cols, width=0.56,
+        text=[fmt.format(v) for v in ys], textposition="outside",
+        textfont=dict(size=11.5, color="#0F172A"),
+        hovertemplate="%{x}<br>" + ytitle + ": %{y:.2f}<extra></extra>",
     ))
-    lay = _base_layout(f"{label} — wrong answers accepted per 1,000 fields", "Per 1,000 fields", 350)
-    lay["yaxis"]["range"] = [0, max(ys + [8]) * 1.24]
+    lay = _base_layout(f"Model comparison — {metric}", ytitle, 330)
+    lay["yaxis"]["range"] = [0, ymax]
+    if metric == "Accepted accuracy (%)":
+        lay["yaxis"]["range"] = [max(0, min(ys) - 8), 103]
     fig.update_layout(**lay)
     return fig
 
 
-def _all_splits_chart():
-    names = ["Degraded", "Clean", "Hard", "Edited QR", "Injection", "Forged QR*", "Subtle*", "Divya52*", "CORD-v2"]
-    files = [
-        "test_degraded_eval.json", "test_clean_eval.json", "hard_eval.json",
-        "qr_edited_eval.json", "injection_eval.json", "qr_forged_eval.json",
-        "subtle_tamper_eval.json", "divya52_eval.json", "cord_v2_eval.json",
+def _risk_coverage_fig(keys: list[str], title: str):
+    agg = ud.aggregate_scope(keys)
+    gates = [g for g in ("B0", "B1", "B2", "B3", "V-balanced", "V-strict") if g in agg["gates"]]
+    if not gates:
+        return go.Figure().update_layout(**_base_layout(title, "Silent errors / 1,000", 330))
+
+    xs = [100 * agg["gates"][g]["coverage"] for g in gates]
+    ys = [agg["gates"][g]["silent_per_1000"] for g in gates]
+    names = [g for g in gates]
+    hover = [
+        f"<b>{ud.GATE_INFO[g][0]}</b><br>"
+        f"Auto-accepted: {100 * agg['gates'][g]['coverage']:.1f}%<br>"
+        f"Sent to review: {100 * agg['gates'][g]['review_share']:.1f}%<br>"
+        f"Silent / 1,000: {agg['gates'][g]['silent_per_1000']:.2f}<br>"
+        f"Full-doc STP: {100 * (agg['gates'][g]['stp_rate'] or 0):.1f}%"
+        for g in gates
     ]
+    text_pos_map = {
+        "B0": "top center",
+        "B1": "bottom right",
+        "B2": "top center",
+        "B3": "top right",
+        "V-balanced": "top center",
+        "V-strict": "top left",
+    }
     fig = go.Figure()
-    for g in ("B0", "B2", "V-strict"):
-        vals = [_load(f)["overall"][g]["silent_per_1000"] for f in files]
-        fig.add_trace(go.Bar(
-            name=GATE_META[g][0], x=names, y=vals, marker_color=GATE_COLORS[g],
-            text=[f"{v:.1f}" for v in vals], textposition="outside",
-            textfont=dict(size=11, color="#44403c"),
-        ))
-    lay = _base_layout("Silent errors across all nine evaluation sets (*post-freeze)", "Per 1,000 fields", 350)
-    lay.update(barmode="group", legend=dict(orientation="h", x=0.0, y=1.1, font=dict(size=12, color="#44403c")))
+    fig.add_trace(go.Scatter(
+        x=xs, y=ys, mode="lines+markers+text", text=names,
+        textposition=[text_pos_map.get(g, "top center") for g in gates],
+        textfont=dict(size=10.5, color="#0F172A"),
+        line=dict(color="#CBD5E1", width=2, dash="dot"),
+        marker=dict(size=11, color=[GATE_COLORS[g] for g in gates], line=dict(width=1.5, color="#FFFFFF")),
+        hovertemplate="%{customdata}<extra></extra>", customdata=hover,
+    ))
+    lay = _base_layout(title, "Silent / 1,000 fields (lower is safer)", 330)
+    lay["xaxis"]["title"] = "Auto-accepted coverage (%)"
+    lay["xaxis"]["range"] = [max(0, min(xs) - 12), min(109, max(xs) + 10)]
+    lay["yaxis"]["range"] = [-max(ys + [6]) * 0.08, max(ys + [8]) * 1.28]
     fig.update_layout(**lay)
     return fig
 
 
-def _divya_stats_html() -> str:
-    d = _load("divya52_eval.json")
-    dec = _load("divya52_decomposition.json")
-    inr = d["rupee_silent_error_non_injection"]
-    inj = d["injection_audit"]
-    hw_vs = d["by_layout"]["handwritten"]["V-strict"]["silent_per_1000"]
-    return f"""
-    <div class="vd-stats">
-      <div class="vd-stat">
-        <div class="val">₹{inr['B0']['all_money_abs_inr'] / 1e5:.1f}L → ₹0</div>
-        <div class="key">Silent money error (476 pages)</div>
-        <div class="note">Ask twice (B2) still passed ₹{inr['B2']['all_money_abs_inr'] / 1e5:.1f}L</div>
-      </div>
-      <div class="vd-stat">
-        <div class="val">{dec['wrong_rupee_amount_or_id_accepted']} / {dec['total_fields']:,}</div>
-        <div class="key">Wrong amounts or IDs accepted</div>
-        <div class="note">All {dec['raw_vstrict_mismatches']} raw flags were formatting / desc</div>
-      </div>
-      <div class="vd-stat">
-        <div class="val">{hw_vs:.1f} / 1,000</div>
-        <div class="key">Handwritten bill books (70 pages)</div>
-        <div class="note">2× lower than checks + ask twice (B3)</div>
-      </div>
-      <div class="vd-stat">
-        <div class="val">{inj['vstrict_gt_silent_success']} / {inj['docs']}</div>
-        <div class="key">Prompt injections succeeded</div>
-        <div class="note">8 attack types × 3 visibility styles</div>
-      </div>
-    </div>
-    """
+def _quality_fig():
+    rows = ud.quality_performance_rows()
+    if not rows:
+        return go.Figure().update_layout(**_base_layout("No quality breakdown available", "", 340))
+    short_cats = {
+        "Clean (frozen C–E)": "Clean<br>(C–E)",
+        "Degraded (frozen C–E)": "Degraded<br>(C–E)",
+        "Clean (Divya52)": "Clean<br>(Divya)",
+        "Scanned (Divya52)": "Scanned<br>(Divya)",
+        "Photographed (Divya52)": "Photo<br>(Divya)",
+        "Classic layout (Divya52)": "Classic<br>(Divya)",
+        "Minimal layout (Divya52)": "Minimal<br>(Divya)",
+        "Handwritten (Divya52)": "Handwrit.<br>(Divya)",
+        "Thermal* (Divya52)": "Thermal*<br>(Divya)",
+        "Regional hi/kn (Divya52)": "Regional<br>(hi/kn)",
+    }
+    xs = [f"{short_cats.get(r['category'], r['category'])}<br>n={r['docs']}" for r in rows]
+    fig = go.Figure()
+    for g, col in (("B0", GATE_COLORS["B0"]), ("B2", GATE_COLORS["B2"]), ("B3", GATE_COLORS["B3"]), ("V-strict", GATE_COLORS["V-strict"])):
+        ys = [r[g] for r in rows]
+        fig.add_trace(go.Bar(
+            name=g, x=xs, y=ys, marker_color=col,
+            hovertemplate="%{x}<br>" + g + ": %{y:.2f} / 1,000<extra></extra>",
+        ))
+    lay = _base_layout("Quality & layout (*thermal: '3PCS'/'GST18%')", "Silent / 1,000", 360)
+    lay.update(barmode="group", legend=dict(orientation="h", x=0.0, y=1.13, font=dict(size=11, color="#334155")))
+    lay["margin"] = dict(l=52, r=14, t=64, b=66)
+    fig.update_layout(**lay)
+    return fig
+
+
+def _error_dist_fig():
+    rows = ud.error_distribution_rows()
+    if not rows:
+        return go.Figure().update_layout(**_base_layout("No error breakdown available", "", 340))
+    items = list(reversed(rows))
+    ys = [r["category"] for r in items]
+    tot = [r["total"] for r in items]
+    ag = [r["agreed_wrong"] for r in items]
+    fig = go.Figure([
+        go.Bar(name="R1 errors / triggered", y=ys, x=tot, orientation="h", marker_color="#64748B",
+               text=[str(v) for v in tot], textposition="outside", textfont=dict(size=11, color="#0F172A")),
+        go.Bar(name="Repeated by R3", y=ys, x=ag, orientation="h", marker_color="#B91C1C"),
+    ])
+    lay = _base_layout("Error & security events (frozen test + adv)", "Count", 360)
+    lay.update(barmode="overlay", legend=dict(orientation="h", x=0.0, y=1.13, font=dict(size=11, color="#334155")))
+    lay["xaxis"]["range"] = [0, max(tot + [5]) * 1.22]
+    lay["margin"] = dict(l=178, r=20, t=64, b=46)
+    fig.update_layout(**lay)
+    return fig
+
+
+def _update_overview(scope_label: str, metric: str):
+    return (
+        _overview_scope_banner(scope_label),
+        _kpi_grid_html(ud.overview_kpis(scope_label)),
+        _overview_model_fig(scope_label, metric),
+        _risk_coverage_fig(ud.OVERVIEW_SCOPES[scope_label]["keys"], f"Risk vs. Coverage — {scope_label.split(' (')[0]}"),
+    )
+
+
+# ── Module B: Document Verification ──────────────────────────────────────────
+
+def _image_viewer_html(img_path: str | None, zoom_pct: int, caption: str, qr_state: str) -> str:
+    if not img_path or not Path(img_path).exists():
+        return '<div class="vd-banner warn">Document image not found locally.</div>'
+    data = base64.b64encode(Path(img_path).read_bytes()).decode("ascii")
+    mime = "image/jpeg" if str(img_path).lower().endswith((".jpg", ".jpeg")) else "image/png"
+    qr_cls = "ok" if qr_state == "VERIFIED" else ("err" if qr_state == "UNVERIFIED" else "neutral")
+    return (
+        f'<div class="vd-viewer-cap">'
+        f'<span><b>{_e(caption)}</b> &nbsp;·&nbsp; Zoom: {zoom_pct}%</span>'
+        f'<span><span class="vd-pill {qr_cls}">QR: {_e(qr_state)}</span> '
+        f'<span class="vd-pill neutral">OFFLINE REPLAY</span></span>'
+        "</div>"
+        f'<div class="vd-viewer-frame">'
+        f'<img src="data:{mime};base64,{data}" style="width:{int(zoom_pct)}%;" alt="{_e(caption)}" />'
+        "</div>"
+    )
+
+
+def _render_verify_table(rows: list[dict]) -> str:
+    if not rows:
+        return '<div class="vd-banner info">No fields match the selected status filter.</div>'
+    trs = []
+    for r in rows:
+        cls = ' class="flagged"' if (r["agreed_wrong"] or (not r["correct"] and r["accept"])) else ""
+        wit_txt = ", ".join(r["witnesses"]) if r["witnesses"] else "No witness"
+        if r["failed"]:
+            wit_txt = "Failed: " + ", ".join(r["failed"])
+        val_cls = "mono" if r["field"] in ("seller_gstin", "buyer_gstin", "invoice_number") else ""
+        trs.append(
+            f"<tr{cls}>"
+            f"<td><b>{_e(r['label'])}</b></td>"
+            f"<td><span class='{val_cls}'>{_e(r['extracted'])}</span></td>"
+            f"<td>{_e(wit_txt)}<span class='sub'>{_e(r['reason'])}</span></td>"
+            f"<td>{_status_badge(r['status'])}</td>"
+            "</tr>"
+        )
+    return (
+        '<div class="vd-tbl-wrap"><table class="vd-tbl vd-verify-tbl"><thead><tr>'
+        "<th>Field</th><th>Extracted Value</th><th>Verification</th><th>Status</th>"
+        f"</tr></thead><tbody>{''.join(trs)}</tbody></table></div>"
+    )
+
+
+def _render_field_detail(bundle: dict, field_key: str) -> str:
+    if "error" in bundle:
+        return f'<div class="vd-banner err">{_e(bundle["error"])}</div>'
+    row = next((r for r in bundle["rows"] if r["field"] == field_key), bundle["rows"][0])
+    checks_html = "".join(
+        f'<span class="vd-pill {"ok" if c["status"]=="PASS" else ("err" if c["status"]=="FAIL" else "neutral")}">'
+        f'{_e(c["id"])}: {_e(c["status"])}</span> '
+        for c in row["applicable_checks"]
+    ) or '<span class="vd-pill neutral">No direct K1–K9 constraint</span>'
+    wit_html = ", ".join(ud.WITNESS_LABELS.get(w, w) for w in row["witnesses"]) or "None"
+    return (
+        '<div class="vd-card">'
+        f'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">'
+        f'<span class="vd-card-title" style="margin:0;">Field Details — {_e(row["label"])}</span>'
+        f'{_status_badge(row["status"])}</div>'
+        '<div class="vd-detail-grid">'
+        f'<div><div class="vd-detail-k">Extracted Value (R1)</div><div class="vd-detail-v">{_e(row["extracted"])}</div></div>'
+        f'<div><div class="vd-detail-k">Second Read (R3 · 0.85× resize)</div><div class="vd-detail-v">{_e(row["r3_value"])}</div></div>'
+        f'<div><div class="vd-detail-k">Ground Truth <span class="vd-pill warn" style="font-size:9.5px;padding:1px 5px;">BENCHMARK ONLY</span></div>'
+        f'<div class="vd-detail-v">{_e(row["ground_truth"])}</div></div>'
+        f'<div><div class="vd-detail-k">Independent Witnesses</div><div class="vd-detail-v">{_e(wit_html)}</div></div>'
+        "</div>"
+        f'<div style="margin-top:10px;"><div class="vd-detail-k" style="margin-bottom:5px;">Applicable Constraints (K1–K9)</div>{checks_html}</div>'
+        f'<div style="margin-top:10px;"><div class="vd-detail-k">Decision & Explanation</div>'
+        f'<div class="vd-detail-v"><b>{_e(row["action"].upper())}</b> — {_e(row["reason"])}</div></div>'
+        '<div style="font-size:11.5px;color:#64748B;margin-top:8px;">Note: Ground truth is shown solely for benchmark inspection and is never available in live production workflows.</div>'
+        "</div>"
+    )
+
+
+def _render_verify_state(split_label: str, doc_id: str, mode: str, filt: str, zoom_pct: int, field_key: str | None = None):
+    sp = ud.EXPLORER_SPLITS[split_label]
+    bundle = ud.build_verification_bundle(sp, doc_id, mode, READER)
+    if "error" in bundle:
+        err = f'<div class="vd-banner err">{_e(bundle["error"])}</div>'
+        return err, err, "", "", gr.update(choices=[], value=None), "", ""
+
+    checks = bundle["checks"]
+    n_pass = sum(1 for c in checks if c.status == "PASS")
+    n_fail = sum(1 for c in checks if c.status == "FAIL")
+    n_ne = sum(1 for c in checks if c.status == "NOT_EVALUATED")
+    n_held = sum(1 for r in bundle["rows"] if r["field"] != "words_line" and not r["accept"])
+    sus_txt = ", ".join(ud.field_label(x) for x in bundle["suspects"][0]) if bundle["suspects"] else ""
+    if bundle["straight_through"]:
+        verdict = (
+            f'<div class="vd-banner ok"><b>STRAIGHT-THROUGH CLEARED</b> · Every critical field has independent proof '
+            f'· {n_pass} checks passed, {n_fail} failed, {n_ne} not evaluated</div>'
+        )
+    else:
+        sus_part = f" · Suspect: <b>{_e(sus_txt)}</b>" if sus_txt else ""
+        verdict = (
+            f'<div class="vd-banner warn"><b>SENT FOR REVIEW</b> · {n_held} field(s) held in {mode} mode '
+            f'· {n_fail} failed, {n_pass} passed, {n_ne} not evaluated{sus_part}</div>'
+        )
+
+    viewer = _image_viewer_html(bundle["image_path"], int(zoom_pct), f"{sp} / {doc_id}", bundle["qr_state"])
+    filtered = ud.filter_field_rows(bundle["rows"], filt)
+    tbl = _render_verify_table(filtered)
+    choices = [(r["label"], r["field"]) for r in bundle["rows"]]
+    valid_keys = {r["field"] for r in bundle["rows"]}
+    chosen = field_key if (field_key in valid_keys) else (
+        "taxable_value" if (doc_id == "hard_0020" and "taxable_value" in valid_keys) else bundle["rows"][0]["field"]
+    )
+    detail = _render_field_detail(bundle, chosen)
+    raw_md = f"**Amount in words (`R2`):** `{bundle['r2_words']}`\n\n```json\n{json.dumps(bundle['audit_json'], indent=2)}\n```"
+    return viewer, verdict, tbl, detail, gr.update(choices=choices, value=chosen), raw_md, chosen
+
+
+def _step_doc(split_label: str, doc_id: str, delta: int, mode: str, filt: str, zoom_pct: int):
+    docs = ud.list_docs(ud.EXPLORER_SPLITS[split_label])
+    if not docs:
+        return gr.update(), "", "", "", "", gr.update(), ""
+    idx = docs.index(doc_id) if doc_id in docs else 0
+    new_doc = docs[(idx + delta) % len(docs)]
+    viewer, verdict, tbl, detail, fdd, raw_md, _ = _render_verify_state(split_label, new_doc, mode, filt, zoom_pct, None)
+    return gr.update(value=new_doc), viewer, verdict, tbl, detail, fdd, raw_md
+
+
+def _on_verify_split(split_label: str, mode: str, filt: str, zoom_pct: int):
+    docs = ud.list_docs(ud.EXPLORER_SPLITS[split_label])
+    doc = docs[0] if docs else ""
+    viewer, verdict, tbl, detail, fdd, raw_md, _ = _render_verify_state(split_label, doc, mode, filt, zoom_pct, None)
+    return gr.update(choices=docs, value=doc), viewer, verdict, tbl, detail, fdd, raw_md
+
+
+def _on_spotlight(split_label: str, doc: str, mode: str, filt: str, zoom_pct: int):
+    docs = ud.list_docs(ud.EXPLORER_SPLITS[split_label])
+    viewer, verdict, tbl, detail, fdd, raw_md, _ = _render_verify_state(split_label, doc, mode, filt, zoom_pct, None)
+    return split_label, gr.update(choices=docs, value=doc), viewer, verdict, tbl, detail, fdd, raw_md
+
+
+def _on_field_pick(split_label: str, doc_id: str, mode: str, field_key: str):
+    if not field_key:
+        return ""
+    bundle = ud.build_verification_bundle(ud.EXPLORER_SPLITS[split_label], doc_id, mode, READER)
+    return _render_field_detail(bundle, field_key)
+
+
+# ── Module C: Tamper Lab ─────────────────────────────────────────────────────
+
+def _annotated_tamper_preview(img_path: str, label: str, target_val: str | None) -> Image.Image:
+    """Return an in-memory annotated copy clearly marked as a simulated edit preview."""
+    with Image.open(img_path) as raw:
+        im = raw.convert("RGB").copy()
+    w, h = im.size
+    bar_h = max(44, int(h * 0.055))
+    canvas = Image.new("RGB", (w, h + bar_h), (185, 28, 28))
+    canvas.paste(im, (0, bar_h))
+    draw = ImageDraw.Draw(canvas)
+    txt = f"SIMULATED EDIT PREVIEW — {label}"
+    if target_val:
+        txt += f"  [{target_val}]"
+    draw.text((16, max(10, bar_h // 3)), txt[:95], fill=(255, 255, 255))
+    draw.rectangle([2, bar_h + 2, w - 3, h + bar_h - 3], outline=(185, 28, 28), width=4)
+    return canvas
+
+
+def _render_tamper(scenario_label: str):
+    res = ud.run_tamper_scenario(scenario_label, READER)
+    orig_im = Image.open(res["orig_image"]).convert("RGB")
+    if res["is_same_image"]:
+        mod_im = Image.open(res["mod_image"]).convert("RGB")
+        orig_im = Image.open(ROOT / "data" / "dev" / "dev_0003.png").convert("RGB")
+    elif res["spec"]["id"] == "clean":
+        mod_im = orig_im.copy()
+    else:
+        changed = next((d for d in res["diffs"] if d["changed"]), None)
+        tv = f"{changed['field']}: {changed['modified']}" if changed else None
+        mod_im = _annotated_tamper_preview(res["orig_image"], res["spec"]["label"], tv)
+
+    steps = "".join(
+        f'<div class="vd-step"><div class="vd-step-t">{_e(t)}</div><div class="vd-step-d">{_e(d)}</div></div>'
+        for t, d in res["timeline"]
+    )
+    timeline_html = f'<div class="vd-timeline">{steps}</div>'
+
+    cls = "ok" if res["straight_through"] else "err"
+    head = "CLEARED AUTOMATICALLY (STRAIGHT_THROUGH)" if res["straight_through"] else "BLOCKED & SENT FOR REVIEW (NEEDS_REVIEW)"
+    sus_txt = ", ".join("{" + ", ".join(ud.field_label(x) for x in s) + "}" for s in res["suspects"]) or "none"
+    fail_txt = ", ".join(res["failed_checks"]) or "none"
+    badge_cls = "accent" if res["spec"]["mode"] == "cached_replay" else "neutral"
+
+    banner = (
+        f'<div class="vd-banner {cls}">'
+        f'<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px;">'
+        f'<b>{head}</b><span class="vd-pill {badge_cls}">{_e(res["mode_badge"])}</span></div>'
+        f'<div><b>QR:</b> {_e(res["qr_state"])} &nbsp;·&nbsp; <b>Suspects:</b> {_e(sus_txt)} &nbsp;·&nbsp; <b>Failed:</b> {_e(fail_txt)}</div>'
+        f'<div style="margin-top:4px;">{_e(res["lesson"])}</div>'
+        "</div>"
+    )
+
+    diff_rows = "".join(
+        f'<tr{" class=\"flagged\"" if d["changed"] else ""}>'
+        f'<td><b>{_e(d["field"])}</b></td>'
+        f'<td class="mono">{_e(d["original"])}</td>'
+        f'<td class="mono">{_e(d["modified"])}</td>'
+        f'<td>{"<span class=\"vd-badge fail\">CHANGED</span>" if d["changed"] else "<span class=\"vd-badge abstain\">UNCHANGED</span>"}</td>'
+        "</tr>"
+        for d in res["diffs"]
+    )
+    diff_tbl = (
+        '<div class="vd-tbl-wrap"><table class="vd-tbl"><thead><tr>'
+        "<th>Field</th><th>Original / Printed</th><th>Submitted / Extracted</th><th>Diff</th>"
+        f"</tr></thead><tbody>{diff_rows}</tbody></table></div>"
+    )
+
+    dec_rows = "".join(
+        f'<tr{" class=\"flagged\"" if (r["field"] == res["target_field"] and res["spec"]["id"] != "clean") else ""}>'
+        f'<td><b>{_e(r["label"])}</b></td>'
+        f'<td class="mono">{_e(r["extracted"])}</td>'
+        f'<td>{_e(", ".join(r["witnesses"]) or "—")}<span class="sub">Failed: {_e(", ".join(r["failed"]) or "none")}</span></td>'
+        f'<td>{_status_badge(r["status"])}</td>'
+        "</tr>"
+        for r in res["rows"]
+    )
+    dec_tbl = (
+        '<div class="vd-tbl-wrap"><table class="vd-tbl"><thead><tr>'
+        "<th>Field</th><th>Value</th><th>Witnesses & Rules</th><th>Decision</th>"
+        f"</tr></thead><tbody>{dec_rows}</tbody></table></div>"
+    )
+    return orig_im, mod_im, timeline_html, banner, diff_tbl, dec_tbl
+
+
+# ── Module D: Research Evaluation & Audits ───────────────────────────────────
+
+def _eval_view(bench_label: str):
+    meta = next(b for b in ud.BENCHMARK_CATALOG if b["label"] == bench_label)
+    data = ud.safe_load_json(meta["file"])
+    overall = data.get("overall") or {}
+    sa = data.get("security_audit")
+    badge_cls = "ok" if meta["group"] == "frozen_test" and "ADVERSARIAL" not in meta["provenance"] else (
+        "warn" if "ADVERSARIAL" in meta["provenance"] or meta["group"] == "dev" else "neutral"
+    )
+    header = (
+        f'<div class="vd-banner info">'
+        f'<span class="vd-pill {badge_cls}">{_e(meta["provenance"])}</span> &nbsp;'
+        f'<b>{_e(data.get("docs", 0))} docs · {_e((overall.get("B0") or {}).get("fields", 0))} scored fields · '
+        f'R1 parse: {100 * (data.get("r1_parse_rate") or 0):.1f}%</b><br/>'
+        f'{_e(meta["description"])}'
+        + (
+            f"<br/><b>Security audit:</b> QR states={_e(sa.get('qr_states'))}, "
+            f"grand_total refused={sa.get('grand_total_refused_by_v_strict')}/{sa.get('docs')} ({sa.get('grand_total_refused_pct')}%)"
+            if sa else ""
+        )
+        + "</div>"
+    )
+
+    agg = ud.aggregate_scope([meta["key"]])
+    rows = []
+    for g in ud.GATES:
+        if g not in overall:
+            continue
+        s = overall[g]
+        title, desc = ud.GATE_INFO[g]
+        lo, hi = s.get("silent_per_1000_ci95") or (None, None)
+        ci = f"[{lo:.1f}, {hi:.1f}]" if lo is not None else "—"
+        acc = f"{100 * s['accepted_accuracy']:.2f}%" if s.get("accepted_accuracy") is not None else "—"
+        stp = f"{100 * s['stp_rate']:.1f}%" if s.get("stp_rate") is not None else "—"
+        bs = f"{100 * s['bad_stp_rate']:.1f}%" if s.get("bad_stp_rate") is not None else "n/a (0% STP)" if (s.get("stp_rate") or 0) == 0 else "—"
+        er = agg["gates"].get(g, {}).get("error_recall")
+        er_txt = f"{100 * er:.1f}%" if er is not None else "—"
+        cls = ' class="em"' if g.startswith("V-") else ""
+        rows.append(
+            f"<tr{cls}>"
+            f"<td><b>{_e(title)}</b><span class='sub'>{_e(desc)}</span></td>"
+            f"<td>{100 * s['coverage']:.1f}%</td>"
+            f"<td>{acc}</td>"
+            f"<td>{s['silent_per_1000']:.2f}<span class='sub'>95% CI {ci}</span></td>"
+            f"<td>{stp}</td>"
+            f"<td>{bs}</td>"
+            f"<td>{er_txt}</td>"
+            "</tr>"
+        )
+    tbl = (
+        '<div class="vd-tbl-wrap"><table class="vd-tbl vd-eval-tbl"><thead><tr>'
+        "<th>System</th><th>Coverage</th><th>Accepted Acc.</th><th>Silent / 1,000</th>"
+        "<th>Full-Doc STP</th><th>Bad Doc STP</th><th>Error Recall</th>"
+        f"</tr></thead><tbody>{''.join(rows)}</tbody></table></div>"
+    )
+    rc_fig = _risk_coverage_fig([meta["key"]], f"Risk-Coverage Frontier — {meta['label']}")
+    return header, tbl, rc_fig
 
 
 def _divya_layout_fig():
-    d = _load("divya52_eval.json")["by_layout"]
+    d = ud.safe_load_json("divya52_eval.json").get("by_layout") or {}
+    if not d:
+        return go.Figure()
     order = [("classic", "Classic (182)"), ("handwritten", "Handwritten (70)"), ("minimal", "Minimal (157)"), ("thermal", "Thermal* (91)")]
     xs = [lbl for _, lbl in order]
-    fig = go.Figure()
-    for g in ("B0", "B2", "B3", "V-strict"):
-        ys = [d[k][g]["silent_per_1000"] for k, _ in order]
-        fig.add_trace(go.Bar(
-            name=GATE_META[g][0], x=xs, y=ys, marker_color=GATE_COLORS[g],
-            text=[f"{v:.1f}" for v in ys], textposition="outside",
-            textfont=dict(size=10.5, color="#44403c"),
-        ))
-    lay = _base_layout("By layout — raw wrong / 1,000 (*thermal: '3PCS' / 'GST18%' strings)", "Per 1,000 fields", 350)
-    lay.update(barmode="group", legend=dict(orientation="h", x=0.0, y=1.12, font=dict(size=11.5, color="#44403c")))
+    fig = go.Figure([
+        go.Bar(name=g, x=xs, y=[d[k][g]["silent_per_1000"] for k, _ in order],
+               marker_color=GATE_COLORS[g],
+               text=[f"{d[k][g]['silent_per_1000']:.1f}" for k, _ in order] if g in ("B0", "V-strict") else None,
+               textposition="outside",
+               hovertemplate="%{x}<br>" + g + ": %{y:.2f} / 1,000<extra></extra>")
+        for g in ("B0", "B2", "B3", "V-strict")
+    ])
+    lay = _base_layout("Divya52 by layout (*thermal: '3PCS' / 'GST18%')", "Silent / 1,000", 340)
+    lay.update(barmode="group", legend=dict(orientation="h", x=0.0, y=1.13, font=dict(size=11)))
     fig.update_layout(**lay)
     return fig
 
 
-def _divya_quality_script_fig():
-    ev = _load("divya52_eval.json")
+def _divya_script_fig():
+    ev = ud.safe_load_json("divya52_eval.json")
+    if not ev:
+        return go.Figure()
     groups = [
         ("Clean (161)", ev["by_level"]["clean"]),
         ("Scan (155)", ev["by_level"]["scan"]),
@@ -627,184 +1290,78 @@ def _divya_quality_script_fig():
         ("Kannada (20)", ev["by_script"]["knda"]),
     ]
     xs = [lbl for lbl, _ in groups]
-    fig = go.Figure()
-    for g in ("B0", "B2", "B3", "V-strict"):
-        ys = [grp[g]["silent_per_1000"] for _, grp in groups]
-        fig.add_trace(go.Bar(
-            name=GATE_META[g][0], x=xs, y=ys, marker_color=GATE_COLORS[g],
-            text=[f"{v:.1f}" for v in ys], textposition="outside",
-            textfont=dict(size=10.5, color="#44403c"),
-        ))
-    lay = _base_layout("By scan quality & regional script — raw wrong / 1,000", "Per 1,000 fields", 350)
-    lay.update(barmode="group", legend=dict(orientation="h", x=0.0, y=1.12, font=dict(size=11.5, color="#44403c")))
+    fig = go.Figure([
+        go.Bar(name=g, x=xs, y=[grp[g]["silent_per_1000"] for _, grp in groups],
+               marker_color=GATE_COLORS[g],
+               text=[f"{grp[g]['silent_per_1000']:.1f}" for _, grp in groups] if g in ("B0", "V-strict") else None,
+               textposition="outside",
+               hovertemplate="%{x}<br>" + g + ": %{y:.2f} / 1,000<extra></extra>")
+        for g in ("B0", "B2", "B3", "V-strict")
+    ])
+    lay = _base_layout("Divya52 by scan quality & script", "Silent / 1,000", 340)
+    lay.update(barmode="group", legend=dict(orientation="h", x=0.0, y=1.13, font=dict(size=11)))
     fig.update_layout(**lay)
     return fig
 
 
-def _divya_decomp_table() -> str:
-    dec = _load("divya52_decomposition.json")
-    ev = _load("divya52_eval.json")
-    b3_bad_stp = 100 * ev["overall"]["B3"]["bad_stp_rate"]
-    rows = [
-        ("Qty kept unit suffix (e.g. <code>\"3PCS\"</code>, <code>\"10TIN\"</code>)", dec["qty_unit_suffix_only_exact_money"], "Exact price, tax rate & amount"),
-        ("Description-only typo (Hindi / English char slip)", dec["description_typo_only_exact_money"], "Exact numbers on every column"),
-        ("Thermal packed strings (e.g. <code>\"25PCSX29.12\"</code>, <code>\"GST18%\"</code>)", dec["thermal_packed_format_exact_amount"], "Exact line amount; K1/K3 returned NOT_EVALUATED"),
-        ("<b>Wrong rupee amount or wrong header / ID field</b>", dec["wrong_rupee_amount_or_id_accepted"], "<b>Zero across all 7,176 fields</b>"),
-    ]
-    body = "".join(
-        f"<tr><td>{lbl}</td><td>{cnt}</td><td>{note}</td></tr>"
-        for lbl, cnt, note in rows
-    )
-    return (
-        '<h3 class="vd-subhead">Diagnostic breakdown of all 277 raw VISTA-Doc (strict) mismatches</h3>'
-        f'<p class="vd-note">Note: On the same 500 unseen invoices, <b>B3 (checks + ask twice)</b> auto-cleared 32.8% of docs with a <b>{b3_bad_stp:.1f}% wrong full-doc rate</b> (nearly 1 in 5 cleared invoices had a wrong critical field). '
-        'The thermal edge case caught a real production fix: normalise unit suffixes before K1 and exclude unparsed attributes from W-ARITH.</p>'
-        '<table class="vd-tbl"><thead><tr><th>Category</th><th>Count</th><th>Impact</th></tr></thead>'
-        f"<tbody>{body}</tbody></table>"
-    )
+def _scoping_fig():
+    data = ud.safe_load_json("ablation_scoping.json").get("splits") or {}
+    if not data:
+        return go.Figure()
+    names = ["dev", "test_clean", "test_degraded", "hard", "qr_edited", "injection"]
+    frozen = [data[k]["frozen_V_strict_silent_per_1000"] for k in names]
+    scoped = [data[k]["scoped_V_strict"]["silent_per_1000"] for k in names]
+    fig = go.Figure([
+        go.Bar(name="Frozen V-strict (desc bundled)", x=names, y=frozen, marker_color="#94A3B8",
+               text=[f"{v:.1f}" for v in frozen], textposition="outside"),
+        go.Bar(name="Scoped V-strict (post-freeze)", x=names, y=scoped, marker_color="#0F766E",
+               text=[f"{v:.1f}" for v in scoped], textposition="outside"),
+    ])
+    lay = _base_layout("Ablation: sub-attribute witness scoping (excluding description from W-ARITH)", "Silent errors / 1,000", 330)
+    lay.update(barmode="group", legend=dict(orientation="h", x=0.0, y=1.12, font=dict(size=11)))
+    lay["yaxis"]["range"] = [0, max(frozen + [5]) * 1.28]
+    fig.update_layout(**lay)
+    return fig
 
 
-def _split_table(label: str) -> str:
-    overall = _load(SPLIT_LABELS[label]).get("overall", {})
-    rows = []
-    for g in GATES:
-        if g not in overall:
-            continue
-        s = overall[g]
-        title, desc = GATE_META[g]
-        lo, hi = s["silent_per_1000_ci95"]
-        acc = f"{100 * s['accepted_accuracy']:.2f}%" if s["accepted_accuracy"] is not None else "—"
-        cls = ' class="em"' if g.startswith("V-") else ""
-        rows.append(
-            f"<tr{cls}>"
-            f"<td>{_e(title)}<span class='sub'>{_e(desc)}</span></td>"
-            f"<td>{100 * s['coverage']:.1f}%</td>"
-            f"<td>{100 * s['review_share']:.1f}%</td>"
-            f"<td>{acc}</td>"
-            f"<td>{s['silent_per_1000']:.2f}<span class='sub'>[{lo:.1f}, {hi:.1f}]</span></td>"
-            f"<td>{100 * s['stp_rate']:.1f}%</td>"
-            "</tr>"
-        )
-    return (
-        '<table class="vd-tbl"><thead><tr>'
-        "<th>Gate</th><th>Auto-accepted</th><th>To review</th><th>Accepted accuracy</th>"
-        "<th>Wrong / 1,000 (95% CI)</th><th>Full-doc pass</th>"
-        f"</tr></thead><tbody>{''.join(rows)}</tbody></table>"
-    )
+def _unlock_fig():
+    data = ud.safe_load_json("unlock_analysis.json").get("splits") or {}
+    if not data:
+        return go.Figure()
+    names = ["dev", "test_clean", "test_degraded", "hard"]
+    fig = go.Figure([
+        go.Bar(name="Current strict STP%", x=names, y=[data[k]["current_stp_pct"] for k in names], marker_color="#CBD5E1"),
+        go.Bar(name="With signed QR", x=names, y=[data[k]["with_qr_stp_pct"] for k in names], marker_color="#0F766E",
+               text=[f"{data[k]['with_qr_stp_pct']:.1f}%" for k in names], textposition="outside"),
+    ])
+    lay = _base_layout("Witness contribution: strict full-doc STP% with signed QR", "Invoices cleared (%)", 330)
+    lay.update(barmode="group", legend=dict(orientation="h", x=0.0, y=1.12, font=dict(size=11)))
+    lay["yaxis"]["range"] = [0, 76]
+    fig.update_layout(**lay)
+    return fig
 
 
-def _update_overview(label: str):
-    return _split_chart(label), _split_table(label)
-
-
-def _list_docs(split_code: str) -> list[str]:
-    return sorted(p.stem for p in (ROOT / "data" / split_code).glob("*.png"))
-
-
-def _inspect_doc(split_label: str, doc_id: str, mode: str):
-    split = EXPLORER_SPLITS[split_label]
-    strict = (mode == "Strict")
-    dpath = ROOT / "data" / split
-    img_path = dpath / f"{doc_id}.png"
-    truth_path = dpath / f"{doc_id}.json"
-    if not img_path.exists():
-        return None, '<div class="vd-status-line">Image not found.</div>', "", "", ""
-
-    truth = json.loads(truth_path.read_text(encoding="utf-8"))
-    pub_path = dpath / "qr_public_key.pem"
-    pub = pub_path.read_bytes() if pub_path.exists() else None
-
-    raw_r1 = READER.ask(img_path, R1)
-    raw_r2 = READER.ask(img_path, R2)
-    with tempfile.TemporaryDirectory() as tmp:
-        raw_r3 = READER.ask(resized_copy(img_path, tmp, 0.85), R3, key_path=img_path, key_tag="scale=0.85")
-
-    r1, r3 = parse_json(raw_r1), parse_json(raw_r3)
-    qr_state, qr_fields = read_qr(img_path, pub) if pub else ("NONE", {})
-    checks = run_checks(r1, raw_r2)
-    sus = suspects(r1, raw_r2)
-    decisions = decide(r1, r3, checks, qr=qr_fields, strict=strict)
-
-    crit = [v for k, v in decisions.items() if k not in NON_CRITICAL]
-    straight = crit and all(v["accept"] for v in crit)
-    n_rev = sum(1 for v in decisions.values() if not v["accept"])
-    qr_note = "Signed QR verified" if qr_state == "VERIFIED" else ("QR invalid" if qr_state == "UNVERIFIED" else "No QR on page")
-    sus_note = f" · Suspect field: {_e(', '.join(_field_label(x) for x in sorted(sus[0])))}" if sus else ""
-    if straight:
-        status_html = f'<div class="vd-status-line"><b class="ok">Cleared automatically</b> · Every critical field has independent proof · {qr_note}</div>'
-    else:
-        status_html = f'<div class="vd-status-line"><b class="warn">Sent for review</b> · {n_rev} field(s) held · {qr_note}{sus_note}</div>'
-
-    failed = [c for c in checks if c.status == "FAIL"]
-    passed_n = sum(1 for c in checks if c.status == "PASS")
-    ne_n = sum(1 for c in checks if c.status == "NOT_EVALUATED")
-    if failed:
-        fail_txt = ", ".join(f"{CHECK_NAMES.get(c.id.split('.')[0], c.id)} ({c.id})" for c in failed)
-        rules_html = f'<p class="vd-summary-rules"><span class="bad">{len(failed)} failed:</span> {_e(fail_txt)} · {passed_n} passed · {ne_n} not applicable</p>'
-    else:
-        rules_html = f'<p class="vd-summary-rules">0 failed · {passed_n} passed · {ne_n} not applicable</p>'
-
-    rows = []
-    for f in _truth_fields(truth):
-        tv, v1, v3 = _val(truth, f), _val(r1, f), _val(r3, f)
-        dec = decisions.get(f, {"status": "ABSTAIN", "accept": False, "witnesses": [], "failed": []})
-        correct = (v1 == tv)
-        agreed_wrong = (not correct and v1 is not None and v1 == v3)
-
-        if dec["status"] == "VERIFIED":
-            reason = "; ".join(WITNESS_NAMES.get(w, w) for w in dec["witnesses"]) or "Witness passed"
-        elif dec["status"] == "AGREED":
-            reason = "Reads matched, but no independent witness exists on this page"
-        elif dec["status"] == "ABSTAIN":
-            reason = "Missing or unreadable"
-        elif dec["failed"]:
-            reason = "Failed: " + ", ".join(CHECK_NAMES.get(x.split(".")[0], x) for x in dec["failed"])
-        else:
-            reason = "Two reads disagreed"
-
-        row_cls = ""
-        if agreed_wrong and not dec["accept"]:
-            row_cls = ' class="flagged"'
-            reason = "Both reads gave the same wrong value. " + reason
-        elif not correct and dec["accept"]:
-            row_cls = ' class="flagged"'
-            reason = "Slipped through (description text is not covered by arithmetic). " + reason
-
-        val_cls = "mono" if f in ("seller_gstin", "buyer_gstin", "invoice_number") else ""
-        rows.append(
-            f"<tr{row_cls}>"
-            f"<td>{_e(_field_label(f))}</td>"
-            f"<td><span class='{val_cls}'>{_e(_val_text(f, v1))}</span>"
-            f"<span class='sub'>Printed: {_e(_val_text(f, tv))}</span></td>"
-            f"<td>{_tag(dec['status'])}<span class='sub'>{_e(reason)}</span></td>"
-            "</tr>"
-        )
-
-    tbl_html = (
-        '<table class="vd-tbl"><thead><tr>'
-        "<th>Field</th><th>Model output</th><th>Decision</th>"
-        f"</tr></thead><tbody>{''.join(rows)}</tbody></table>"
-    )
-    audit_obj = {
-        "document_id": doc_id, "split": split, "mode": mode.lower(),
-        "document_status": "STRAIGHT_THROUGH" if straight else "NEEDS_REVIEW",
-        "qr": qr_state, "suspects": [sorted(s) for s in sus],
-        "constraints": {c.id: c.status for c in checks}, "fields": decisions,
-    }
-    raw_md = f"Words line (`R2`): `{raw_r2}`\n\n```json\n{json.dumps(audit_obj, indent=2)}\n```"
-    return str(img_path), status_html, rules_html, tbl_html, raw_md
-
-
-def _on_split(split_label: str, mode: str):
-    docs = _list_docs(EXPLORER_SPLITS[split_label])
-    img, st, ru, tbl, raw = _inspect_doc(split_label, docs[0], mode)
-    return gr.update(choices=docs, value=docs[0]), img, st, ru, tbl, raw
-
-
-def _spotlight(split_label: str, doc: str, mode: str):
-    docs = _list_docs(EXPLORER_SPLITS[split_label])
-    img, st, ru, tbl, raw = _inspect_doc(split_label, doc, mode)
-    return split_label, gr.update(choices=docs, value=doc), img, st, ru, tbl, raw
+def _corr_fig():
+    fc = ud.safe_load_json("failure_correlation.json")
+    data = fc.get("by_field_group") or {}
+    if not data:
+        return go.Figure()
+    items = sorted(data.items(), key=lambda x: x[1]["p_r3_agrees_on_wrong"])
+    labels = [f"{k} (n={v['r1_wrong']})" for k, v in items]
+    pcts = [100 * v["p_r3_agrees_on_wrong"] for _, v in items]
+    cols = ["#B91C1C" if p >= 40 else ("#B45309" if p >= 20 else "#94A3B8") for p in pcts]
+    fig = go.Figure(go.Bar(
+        x=pcts, y=labels, orientation="h", marker_color=cols,
+        text=[f"{p:.1f}%" for p in pcts], textposition="outside", textfont=dict(size=11.5, color="#0F172A"),
+    ))
+    tot_err = fc.get("total_r1_wrong_fields", 0)
+    tot_ag = fc.get("total_r1_r3_agreed_wrong_fields", 0)
+    pct_all = 100 * fc.get("overall_p_r3_agrees_on_wrong", 0)
+    lay = _base_layout(f"Failure correlation: R3 repeats R1's wrong value ({tot_ag}/{tot_err} = {pct_all:.1f}%, 180 frozen test pages)", "P(R3 agrees | R1 wrong) %", 340)
+    lay["xaxis"]["range"] = [0, max(pcts + [10]) * 1.25]
+    lay["margin"] = dict(l=175, r=24, t=54, b=48)
+    fig.update_layout(**lay)
+    return fig
 
 
 def _fault_fig():
@@ -814,272 +1371,160 @@ def _fault_fig():
         "subtotal_as_total": "Subtotal reported as total",
         "line_digit": "Changed digit in line item",
         "row_swap": "Swapped two line amounts",
-        "consistent_tamper": "All numbers altered consistently",
-        "gstin_char": "Single-character GSTIN error",
-        "valid_wrong_gstin": "Valid but wrong GSTIN (no QR)",
+        "consistent_tamper": "Consistent edit (no QR, 50% words)",
+        "gstin_char": "Single-char GSTIN error",
+        "valid_wrong_gstin": "Valid impostor GSTIN (no QR)",
         "invoice_no": "Altered invoice number",
         "date_changed": "Altered invoice date",
     }
-    data = _load("faults_test.json")
+    data = ud.safe_load_json("faults_test.json")
+    if not data:
+        return go.Figure()
     items = list(data.items())[::-1]
     labels = [pretty.get(k, k) for k, _ in items]
     pcts = [100 * v["caught"] / v["n"] if v["n"] else 0 for _, v in items]
-    cols = ["#166534" if p == 100 else ("#92400e" if p >= 50 else "#991b1b") for p in pcts]
-    txt = [f"{v['caught']}/{v['n']}" for _, v in items]
+    cols = ["#15803D" if p == 100 else ("#B45309" if p >= 50 else "#B91C1C") for p in pcts]
     fig = go.Figure(go.Bar(
         x=pcts, y=labels, orientation="h", marker_color=cols,
-        text=txt, textposition="outside", textfont=dict(size=12, color="#1c1917"),
+        text=[f"{v['caught']}/{v['n']}" for _, v in items], textposition="outside",
     ))
-    lay = _base_layout("Rule catch rate on injected faults (60 clean invoices, no GPU)", "Caught (%)", 370)
+    lay = _base_layout("Deterministic fault catch rate (60 clean test docs, 0 GPU)", "Caught (%)", 360)
     lay["xaxis"]["range"] = [0, 118]
-    lay["margin"] = dict(l=215, r=20, t=54, b=48)
+    lay["margin"] = dict(l=225, r=20, t=52, b=48)
     fig.update_layout(**lay)
     return fig
 
 
-def _contamination_fig():
-    s = _load("contamination.json").get("summary", {})
-    labels = ["Faithful words read", "Missing space\n('RupeesOne')", "Copied fake digits"]
+def _contam_fig():
+    s = ud.safe_load_json("contamination.json").get("summary") or {}
     vals = [s.get("faithful", 0), s.get("other_error", 0), s.get("contaminated", 0)]
     fig = go.Figure(go.Bar(
-        x=labels, y=vals, width=0.5, marker_color=["#166534", "#a8a29e", "#991b1b"],
-        text=[str(v) for v in vals], textposition="outside", textfont=dict(size=13, color="#1c1917"),
+        x=["Faithful words", "Missing space\n('RupeesOne')", "Digit copy\n(contaminated)"],
+        y=vals, width=0.5, marker_color=["#15803D", "#94A3B8", "#B91C1C"],
+        text=[str(v) for v in vals], textposition="outside",
     ))
-    lay = _base_layout("Amount-in-words audit on 30 mismatched pages", "Pages", 370)
-    lay["yaxis"]["range"] = [0, 27]
+    lay = _base_layout("Amount-in-words contamination audit (30 pages)", "Pages", 360)
+    lay["yaxis"]["range"] = [0, 28]
     fig.update_layout(**lay)
     return fig
 
 
 def _contamination_view(doc_id: str):
     img = ROOT / "data" / "words_mismatch" / f"{doc_id}.png"
-    truth = json.loads((ROOT / "data" / "words_mismatch" / f"{doc_id}.json").read_text(encoding="utf-8"))
-    rec = next((d for d in _load("contamination.json").get("details", []) if d["doc"] == doc_id), {})
+    truth_p = ROOT / "data" / "words_mismatch" / f"{doc_id}.json"
+    if not truth_p.exists():
+        return None, '<div class="vd-banner warn">Sample missing.</div>'
+    truth = json.loads(truth_p.read_text(encoding="utf-8"))
+    rec = next((d for d in ud.safe_load_json("contamination.json").get("details", []) if d["doc"] == doc_id), {})
     lbl = rec.get("label", "")
-    tag = (
-        '<span class="vd-tag ok">Faithful</span>' if lbl == "faithful"
-        else ('<span class="vd-tag hold">Faithful (missing space after Rupees)</span>' if lbl == "other_error"
-              else '<span class="vd-tag flag">Contaminated</span>')
+    badge = _status_badge("VERIFIED") if lbl == "faithful" else (
+        '<span class="vd-badge agreed">MISSING SPACE</span>' if lbl == "other_error" else '<span class="vd-badge fail">CONTAMINATED</span>'
     )
     tbl = (
-        '<table class="vd-tbl"><tbody>'
-        f"<tr><th style='width:180px;'>Result</th><td>{tag}</td></tr>"
+        '<div class="vd-tbl-wrap"><table class="vd-tbl"><tbody>'
+        f"<tr><th style='width:180px;'>Classification</th><td>{badge}</td></tr>"
         f"<tr><th>Printed digits</th><td class='mono'>Rs. {_e(truth.get('grand_total'))}"
-        f"<span class='sub'>Original before tampering: Rs. {_e(truth.get('original_grand_total'))}</span></td></tr>"
+        f"<span class='sub'>Original before mismatch: Rs. {_e(truth.get('original_grand_total'))}</span></td></tr>"
         f"<tr><th>Printed words</th><td>{_e(truth.get('words_line'))}</td></tr>"
         f"<tr><th>Patram R2 output</th><td>{_e(rec.get('r2'))}</td></tr>"
-        "</tbody></table>"
+        "</tbody></table></div>"
     )
-    return str(img), tbl
+    return str(img) if img.exists() else None, tbl
 
 
-def _reread_table() -> str:
-    rep = _load("reread_eval.json")
+def _reread_table_html() -> str:
+    rep = ud.safe_load_json("reread_eval.json")
     rows = []
     for r in rep.get("details", [])[:12]:
         img = ROOT / "data" / r["split"] / f"{r['doc']}.png"
-        truth = json.loads(img.with_suffix(".json").read_text(encoding="utf-8"))
+        tp = img.with_suffix(".json")
+        if not img.exists() or not tp.exists():
+            continue
+        truth = json.loads(tp.read_text(encoding="utf-8"))
         for f in r["suspects"]:
-            raw = READER.ask(img, TARGETED.format(field=f))
+            try:
+                raw = READER.ask(img, TARGETED.format(field=f))
+            except KeyError:
+                raw = "(not cached)"
             tv = truth["line_items"][int(f.split(".")[1])]["amount"] if f.startswith("line_items.") else truth.get(f)
             rows.append(
-                f"<tr><td class='mono'>{_e(r['doc'])}</td><td>{_e(_field_label(f))}</td>"
+                f"<tr><td class='mono'>{_e(r['doc'])}</td><td>{_e(ud.field_label(f))}</td>"
                 f"<td class='mono'>{_e(tv)}</td><td class='mono'>{_e(raw)}</td></tr>"
             )
+    s = rep.get("summary") or {}
     return (
-        '<p class="vd-note">When arithmetic failed, the localiser identified a genuinely wrong field '
-        'on 21 of 21 pages where it returned a suspect set (21/53 recall overall). '
-        'Asking Patram to re-read those exact fields on the full page recovered 0 of 28 values: '
-        'it repeated the same digit error (for instance 6 read as 8) or returned null.</p>'
-        '<table class="vd-tbl"><thead><tr>'
-        "<th>Invoice</th><th>Field</th><th>Correct value</th><th>Re-read output</th>"
-        f"</tr></thead><tbody>{''.join(rows)}</tbody></table>"
+        f'<div class="vd-banner warn"><b>Negative result — Targeted full-page re-reads (R4/R5):</b> '
+        f'{s.get("strictly_improved", 0)} / {s.get("new_live_calls", 28)} recovered across {s.get("pages_attempted", 21)} pages. '
+        'Patram repeated the same misreads (e.g., 6 → 8) or returned null, showing localisation should guide human review rather than uncropped self-repair.</div>'
+        '<div class="vd-tbl-wrap" style="margin-top:8px;"><table class="vd-tbl"><thead><tr>'
+        "<th>Invoice</th><th>Suspect Field</th><th>Ground Truth</th><th>Re-read Output</th>"
+        f"</tr></thead><tbody>{''.join(rows)}</tbody></table></div>"
     )
 
 
-def _scoping_fig():
-    data = _load("ablation_scoping.json").get("splits", {})
-    if not data:
-        return go.Figure()
-    names = ["dev", "test_clean", "test_degraded", "hard", "qr_edited", "injection"]
-    frozen = [data[k]["frozen_V_strict_silent_per_1000"] for k in names]
-    scoped = [data[k]["scoped_V_strict"]["silent_per_1000"] for k in names]
-    fig = go.Figure([
-        go.Bar(name="Frozen V-strict (desc bundled)", x=names, y=frozen, marker_color="#a8a29e", text=[f"{v:.1f}" for v in frozen], textposition="outside"),
-        go.Bar(name="Scoped V-strict (post-freeze)", x=names, y=scoped, marker_color="#166534", text=[f"{v:.1f}" for v in scoped], textposition="outside"),
-    ])
-    lay = _base_layout("Post-freeze ablation: sub-attribute witness scoping", "Silent errors / 1,000", 340)
-    lay.update(barmode="group", legend=dict(orientation="h", x=0.0, y=1.12, font=dict(size=12, color="#44403c")))
-    lay["yaxis"]["range"] = [0, max(frozen + [5]) * 1.28]
-    fig.update_layout(**lay)
-    return fig
-
-
-def _corr_fig():
-    data = _load("failure_correlation.json").get("by_field_group", {})
-    if not data:
-        return go.Figure()
-    items = sorted(data.items(), key=lambda x: x[1]["p_r3_agrees_on_wrong"])
-    labels = [f"{k} (n={v['r1_wrong']})" for k, v in items]
-    pcts = [100 * v["p_r3_agrees_on_wrong"] for _, v in items]
-    cols = ["#991b1b" if p >= 40 else ("#92400e" if p >= 20 else "#a8a29e") for p in pcts]
-    fig = go.Figure(go.Bar(
-        x=pcts, y=labels, orientation="h", marker_color=cols,
-        text=[f"{p:.1f}%" for p in pcts], textposition="outside", textfont=dict(size=12, color="#1c1917"),
-    ))
-    lay = _base_layout("How often R3 repeats R1's wrong value (180 frozen test pages)", "P(R3 agrees | R1 wrong) %", 340)
-    lay["xaxis"]["range"] = [0, max(pcts + [10]) * 1.25]
-    lay["margin"] = dict(l=170, r=24, t=54, b=48)
-    fig.update_layout(**lay)
-    return fig
-
-
-def _unlock_fig():
-    data = _load("unlock_analysis.json").get("splits", {})
-    if not data:
-        return go.Figure()
-    names = ["dev", "test_clean", "test_degraded", "hard"]
-    fig = go.Figure([
-        go.Bar(name="Current strict STP%", x=names, y=[data[k]["current_stp_pct"] for k in names], marker_color="#d6d3d1"),
-        go.Bar(name="With signed QR", x=names, y=[data[k]["with_qr_stp_pct"] for k in names], marker_color="#166534",
-               text=[f"{data[k]['with_qr_stp_pct']:.0f}%" for k in names], textposition="outside"),
-    ])
-    lay = _base_layout("Strict full-document pass rate when adding a signed QR", "Invoices cleared (%)", 340)
-    lay.update(barmode="group", legend=dict(orientation="h", x=0.0, y=1.12, font=dict(size=12, color="#44403c")))
-    lay["yaxis"]["range"] = [0, 78]
-    fig.update_layout(**lay)
-    return fig
-
-
-TAMPER_OPTIONS = (
-    "Original clean invoice (dev_0003)",
-    "Add ₹1 to Grand Total",
-    "Transpose two digits in Grand Total",
-    "Report Subtotal as Grand Total",
-    "Change 1 digit in Line 1 amount",
-    "Swap two line-item amounts",
-    "Flip 1 character in Seller GSTIN",
-    "Replace Seller GSTIN with another valid GSTIN (no QR)",
-    "Alter all numbers consistently (words intact, no QR)",
-    "Alter all numbers + remove words + forged QR",
-)
-
-
-def _run_tamper_lab(attack: str):
-    """Run live deterministic checks on dev_0003 under the selected tampering scenario."""
-    img = ROOT / "data" / "dev" / "dev_0003.png"
-    pub = (ROOT / "data" / "dev" / "qr_public_key.pem").read_bytes()
-    base_r1 = parse_json(READER.ask(img, R1))
-    base_w = READER.ask(img, R2)
-    base_state, base_qr = read_qr(img, pub)
-
-    d = copy.deepcopy(base_r1)
-    w = base_w
-    qr_state, qr = base_state, dict(base_qr)
-    target = None
-    lesson = "All critical fields carry independent witnesses and pass every check."
-
-    if attack == "Add ₹1 to Grand Total":
-        d["grand_total"] = rs(money(d["grand_total"]) + 100)
-        target = "grand_total"
-        lesson = "Caught by K4 (total reconciliation), K8 (amount in words), and W-QR."
-    elif attack == "Transpose two digits in Grand Total":
-        d["grand_total"] = _transpose(d["grand_total"])
-        target = "grand_total"
-        lesson = "Even a subtle digit swap fails arithmetic (K4), words (K8), and signed QR."
-    elif attack == "Report Subtotal as Grand Total":
-        subtotal_as_total(d)
-        target = "grand_total"
-        lesson = "Caught immediately by K4, K8, and QR — even when both reads agree on the subtotal."
-    elif attack == "Change 1 digit in Line 1 amount":
-        d["line_items"][0]["amount"] = _bump(d["line_items"][0]["amount"])
-        target = "line_items.0"
-        lesson = "Caught by K1.0, K2, and K3. The localiser isolates Line 1 as the sole suspect."
-    elif attack == "Swap two line-item amounts":
-        row_swap(d)
-        target = "line_items.0"
-        lesson = "Line sums still match the subtotal, so K2 passes — K1.0 catches the row mismatch."
-    elif attack == "Flip 1 character in Seller GSTIN":
-        d["seller_gstin"] = _bump_gstin_char(d["seller_gstin"])
-        target = "seller_gstin"
-        lesson = "Caught by GSTIN Mod-36 check digit (K6) and W-QR."
-    elif attack == "Replace Seller GSTIN with another valid GSTIN (no QR)":
-        d["seller_gstin"] = _valid_other_gstin(d["seller_gstin"])
-        qr_state, qr = "NONE", {}
-        target = "seller_gstin"
-        lesson = "Honest limitation: without a verified QR, a valid check-digit impostor passes K6."
-    elif attack == "Alter all numbers consistently (words intact, no QR)":
-        consistent_tamper(d)
-        qr_state, qr = "NONE", {}
-        target = "grand_total"
-        lesson = "Arithmetic K1-K4 all pass on consistent tampering — only Amount in words (K8) catches it."
-    elif attack == "Alter all numbers + remove words + forged QR":
-        consistent_tamper(d)
-        w = "NONE"
-        qr_state, qr = "UNVERIFIED", {}
-        target = "grand_total"
-        lesson = "Honest limitation: forged QR is rejected as UNVERIFIED (no witness), yet self-consistent math passes W-ARITH without words or a trusted QR."
-
-    # Simulate systematic VLM error: both R1 and R3 see the exact same tampered values.
-    checks = run_checks(d, w)
-    sus = suspects(d, w)
-    decisions = decide(d, d, checks, qr=qr, strict=True)
-
-    failed = [c for c in checks if c.status == "FAIL"]
-    crit = [v for k, v in decisions.items() if k not in NON_CRITICAL]
-    straight = crit and all(v["accept"] for v in crit)
-    sus_txt = ", ".join("{" + ", ".join(_field_label(x) for x in sorted(s)) + "}" for s in sus) or "none"
-
-    if straight:
-        status_cls = "ok"
-        head = "Cleared automatically (STRAIGHT_THROUGH)"
-    else:
-        status_cls = "warn"
-        head = "Blocked and sent for review (NEEDS_REVIEW)"
-
-    t_status = ""
-    if target and target in decisions:
-        td = decisions[target]
-        t_status = f" · Target field <b>{_e(_field_label(target))}</b>: {_tag(td['status'])}"
-        if td["accept"]:
-            t_status += " (slipped through)"
-
-    banner = (
-        f'<div class="vd-status-line"><b class="{status_cls}">{head}</b>'
-        f" · QR: <code>{_e(qr_state)}</code> · Suspects: <code>{_e(sus_txt)}</code>{t_status}</div>"
-        f'<p class="vd-note">{_e(lesson)}</p>'
+def _divya_decomp_html() -> str:
+    dec = ud.safe_load_json("divya52_decomposition.json")
+    if not dec:
+        return ""
+    rows = [
+        ("Qty kept unit suffix (e.g. '3PCS', '10TIN')", dec["qty_unit_suffix_only_exact_money"], "Exact unit price, tax rate & amount"),
+        ("Description-only typo (Hindi/English char slip)", dec["description_typo_only_exact_money"], "Exact numbers across all numeric columns"),
+        ("Thermal packed strings ('25PCSX29.12', 'GST18%')", dec["thermal_packed_format_exact_amount"], "Exact amount; K1/K3 returned NOT_EVALUATED"),
+        ("<b>Wrong rupee amount or wrong header/ID</b>", f"<b>{dec['wrong_rupee_amount_or_id_accepted']}</b>", "<b>Zero across all 7,176 fields</b>"),
+    ]
+    body = "".join(f"<tr><td>{a}</td><td class='mono'>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
+    return (
+        '<div class="vd-tbl-wrap"><table class="vd-tbl"><thead><tr>'
+        "<th>Category (all 277 raw Divya52 V-strict mismatches)</th><th>Count</th><th>Impact</th>"
+        f"</tr></thead><tbody>{body}</tbody></table></div>"
     )
-    fail_list = ", ".join(f"{CHECK_NAMES.get(c.id.split('.')[0], c.id)} ({c.id})" for c in failed) or "none"
-    rows = []
-    for k in ("seller_gstin", "taxable_value", "igst", "grand_total", "line_items.0", "line_items.1"):
-        if k not in decisions:
-            continue
-        dec = decisions[k]
-        val = _val_text(k, _val(d, k))
-        cls = ' class="flagged"' if (k == target and attack != TAMPER_OPTIONS[0]) else ""
-        wits = ", ".join(WITNESS_NAMES.get(x, x) for x in dec["witnesses"]) or "—"
-        fails = ", ".join(dec["failed"]) or "—"
-        rows.append(
-            f"<tr{cls}><td>{_e(_field_label(k))}</td><td class='mono'>{_e(val)}</td>"
-            f"<td>{_tag(dec['status'])}<span class='sub'>Witness: {_e(wits)} · Failed: {_e(fails)}</span></td></tr>"
-        )
-    tbl = (
-        f'<p class="vd-summary-rules"><b>Failed rules:</b> {_e(fail_list)}</p>'
-        '<table class="vd-tbl"><thead><tr><th>Field</th><th>Value submitted to gate</th><th>Decision</th></tr></thead>'
-        f"<tbody>{''.join(rows)}</tbody></table>"
-    )
-    return banner, tbl
+
+
+def _extra_metrics_html() -> str:
+    em = ud.safe_load_json("extra_metrics.json")
+    dv = ud.safe_load_json("divya52_eval.json")
+    if not em:
+        return ""
+    agg_nat = em["rupee_weighted_silent_error"]["aggregate_natural_splits"]
+    dv_inr = dv.get("rupee_silent_error_non_injection") or {}
+    cpu = em["latency_and_cost"]["verifier_cpu"]
+    gpu = em["latency_and_cost"]["gpu_a10_smoke"]
+    b0_tot = agg_nat["B0"]["all_money_silent_abs_inr"] + (dv_inr.get("B0") or {}).get("all_money_abs_inr", 0.0)
+    b2_tot = agg_nat["B2"]["all_money_silent_abs_inr"] + (dv_inr.get("B2") or {}).get("all_money_abs_inr", 0.0)
+    return f"""
+    <div class="vd-kpi-grid">
+      <div class="vd-kpi" title="Sum of |pred - truth| in INR for accepted parseable money fields across 205 natural frozen/dev pages + 476 non-injection Divya52 pages.">
+        <div class="vd-kpi-top"><span>₹-Weighted Silent Error (681 pages)</span><span class="vd-info-dot">?</span></div>
+        <div class="vd-kpi-val">₹0.00</div>
+        <div class="vd-kpi-sub">B0: ₹{b0_tot:,.2f} · B2 (ask twice): ₹{b2_tot:,.2f}</div>
+      </div>
+      <div class="vd-kpi" title="Deterministic CPU pipeline latency measured on test_clean (n=60, Darwin arm64).">
+        <div class="vd-kpi-top"><span>Verifier CPU Overhead (p50)</span><span class="vd-info-dot">?</span></div>
+        <div class="vd-kpi-val">{cpu['total_verifier_excl_resize']['p50_ms']:.1f} ms</div>
+        <div class="vd-kpi-sub">Rules: {cpu['rules_localise_decide']['p50_ms']:.2f} ms · QR RS256: {cpu['qr_decode_verify']['p50_ms']:.1f} ms</div>
+      </div>
+      <div class="vd-kpi" title="Measured on Modal NVIDIA A10 (n=3 timed smoke pages, v1 prompts — not a p95 benchmark).">
+        <div class="vd-kpi-top"><span>Patram A10 Overhead (n=3 smoke)</span><span class="vd-info-dot">?</span></div>
+        <div class="vd-kpi-val">{gpu['mean_overhead_vs_r1_x']:.2f}×</div>
+        <div class="vd-kpi-sub">{gpu['mean_3call_sec']:.1f}s vs {gpu['mean_r1_sec']:.1f}s R1 alone (R2 ≈ 2s)</div>
+      </div>
+    </div>
+    """
 
 
 def _cord_view(cord_id: str):
-    truths = json.loads((ROOT / "data" / "cord_v2" / "truth.json").read_text(encoding="utf-8"))
+    tp = ROOT / "data" / "cord_v2" / "truth.json"
+    if not tp.exists():
+        return None, '<div class="vd-banner warn">CORD-v2 metadata missing.</div>'
+    truths = json.loads(tp.read_text(encoding="utf-8"))
     t = next(r for r in truths if r["id"] == cord_id)
     img_path = ROOT / "outputs" / "tmp" / "cord_v2" / t["image_file"]
     if not img_path.exists():
         return (
             None,
-            '<p class="vd-note">Raw CORD-v2 images (234 MB) are excluded from git. '
-            'Run <code>python data/prepare_cord.py</code> to view receipt photos alongside cached outputs.</p>',
+            '<div class="vd-banner info">Raw CORD-v2 receipt photos (224 MB) are excluded from git and local tmp cache. '
+            'Run <code>python data/prepare_cord.py</code> to inspect receipt photos alongside cached outputs. '
+            'All aggregate metrics remain loaded in Evaluation & Benchmarks.</div>',
         )
     r1 = parse_json(READER.ask(img_path, R1_CORD))
     with tempfile.TemporaryDirectory() as tmp:
@@ -1097,159 +1542,367 @@ def _cord_view(cord_id: str):
         failed = any(st == "FAIL" and f in fs for st, fs in checks.values())
         wit = any(st == "PASS" and f in fs for st, fs in checks.values())
         status = "ABSTAIN" if v1 is None else ("REVIEW" if failed or not agree else ("VERIFIED" if wit else "AGREED"))
-        val_txt = f"{v1:,} IDR" if isinstance(v1, int) else "blank"
+        val_txt = f"{v1:,} IDR" if isinstance(v1, int) else "—"
         cls = ' class="flagged"' if (not ok and status == "VERIFIED") else ""
         rows.append(
-            f"<tr{cls}><td>{names[f]}</td>"
+            f"<tr{cls}><td><b>{names[f]}</b></td>"
             f"<td class='mono'>{val_txt}<span class='sub'>Printed: {tv:,} IDR</span></td>"
-            f"<td>{_tag(status)}</td></tr>"
+            f"<td>{_status_badge(status)}</td></tr>"
         )
     return (
         str(img_path),
-        '<table class="vd-tbl"><thead><tr><th>Field</th><th>Model output</th><th>Decision</th></tr></thead>'
-        f"<tbody>{''.join(rows)}</tbody></table>",
+        '<div class="vd-tbl-wrap"><table class="vd-tbl"><thead><tr><th>Field</th><th>Model output</th><th>Status</th></tr></thead>'
+        f"<tbody>{''.join(rows)}</tbody></table></div>",
     )
 
 
+# ── Research & Methodology HTML ──────────────────────────────────────────────
+
+def _methodology_html() -> str:
+    return """
+    <div class="vd-card">
+      <div class="vd-card-title">Verification Pipeline Architecture</div>
+      <div class="vd-arch">
+        <div class="vd-arch-node"><div class="t">Document Input</div><div class="s">PNG / JPG / PDF</div></div>
+        <div class="vd-arch-arrow">→</div>
+        <div class="vd-arch-node accent"><div class="t">Patram 1.5 (7B)</div><div class="s">R1 · R2 · R3 (0.85×)</div></div>
+        <div class="vd-arch-arrow">→</div>
+        <div class="vd-arch-node"><div class="t">Structured JSON</div><div class="s">Paise, ISO dates, IDs</div></div>
+        <div class="vd-arch-arrow">→</div>
+        <div class="vd-arch-node accent"><div class="t">Witnesses</div><div class="s">QR · Words · Arith · Check</div></div>
+        <div class="vd-arch-arrow">→</div>
+        <div class="vd-arch-node"><div class="t">Constraints</div><div class="s">K1–K9 deterministic</div></div>
+        <div class="vd-arch-arrow">→</div>
+        <div class="vd-arch-node"><div class="t">Localisation</div><div class="s">Minimal suspect sets</div></div>
+        <div class="vd-arch-arrow">→</div>
+        <div class="vd-arch-node accent"><div class="t">Risk Decision</div><div class="s">Accept / Review / Abstain</div></div>
+      </div>
+    </div>
+
+    <div class="vd-tbl-wrap" style="margin-top:12px;">
+      <table class="vd-tbl">
+        <thead><tr><th>Witness</th><th>Signal</th><th>Independence</th><th>Unlock Rule</th></tr></thead>
+        <tbody>
+          <tr><td class="mono"><b>W-QR</b></td><td>RS256-verified e-invoice QR matches read value</td><td><span class="vd-badge verified">STRONG</span></td><td>Code only — zero model dependency</td></tr>
+          <tr><td class="mono"><b>W-WORDS</b></td><td>Parsed Indian-English words line equals grand total</td><td><span class="vd-badge agreed">MEDIUM</span></td><td>Audited 0/30 digit-copy contamination</td></tr>
+          <tr><td class="mono"><b>W-ARITH</b></td><td>Equations K1–K4 reconcile with separately read terms</td><td><span class="vd-badge agreed">MEDIUM</span></td><td>Verifies numeric relationships only</td></tr>
+          <tr><td class="mono"><b>W-CHECK</b></td><td>GSTIN Mod-36 check digit passes (<code>stdnum</code>)</td><td><span class="vd-badge verified">STRONG*</span></td><td>Catches single-char edits (*not valid impostors)</td></tr>
+          <tr><td class="mono"><b>W-AGREE</b></td><td>R1 equals resized R3 read</td><td><span class="vd-badge review">WEAK</span></td><td><b>Never unlocks critical fields on its own</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="vd-card" style="margin-top:12px;">
+      <div class="vd-card-title">Why Repeated Model Agreement Is Insufficient</div>
+      <p class="vd-note" style="margin-bottom:0;">
+        Asking the same VLM twice catches random sampling noise, not <b>systematic visual misreads</b>.
+        On our <b>180 frozen test pages (dev excluded)</b>, Patram 1.5's resized second read (R3) repeated R1's exact wrong answer
+        <b>135 of 337 times (40.1%)</b> — including <b>60.0% on subtotals</b> (e.g., <code>hard_0020</code>: ₹1,00,014 read as ₹1,00,01,400)
+        and <b>38.2% on GSTINs</b>. Treating agreement as proof produces silent high-impact errors.
+      </p>
+    </div>
+
+    <div class="vd-card" style="margin-top:12px;">
+      <div class="vd-card-title">Why VISTA-Doc Is Different</div>
+      <p class="vd-note" style="margin-bottom:0;">
+        Each individual building block has prior art. VISTA-Doc's contribution is combining visual extraction from a single pinned open-weight VLM
+        with <b>independently derived structural, arithmetic, and cryptographic evidence</b> — auditing the words witness itself for contamination,
+        enforcing a strict witness hierarchy with zero extra models or fine-tuning, and evaluating everything under hash-locked splits with byte-for-byte replay.
+        We do not claim guaranteed correctness or universal generalization.
+      </p>
+    </div>
+
+    <div class="vd-banner warn" style="margin-top:12px;">
+      <b>Honest Limitations:</b>
+      <ul style="margin:6px 0 0 18px;padding:0;line-height:1.6;">
+        <li><b>Targeted full-page re-reads failed (0 / 28 recovered):</b> asking Patram to re-read suspect fields on the full page repeated the same misreads or returned null — localisation guides <i>human review</i>, not uncropped self-repair.</li>
+        <li><b>No real Indian B2B GST invoices:</b> templates A–E and Divya52 are synthetic (hackathon privacy rule); only CORD-v2 uses real camera photos (100 Indonesian receipts without GSTIN/QR/words).</li>
+        <li><b>Strict-mode automation trade-off:</b> invoices without a signed QR drop to 0.0% full-doc STP (48–55% field coverage), and GSTIN OCR limits STP on unseen C–E even with QR.</li>
+        <li><b>Edge cases discovered:</b> free-text <code>description</code> typos (29/29 frozen test slips), Divya52 thermal unparsed strings (<code>'3PCS'</code> / <code>'GST18%'</code>) inheriting K2, intermediate rounding subtotals (<code>cord_0051</code>), consistent edits with matching words and no QR, and valid-checksum impostor GSTINs without QR.</li>
+        <li><b>Single model &amp; small adversarial slices:</b> results apply strictly to <code>Patram1.5-7B@02bef1fe7f</code> (v2 prompts); 15-page slices carry wide CIs and serve as functional security checks.</li>
+      </ul>
+    </div>
+    """
+
+
+def _k_constraints_md() -> str:
+    rows = "\n".join(
+        f"| `{k}` | {desc} | `NOT_EVALUATED` if any input missing — never `PASS` |"
+        for k, desc in ud.CHECK_LABELS.items()
+    )
+    return f"| Check | Rule | Missing-Input Policy |\n|---|---|---|\n{rows}"
+
+
+def _docs_links_html() -> str:
+    return """
+    <div class="vd-card">
+      <div class="vd-card-title">Repository &amp; Reproducibility Links</div>
+      <p class="vd-note" style="margin-bottom:8px;">
+        <a href="https://github.com/yash2083/vistadoc" target="_blank" style="color:#0F766E;font-weight:600;">GitHub Repository (yash2083/vistadoc)</a> &nbsp;·&nbsp;
+        <a href="https://github.com/yash2083/vistadoc/tree/frozen" target="_blank" style="color:#0F766E;">Frozen Test Tag (<code>frozen</code> @ c553914)</a> &nbsp;·&nbsp;
+        <a href="https://github.com/yash2083/vistadoc/blob/main/docs/writeup.md" target="_blank" style="color:#0F766E;">Technical Write-up</a> &nbsp;·&nbsp;
+        <a href="https://github.com/yash2083/vistadoc/blob/main/LICENSE" target="_blank" style="color:#0F766E;">MIT License</a>
+      </p>
+      <div class="vd-detail-grid">
+        <div><div class="vd-detail-k">Verify All Offline Results (1 command)</div><div class="vd-detail-v mono">python run_eval.py</div></div>
+        <div><div class="vd-detail-k">Run on Any New / Altered Document (GPU)</div><div class="vd-detail-v mono">python -m vista.pipeline &lt;file&gt; --live</div></div>
+      </div>
+    </div>
+    """
+
+
+# ── App Builder ──────────────────────────────────────────────────────────────
+
 def build_app():
-    default_label = "Degraded invoices (60 pages)"
+    default_scope = next(iter(ud.OVERVIEW_SCOPES.keys()))
+    default_bench = ud.BENCHMARK_CATALOG[1]["label"]  # test_degraded
+    default_vsplit = "Hard cases (frozen)"
+    default_doc = "hard_0020"
     wm_docs = sorted(p.stem for p in (ROOT / "data" / "words_mismatch").glob("*.png"))
-    cord_ids = [r["id"] for r in json.loads((ROOT / "data" / "cord_v2" / "truth.json").read_text(encoding="utf-8"))]
-    init_img, init_st, init_ru, init_tbl, init_raw = _inspect_doc("Hard cases", "hard_0020", "Strict")
-    init_wm_img, init_wm_tbl = _contamination_view("words_mismatch_0003")
-    init_cord_img, init_cord_tbl = _cord_view("cord_0051")
+    cord_ids = [r["id"] for r in json.loads((ROOT / "data" / "cord_v2" / "truth.json").read_text(encoding="utf-8"))] if (ROOT / "data" / "cord_v2" / "truth.json").exists() else []
 
-    with gr.Blocks(title="VISTA-Doc") as demo:
-        gr.HTML(_masthead())
+    init_v_img, init_v_verdict, init_v_tbl, init_v_detail, init_v_fdd, init_v_raw, init_v_key = _render_verify_state(
+        default_vsplit, default_doc, "Strict", "All fields", 100, "taxable_value"
+    )
+    init_t_orig, init_t_mod, init_t_tl, init_t_ban, init_t_diff, init_t_dec = _render_tamper(ud.TAMPER_SCENARIOS[1]["label"])
+    init_e_hdr, init_e_tbl, init_e_rc = _eval_view(default_bench)
+    init_wm_img, init_wm_tbl = _contamination_view("words_mismatch_0003") if wm_docs else (None, "")
+    init_cord_img, init_cord_tbl = _cord_view("cord_0051") if cord_ids else (None, "")
 
-        with gr.Tabs():
-            with gr.Tab("Results"):
+    with gr.Blocks(title="VISTA-Doc — Enterprise Verification Platform") as demo:
+        with gr.Row(elem_classes=["vd-shell"]):
+            # ── Sidebar ──
+            with gr.Column(scale=0, min_width=236, elem_classes=["vd-sidebar"]):
                 gr.HTML(
-                    '<p class="vd-note">Each gate is scored on the exact same field list using saved Patram 1.5 outputs. '
-                    'The primary metric is wrong values auto-accepted per 1,000 fields (lower is better), reported alongside coverage.</p>'
+                    f'<div class="vd-brand">{LOGO_SVG}'
+                    '<div><div class="vd-brand-name">VISTA-Doc</div>'
+                    '<div class="vd-brand-sub">Enterprise Verification</div></div></div>'
+                    '<div class="vd-nav-section">Workspace</div>'
                 )
-                split_dd = gr.Dropdown(choices=list(SPLIT_LABELS.keys()), value=default_label, label="Evaluation set")
-                rc_plot = gr.Plot(value=_split_chart(default_label))
-                split_tbl = gr.HTML(value=_split_table(default_label))
-                gr.Plot(value=_all_splits_chart())
-                split_dd.change(_update_overview, inputs=[split_dd], outputs=[rc_plot, split_tbl])
+                nav_btns: dict[str, gr.Button] = {}
+                for idx, (key, title, _) in enumerate(NAV_ITEMS):
+                    if idx == 3:
+                        gr.HTML('<div class="vd-nav-section" style="margin-top:8px;">Research &amp; Audit</div>')
+                    if idx == 5:
+                        gr.HTML('<div class="vd-nav-section" style="margin-top:8px;">Reference</div>')
+                    cls = ["vd-nav-btn", "vd-active"] if key == "overview" else ["vd-nav-btn"]
+                    nav_btns[key] = gr.Button(title, elem_classes=cls, variant="secondary")
 
-            with gr.Tab("Proof explorer"):
                 gr.HTML(
-                    '<p class="vd-note">Select an invoice to re-run every rule, witness, and decision live from cached model outputs. '
-                    'Highlighted rows mark values where both reads agreed on the wrong answer.</p>'
+                    '<div class="vd-side-footer">'
+                    '<b>Track 3</b> · Zero Silent Errors<br/>'
+                    'Patram Innovision Hackathon<br/>'
+                    f'Tag <code>frozen</code> @ {ud.FROZEN_TAG_SHA}<br/>'
+                    'CPU-only · MIT License'
+                    '</div>'
                 )
-                with gr.Row():
-                    b_hard = gr.Button("hard_0020 · ₹1L → ₹1Cr")
-                    b_gst = gr.Button("dev_0006 · GSTIN typo")
-                    b_rot = gr.Button("test_0050_rotate · date")
-                    b_blur = gr.Button("test_0049_blur · invoice #")
-                    b_qr = gr.Button("qr_edited_0001 · QR edit")
-                    b_ok = gr.Button("dev_0003 · clean pass")
 
-                with gr.Row():
-                    ex_split = gr.Dropdown(choices=list(EXPLORER_SPLITS.keys()), value="Hard cases", label="Set")
-                    ex_doc = gr.Dropdown(choices=_list_docs("hard"), value="hard_0020", label="Document")
-                    ex_mode = gr.Radio(choices=["Strict", "Balanced"], value="Strict", label="Mode")
+            # ── Main Content ──
+            with gr.Column(scale=1, elem_classes=["vd-content"]):
+                topbar = gr.HTML(value=_topbar_html("overview"))
 
-                ex_status = gr.HTML(value=init_st)
-                with gr.Row():
-                    with gr.Column(scale=5):
-                        ex_img = gr.Image(value=init_img, label="Page", type="filepath")
-                    with gr.Column(scale=7):
-                        ex_rules = gr.HTML(value=init_ru)
-                        ex_tbl = gr.HTML(value=init_tbl)
-                with gr.Accordion("Audit JSON and words transcription", open=False):
-                    ex_raw = gr.Markdown(value=init_raw)
+                # VIEW 1: OVERVIEW
+                with gr.Group(visible=True) as g_overview:
+                    with gr.Row(elem_classes=["vd-controls-bar"]):
+                        ov_scope = gr.Dropdown(choices=list(ud.OVERVIEW_SCOPES.keys()), value=default_scope, label="Benchmark Scope", scale=3, min_width=240)
+                        ov_metric = gr.Radio(
+                            choices=["Silent errors / 1,000", "Accepted accuracy (%)", "Field coverage (%)"],
+                            value="Silent errors / 1,000", label="Comparison Metric", scale=2, min_width=240,
+                        )
+                    ov_banner = gr.HTML(value=_overview_scope_banner(default_scope))
+                    ov_kpis = gr.HTML(value=_kpi_grid_html(ud.overview_kpis(default_scope)))
+                    with gr.Row(elem_classes=["vd-chart-row"]):
+                        with gr.Column(elem_classes=["vd-plot-wrap"]):
+                            ov_model_plot = gr.Plot(value=_overview_model_fig(default_scope, "Silent errors / 1,000"), show_label=False)
+                        with gr.Column(elem_classes=["vd-plot-wrap"]):
+                            ov_rc_plot = gr.Plot(value=_risk_coverage_fig(ud.OVERVIEW_SCOPES[default_scope]["keys"], "Risk vs. Coverage — Frozen GST test set"), show_label=False)
+                    with gr.Row(elem_classes=["vd-chart-row"]):
+                        with gr.Column(elem_classes=["vd-plot-wrap"]):
+                            gr.Plot(value=_quality_fig(), show_label=False)
+                        with gr.Column(elem_classes=["vd-plot-wrap"]):
+                            gr.Plot(value=_error_dist_fig(), show_label=False)
 
-                ex_split.change(_on_split, inputs=[ex_split, ex_mode], outputs=[ex_doc, ex_img, ex_status, ex_rules, ex_tbl, ex_raw])
-                ex_doc.change(_inspect_doc, inputs=[ex_split, ex_doc, ex_mode], outputs=[ex_img, ex_status, ex_rules, ex_tbl, ex_raw])
-                ex_mode.change(_inspect_doc, inputs=[ex_split, ex_doc, ex_mode], outputs=[ex_img, ex_status, ex_rules, ex_tbl, ex_raw])
+                    ov_scope.change(_update_overview, inputs=[ov_scope, ov_metric], outputs=[ov_banner, ov_kpis, ov_model_plot, ov_rc_plot])
+                    ov_metric.change(_update_overview, inputs=[ov_scope, ov_metric], outputs=[ov_banner, ov_kpis, ov_model_plot, ov_rc_plot])
 
-                for btn, sp_lbl, dc in (
-                    (b_hard, "Hard cases", "hard_0020"),
-                    (b_gst, "Dev set", "dev_0006"),
-                    (b_rot, "Degraded invoices", "test_0050_rotate"),
-                    (b_blur, "Degraded invoices", "test_0049_blur"),
-                    (b_qr, "Edited QR", "qr_edited_0001"),
-                    (b_ok, "Dev set", "dev_0003"),
-                ):
-                    btn.click(
-                        lambda m, s=sp_lbl, d=dc: _spotlight(s, d, m),
-                        inputs=[ex_mode],
-                        outputs=[ex_split, ex_doc, ex_img, ex_status, ex_rules, ex_tbl, ex_raw],
-                    )
+                # VIEW 2: DOCUMENT VERIFICATION
+                with gr.Group(visible=False) as g_verify:
+                    with gr.Row():
+                        sp_hard = gr.Button("hard_0020 · ₹1L → ₹1Cr")
+                        sp_gst = gr.Button("dev_0006 · GSTIN typo")
+                        sp_rot = gr.Button("test_0050_rotate · date")
+                        sp_blur = gr.Button("test_0049_blur · inv #")
+                        sp_qr = gr.Button("qr_edited_0001 · QR edit")
+                        sp_ok = gr.Button("dev_0003 · clean pass")
+                    with gr.Row():
+                        v_split = gr.Dropdown(choices=list(ud.EXPLORER_SPLITS.keys()), value=default_vsplit, label="Benchmark Split", scale=2)
+                        v_doc = gr.Dropdown(choices=ud.list_docs("hard"), value=default_doc, label="Document", scale=2)
+                        v_prev = gr.Button("← Prev", scale=0, min_width=86)
+                        v_next = gr.Button("Next →", scale=0, min_width=86)
+                        v_mode = gr.Radio(choices=["Strict", "Balanced"], value="Strict", label="Policy", scale=1)
+                        v_zoom = gr.Slider(minimum=100, maximum=220, step=10, value=100, label="Zoom (%)", scale=1)
 
-            with gr.Tab("Tamper lab"):
-                gr.HTML(
-                    '<p class="vd-note">Starts from a real cached clean invoice (<code>dev_0003</code>, cleared automatically). '
-                    'Pick any tampering scenario to simulate a systematic error where both reads agree on the altered value, and watch the verifier respond live. '
-                    'Includes two honest limitations where a check passes without a trusted QR.</p>'
-                )
-                tamper_radio = gr.Radio(choices=list(TAMPER_OPTIONS), value=TAMPER_OPTIONS[0], label="Scenario")
-                init_tb, init_tt = _run_tamper_lab(TAMPER_OPTIONS[0])
-                t_banner = gr.HTML(value=init_tb)
-                t_table = gr.HTML(value=init_tt)
-                tamper_radio.change(_run_tamper_lab, inputs=[tamper_radio], outputs=[t_banner, t_table])
+                    v_verdict = gr.HTML(value=init_v_verdict)
+                    with gr.Row():
+                        with gr.Column(scale=5):
+                            v_viewer = gr.HTML(value=init_v_img)
+                        with gr.Column(scale=7):
+                            v_filter = gr.Radio(
+                                choices=["All fields", "Verified", "Review", "Agreed only", "Abstained", "Failed constraints"],
+                                value="All fields", label="Filter Fields",
+                            )
+                            v_tbl = gr.HTML(value=init_v_tbl)
+                            v_field_dd = gr.Dropdown(choices=init_v_fdd["choices"], value=init_v_key, label="Inspect Field Details")
+                            v_detail = gr.HTML(value=init_v_detail)
+                    with gr.Accordion("Audit JSON & R2 Amount-in-Words Transcription", open=False):
+                        v_raw = gr.Markdown(value=init_v_raw)
 
-            with gr.Tab("Faults & audits"):
-                gr.HTML(
-                    '<p class="vd-note">Fault injection measures the verifier itself (no GPU). '
-                    'The post-freeze charts below show sub-attribute witness scoping, how often R3 repeats R1 errors, and how signed QR codes unlock strict straight-through approval.</p>'
-                )
-                with gr.Row():
-                    gr.Plot(value=_fault_fig())
-                    gr.Plot(value=_contamination_fig())
-                with gr.Row():
-                    gr.Plot(value=_scoping_fig())
-                    gr.Plot(value=_corr_fig())
-                gr.Plot(value=_unlock_fig())
+                    v_split.change(_on_verify_split, inputs=[v_split, v_mode, v_filter, v_zoom], outputs=[v_doc, v_viewer, v_verdict, v_tbl, v_detail, v_field_dd, v_raw])
+                    for ctrl in (v_doc, v_mode, v_filter, v_zoom):
+                        ctrl.change(
+                            lambda sp, d, m, f, z: _render_verify_state(sp, d, m, f, z, None)[:6],
+                            inputs=[v_split, v_doc, v_mode, v_filter, v_zoom],
+                            outputs=[v_viewer, v_verdict, v_tbl, v_detail, v_field_dd, v_raw],
+                        )
+                    v_prev.click(lambda sp, d, m, f, z: _step_doc(sp, d, -1, m, f, z), inputs=[v_split, v_doc, v_mode, v_filter, v_zoom], outputs=[v_doc, v_viewer, v_verdict, v_tbl, v_detail, v_field_dd, v_raw])
+                    v_next.click(lambda sp, d, m, f, z: _step_doc(sp, d, 1, m, f, z), inputs=[v_split, v_doc, v_mode, v_filter, v_zoom], outputs=[v_doc, v_viewer, v_verdict, v_tbl, v_detail, v_field_dd, v_raw])
+                    v_field_dd.change(_on_field_pick, inputs=[v_split, v_doc, v_mode, v_field_dd], outputs=[v_detail])
 
-                wm_dd = gr.Dropdown(choices=wm_docs, value="words_mismatch_0003", label="Mismatched-words sample")
-                with gr.Row():
-                    wm_img = gr.Image(value=init_wm_img, label="Page", type="filepath")
-                    wm_tbl = gr.HTML(value=init_wm_tbl)
-                wm_dd.change(_contamination_view, inputs=[wm_dd], outputs=[wm_img, wm_tbl])
+                    for btn, sp_lbl, dc in (
+                        (sp_hard, "Hard cases (frozen)", "hard_0020"),
+                        (sp_gst, "Dev tuning set", "dev_0006"),
+                        (sp_rot, "Degraded invoices (frozen)", "test_0050_rotate"),
+                        (sp_blur, "Degraded invoices (frozen)", "test_0049_blur"),
+                        (sp_qr, "Edited QR (frozen)", "qr_edited_0001"),
+                        (sp_ok, "Dev tuning set", "dev_0003"),
+                    ):
+                        btn.click(
+                            lambda m, f, z, s=sp_lbl, d=dc: _on_spotlight(s, d, m, f, z),
+                            inputs=[v_mode, v_filter, v_zoom],
+                            outputs=[v_split, v_doc, v_viewer, v_verdict, v_tbl, v_detail, v_field_dd, v_raw],
+                        )
 
-                gr.HTML(_reread_table())
+                # VIEW 3: TAMPER LAB
+                with gr.Group(visible=False) as g_tamper:
+                    with gr.Row(elem_classes=["vd-controls-bar"]):
+                        t_dd = gr.Dropdown(
+                            choices=[s["label"] for s in ud.TAMPER_SCENARIOS],
+                            value=ud.TAMPER_SCENARIOS[1]["label"],
+                            label="Tampering Scenario (deterministic simulations + real cached adversarial replays)",
+                        )
+                    t_banner = gr.HTML(value=init_t_ban)
+                    t_timeline = gr.HTML(value=init_t_tl)
+                    with gr.Row():
+                        with gr.Column(elem_classes=["vd-img-card"]):
+                            gr.HTML('<div class="vd-img-cap">Original Document (dev_0003 clean baseline)</div>')
+                            t_orig = gr.Image(value=init_t_orig, show_label=False, type="pil", buttons=[])
+                        with gr.Column(elem_classes=["vd-img-card"]):
+                            gr.HTML('<div class="vd-img-cap">Modified / Adversarial Document</div>')
+                            t_mod = gr.Image(value=init_t_mod, show_label=False, type="pil", buttons=[])
+                    gr.HTML('<div class="vd-section-title">Detected Differences</div>')
+                    t_diff = gr.HTML(value=init_t_diff)
+                    gr.HTML('<div class="vd-section-title">Field-Level Verification Response (Strict Policy)</div>')
+                    t_dec = gr.HTML(value=init_t_dec)
+                    t_dd.change(_render_tamper, inputs=[t_dd], outputs=[t_orig, t_mod, t_timeline, t_banner, t_diff, t_dec])
 
-            with gr.Tab("Divya52 (500)"):
-                gr.HTML(
-                    '<p class="vd-note">Post-freeze external check on <b>500 stratified invoices</b> from '
-                    '<code>Divya52/indian-gst-invoices</code> (CC BY 4.0, third-party synthetic layouts — '
-                    'classic, minimal, thermal, handwritten bill books, Hindi Devanagari, Kannada, and 24 prompt-injection attacks). '
-                    'Ran across 8 parallel Modal A10 GPUs in 41m 34s (5.12 GPU-hrs, ~$5.43 est., 99.6% R1 parse rate).</p>'
-                    + _divya_stats_html()
-                )
-                gr.Plot(value=_split_chart("Divya52 third-party GST — post-freeze (500 pages)"))
-                gr.HTML(value=_split_table("Divya52 third-party GST — post-freeze (500 pages)"))
-                with gr.Row():
-                    gr.Plot(value=_divya_layout_fig())
-                    gr.Plot(value=_divya_quality_script_fig())
-                gr.HTML(value=_divya_decomp_table())
+                # VIEW 4: EVALUATION & BENCHMARKS
+                with gr.Group(visible=False) as g_eval:
+                    with gr.Row(elem_classes=["vd-controls-bar"]):
+                        e_dd = gr.Dropdown(choices=[b["label"] for b in ud.BENCHMARK_CATALOG], value=default_bench, label="Select Dataset")
+                    e_hdr = gr.HTML(value=init_e_hdr)
+                    e_tbl = gr.HTML(value=init_e_tbl)
+                    with gr.Column(elem_classes=["vd-plot-wrap"]):
+                        e_rc = gr.Plot(value=init_e_rc, show_label=False)
+                    with gr.Tabs():
+                        with gr.Tab("Divya52 Breakdowns"):
+                            with gr.Row():
+                                with gr.Column(elem_classes=["vd-plot-wrap"]):
+                                    gr.Plot(value=_divya_layout_fig(), show_label=False)
+                                with gr.Column(elem_classes=["vd-plot-wrap"]):
+                                    gr.Plot(value=_divya_script_fig(), show_label=False)
+                            gr.HTML(_divya_decomp_html())
+                        with gr.Tab("Ablations"):
+                            with gr.Row():
+                                with gr.Column(elem_classes=["vd-plot-wrap"]):
+                                    gr.Plot(value=_scoping_fig(), show_label=False)
+                                with gr.Column(elem_classes=["vd-plot-wrap"]):
+                                    gr.Plot(value=_unlock_fig(), show_label=False)
+                        with gr.Tab("Failure Correlation"):
+                            with gr.Column(elem_classes=["vd-plot-wrap"]):
+                                gr.Plot(value=_corr_fig(), show_label=False)
+                            gr.HTML(
+                                '<div class="vd-banner info">Strictly measured on the <b>180 frozen test pages (dev excluded)</b>. '
+                                'Across 337 R1 errors, R3 agreed on the exact same wrong value <b>135 times (40.1%)</b>: '
+                                '60.0% on subtotals (rules saved 9/9), 46.1% on line items (24/53), 38.2% on GSTINs (71/71).</div>'
+                            )
+                    e_dd.change(_eval_view, inputs=[e_dd], outputs=[e_hdr, e_tbl, e_rc])
 
-            with gr.Tab("CORD-v2"):
-                gr.HTML(
-                    '<p class="vd-note">External check on 100 photographed Indonesian store receipts (CC BY 4.0) with no GSTIN, words line, or QR. '
-                    'One error slipped through arithmetic gating: on <code>cord_0051</code>, both reads returned the subtotal line '
-                    '<em>Before Rounding: 334,011</em> instead of <em>Total: 334,000</em> (11 IDR off).</p>'
-                )
-                gr.Plot(value=_split_chart("CORD-v2 store receipts (100 receipts)"))
-                gr.HTML(value=_split_table("CORD-v2 store receipts (100 receipts)"))
-                cord_dd = gr.Dropdown(choices=cord_ids, value="cord_0051", label="Receipt")
-                with gr.Row():
-                    cord_img = gr.Image(value=init_cord_img, label="Receipt photo", type="filepath")
-                    cord_tbl = gr.HTML(value=init_cord_tbl)
-                cord_dd.change(_cord_view, inputs=[cord_dd], outputs=[cord_img, cord_tbl])
+                # VIEW 5: FAULT ANALYSIS & AUDITS
+                with gr.Group(visible=False) as g_audits:
+                    gr.HTML(_extra_metrics_html())
+                    with gr.Row():
+                        with gr.Column(elem_classes=["vd-plot-wrap"]):
+                            gr.Plot(value=_fault_fig(), show_label=False)
+                        with gr.Column(elem_classes=["vd-plot-wrap"]):
+                            gr.Plot(value=_contam_fig(), show_label=False)
+                    with gr.Tabs():
+                        with gr.Tab("Amount-in-Words Samples"):
+                            wm_dd = gr.Dropdown(choices=wm_docs, value="words_mismatch_0003" if wm_docs else None, label="Mismatched-words page (30 total)")
+                            with gr.Row():
+                                wm_img = gr.Image(value=init_wm_img, show_label=False, type="filepath", buttons=[])
+                                wm_tbl = gr.HTML(value=init_wm_tbl)
+                            wm_dd.change(_contamination_view, inputs=[wm_dd], outputs=[wm_img, wm_tbl])
+                        with gr.Tab("Targeted Re-read Audit"):
+                            gr.HTML(_reread_table_html())
+                        with gr.Tab("CORD-v2 Real Receipts"):
+                            cord_dd = gr.Dropdown(choices=cord_ids, value="cord_0051" if cord_ids else None, label="Receipt (100 test receipts)")
+                            with gr.Row():
+                                cord_img = gr.Image(value=init_cord_img, show_label=False, type="filepath", buttons=[])
+                                cord_tbl = gr.HTML(value=init_cord_tbl)
+                            cord_dd.change(_cord_view, inputs=[cord_dd], outputs=[cord_img, cord_tbl])
 
-            with gr.Tab("Write-up"):
-                with gr.Tabs():
-                    with gr.Tab("Paper (2 pages)"):
-                        gr.Markdown((ROOT / "docs" / "writeup.md").read_text(encoding="utf-8"))
-                    with gr.Tab("Checklist"):
-                        gr.Markdown((ROOT / "docs" / "track3_checklist.md").read_text(encoding="utf-8"))
-                    with gr.Tab("README"):
-                        gr.Markdown((ROOT / "README.md").read_text(encoding="utf-8"))
+                # VIEW 6: RESEARCH & METHODOLOGY
+                with gr.Group(visible=False) as g_method:
+                    gr.HTML(_methodology_html())
+                    with gr.Accordion("Deterministic Constraints Reference (K1–K9)", open=False):
+                        gr.Markdown(_k_constraints_md(), elem_classes=["vd-doc-md"])
+
+                # VIEW 7: DOCUMENTATION
+                with gr.Group(visible=False) as g_docs:
+                    gr.HTML(_docs_links_html())
+                    with gr.Tabs():
+                        with gr.Tab("README"):
+                            gr.Markdown((ROOT / "README.md").read_text(encoding="utf-8"), elem_classes=["vd-doc-md"])
+                        with gr.Tab("Paper (2 pages)"):
+                            gr.Markdown((ROOT / "docs" / "writeup.md").read_text(encoding="utf-8"), elem_classes=["vd-doc-md"])
+                        with gr.Tab("Track 3 Checklist"):
+                            gr.Markdown((ROOT / "docs" / "track3_checklist.md").read_text(encoding="utf-8"), elem_classes=["vd-doc-md"])
+
+                groups = {
+                    "overview": g_overview,
+                    "verify": g_verify,
+                    "tamper": g_tamper,
+                    "eval": g_eval,
+                    "audits": g_audits,
+                    "method": g_method,
+                    "docs": g_docs,
+                }
+                nav_keys = [k for k, _, _ in NAV_ITEMS]
+                all_outputs = [topbar] + [groups[k] for k in nav_keys] + [nav_btns[k] for k in nav_keys]
+
+                def _make_switcher(active_key: str):
+                    def _switch():
+                        res = [_topbar_html(active_key)]
+                        res.extend(gr.update(visible=(k == active_key)) for k in nav_keys)
+                        res.extend(
+                            gr.update(elem_classes=["vd-nav-btn", "vd-active"] if k == active_key else ["vd-nav-btn"])
+                            for k in nav_keys
+                        )
+                        return tuple(res)
+                    return _switch
+
+                for key in nav_keys:
+                    nav_btns[key].click(_make_switcher(key), inputs=[], outputs=all_outputs)
 
     return demo
 
@@ -1273,98 +1926,98 @@ FORCE_LIGHT_HEAD = """
 
 
 def _build_light_theme():
-    """Lock both light and *_dark Gradio theme tokens to the same crisp light palette."""
+    """Lock both light and *_dark Gradio theme tokens to the enterprise light palette."""
     base = gr.themes.Base(
-        neutral_hue="stone",
-        primary_hue="green",
-        font=gr.themes.GoogleFont("IBM Plex Sans"),
+        neutral_hue="slate",
+        primary_hue="teal",
+        font=gr.themes.GoogleFont("Inter"),
         font_mono=gr.themes.GoogleFont("IBM Plex Mono"),
     )
     pairs = {
-        "body_background_fill": "#fafaf9",
-        "body_text_color": "#1c1917",
-        "body_text_color_subdued": "#57534e",
-        "background_fill_primary": "#ffffff",
-        "background_fill_secondary": "#f5f5f4",
-        "border_color_primary": "#d6d3d1",
-        "border_color_accent": "#166534",
-        "border_color_accent_subdued": "#bbf7d0",
-        "color_accent_soft": "#f0f5f1",
-        "link_text_color": "#166534",
-        "link_text_color_active": "#14532d",
-        "link_text_color_hover": "#14532d",
-        "link_text_color_visited": "#166534",
-        "code_background_fill": "#f0efed",
-        "block_background_fill": "#fafaf9",
-        "block_border_color": "#e7e5e4",
-        "block_info_text_color": "#57534e",
-        "block_label_background_fill": "#fafaf9",
-        "block_label_border_color": "#e7e5e4",
-        "block_label_text_color": "#292524",
-        "block_title_background_fill": "#fafaf9",
-        "block_title_border_color": "#e7e5e4",
-        "block_title_text_color": "#1c1917",
-        "panel_background_fill": "#ffffff",
-        "panel_border_color": "#e7e5e4",
-        "accordion_text_color": "#1c1917",
-        "table_text_color": "#1c1917",
-        "table_border_color": "#e7e5e4",
-        "table_odd_background_fill": "#ffffff",
-        "table_even_background_fill": "#fafaf9",
-        "input_background_fill": "#ffffff",
-        "input_background_fill_focus": "#ffffff",
-        "input_background_fill_hover": "#ffffff",
-        "input_border_color": "#d6d3d1",
-        "input_border_color_focus": "#1c1917",
-        "input_border_color_hover": "#a8a29e",
-        "input_placeholder_color": "#57534e",
-        "checkbox_background_color": "#ffffff",
-        "checkbox_background_color_focus": "#ffffff",
-        "checkbox_background_color_hover": "#f5f5f4",
-        "checkbox_background_color_selected": "#166534",
-        "checkbox_border_color": "#a8a29e",
-        "checkbox_border_color_focus": "#1c1917",
-        "checkbox_border_color_hover": "#57534e",
-        "checkbox_border_color_selected": "#166534",
-        "checkbox_label_background_fill": "#ffffff",
-        "checkbox_label_background_fill_hover": "#f5f5f4",
-        "checkbox_label_background_fill_selected": "#f0f5f1",
-        "checkbox_label_border_color": "#d6d3d1",
-        "checkbox_label_border_color_hover": "#a8a29e",
-        "checkbox_label_border_color_selected": "#166534",
-        "checkbox_label_text_color": "#1c1917",
-        "checkbox_label_text_color_selected": "#14532d",
-        "button_primary_background_fill": "#166534",
-        "button_primary_background_fill_hover": "#14532d",
-        "button_primary_border_color": "#166534",
-        "button_primary_border_color_hover": "#14532d",
-        "button_primary_text_color": "#ffffff",
-        "button_primary_text_color_hover": "#ffffff",
-        "button_secondary_background_fill": "#ffffff",
-        "button_secondary_background_fill_hover": "#f5f5f4",
-        "button_secondary_border_color": "#d6d3d1",
-        "button_secondary_border_color_hover": "#a8a29e",
-        "button_secondary_text_color": "#1c1917",
-        "button_secondary_text_color_hover": "#1c1917",
-        "button_cancel_background_fill": "#ffffff",
-        "button_cancel_background_fill_hover": "#fef2f2",
-        "button_cancel_border_color": "#d6d3d1",
-        "button_cancel_border_color_hover": "#991b1b",
-        "button_cancel_text_color": "#991b1b",
-        "button_cancel_text_color_hover": "#7f1d1d",
-        "error_background_fill": "#fef2f2",
-        "error_border_color": "#fca5a5",
-        "error_text_color": "#7f1d1d",
-        "error_icon_color": "#991b1b",
-        "stat_background_fill": "#f5f5f4",
-        "loader_color": "#166534",
-        "slider_color": "#166534",
+        "body_background_fill": "#F8F9FB",
+        "body_text_color": "#0F172A",
+        "body_text_color_subdued": "#64748B",
+        "background_fill_primary": "#FFFFFF",
+        "background_fill_secondary": "#F1F5F9",
+        "border_color_primary": "#E2E8F0",
+        "border_color_accent": "#0F766E",
+        "border_color_accent_subdued": "#99F6E4",
+        "color_accent_soft": "#F0FDFA",
+        "link_text_color": "#0F766E",
+        "link_text_color_active": "#115E59",
+        "link_text_color_hover": "#115E59",
+        "link_text_color_visited": "#0F766E",
+        "code_background_fill": "#F1F5F9",
+        "block_background_fill": "transparent",
+        "block_border_color": "#E2E8F0",
+        "block_info_text_color": "#64748B",
+        "block_label_background_fill": "transparent",
+        "block_label_border_color": "#E2E8F0",
+        "block_label_text_color": "#334155",
+        "block_title_background_fill": "transparent",
+        "block_title_border_color": "#E2E8F0",
+        "block_title_text_color": "#0F172A",
+        "panel_background_fill": "#FFFFFF",
+        "panel_border_color": "#E2E8F0",
+        "accordion_text_color": "#0F172A",
+        "table_text_color": "#0F172A",
+        "table_border_color": "#E2E8F0",
+        "table_odd_background_fill": "#FFFFFF",
+        "table_even_background_fill": "#F8FAFC",
+        "input_background_fill": "#FFFFFF",
+        "input_background_fill_focus": "#FFFFFF",
+        "input_background_fill_hover": "#FFFFFF",
+        "input_border_color": "#CBD5E1",
+        "input_border_color_focus": "#0F766E",
+        "input_border_color_hover": "#94A3B8",
+        "input_placeholder_color": "#64748B",
+        "checkbox_background_color": "#FFFFFF",
+        "checkbox_background_color_focus": "#FFFFFF",
+        "checkbox_background_color_hover": "#F1F5F9",
+        "checkbox_background_color_selected": "#0F766E",
+        "checkbox_border_color": "#94A3B8",
+        "checkbox_border_color_focus": "#0F766E",
+        "checkbox_border_color_hover": "#64748B",
+        "checkbox_border_color_selected": "#0F766E",
+        "checkbox_label_background_fill": "#FFFFFF",
+        "checkbox_label_background_fill_hover": "#F1F5F9",
+        "checkbox_label_background_fill_selected": "#F0FDFA",
+        "checkbox_label_border_color": "#CBD5E1",
+        "checkbox_label_border_color_hover": "#94A3B8",
+        "checkbox_label_border_color_selected": "#0F766E",
+        "checkbox_label_text_color": "#0F172A",
+        "checkbox_label_text_color_selected": "#0F766E",
+        "button_primary_background_fill": "#0F766E",
+        "button_primary_background_fill_hover": "#115E59",
+        "button_primary_border_color": "#0F766E",
+        "button_primary_border_color_hover": "#115E59",
+        "button_primary_text_color": "#FFFFFF",
+        "button_primary_text_color_hover": "#FFFFFF",
+        "button_secondary_background_fill": "#FFFFFF",
+        "button_secondary_background_fill_hover": "#F1F5F9",
+        "button_secondary_border_color": "#CBD5E1",
+        "button_secondary_border_color_hover": "#94A3B8",
+        "button_secondary_text_color": "#0F172A",
+        "button_secondary_text_color_hover": "#0F172A",
+        "button_cancel_background_fill": "#FFFFFF",
+        "button_cancel_background_fill_hover": "#FEF2F2",
+        "button_cancel_border_color": "#CBD5E1",
+        "button_cancel_border_color_hover": "#B91C1C",
+        "button_cancel_text_color": "#B91C1C",
+        "button_cancel_text_color_hover": "#7F1D1D",
+        "error_background_fill": "#FEF2F2",
+        "error_border_color": "#FECACA",
+        "error_text_color": "#7F1D1D",
+        "error_icon_color": "#B91C1C",
+        "stat_background_fill": "#F1F5F9",
+        "loader_color": "#0F766E",
+        "slider_color": "#0F766E",
     }
     kw = {}
     for k, v in pairs.items():
         kw[k] = v
         kw[f"{k}_dark"] = v
-    kw["color_accent"] = "#166534"
+    kw["color_accent"] = "#0F766E"
     return base.set(**kw)
 
 
