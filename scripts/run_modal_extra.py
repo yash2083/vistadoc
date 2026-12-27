@@ -1,13 +1,8 @@
-"""Run CORD-v2 external check (100 receipts) and targeted R4/R5 re-reads in parallel on Modal.
+"""Run CORD-v2 external check (4 parallel A10 shards of 25 receipts each)
+and targeted R4/R5 re-reads (5th A10) simultaneously on Modal.
 
-Both jobs run on separate NVIDIA A10 containers with zero Volume write collisions:
-- `cord_v2`: downloads the single test parquet shard inside Modal (fast datacenter
-  network, exact raw bytes -> identical SHA256 cache keys locally), runs 200 calls
-  (R1_CORD + R3_CORD), returns `results/cord_v2_eval.json` + new cache JSONs.
-- `rereads`: runs only the uncached targeted R4/R5 re-read calls on the real
-  Patram arithmetic-fail pages where `suspects()` returned <= 2 fields, evaluates
-  recovery rate (before vs after re-read), returns `results/reread_eval.json` +
-  new cache JSONs.
+Whole batch finishes in ~8-10 min wall-clock at the exact same cost as 1 A10
+(only ~10s model reload per extra shard ≈ $0.003 each).
 
 Usage:
   modal run scripts/run_modal_extra.py
@@ -90,44 +85,53 @@ def _wrap_log(live_fn, tag: str):
     gpu=GPU,
     secrets=[modal.Secret.from_name(HF_SECRET_NAME)],
     volumes={"/hf-cache": hf_volume},
-    timeout=5400,
+    timeout=3600,
 )
-def run_cord_v2(known_cache_names: list[str], max_new_tokens: int = 1024, n_boot: int = 2000):
+def run_cord_shard(shard_idx: int, num_shards: int, known_cache_names: list[str], max_new_tokens: int = 1024):
     import sys
+    import tempfile
 
     sys.path.insert(0, "/app")
     os.chdir("/app")
 
     import torch
     from data.prepare_cord import prepare
-    from eval.evaluate_cord import evaluate_cord, print_table
+    from eval.evaluate_cord import R1_CORD, R3_CORD
     from scripts.run_patram import make_live_reader
+    from vista.pipeline import resized_copy
     from vista.reader import CachedReader
 
+    tag = f"cord_{shard_idx}"
     work = _seed_tmp_cache()
     img_dir = "/tmp/cord_v2_imgs"
     meta_dir = "/tmp/cord_v2_meta"
-    prepare(img_dir=img_dir, meta_dir=meta_dir)
-    print(f"[cord_v2] GPU: {torch.cuda.get_device_name(0)}", flush=True)
+    truths = prepare(img_dir=img_dir, meta_dir=meta_dir)
+    mine = [t for i, t in enumerate(truths) if i % num_shards == shard_idx]
+    print(f"[{tag}] GPU: {torch.cuda.get_device_name(0)} | {len(mine)} receipts ({2 * len(mine)} calls)", flush=True)
 
     t_load = time.time()
     live = make_live_reader(revision=MODEL_REVISION, dtype="auto", device_map="auto", max_new_tokens=max_new_tokens)
-    print(f"[cord_v2] Model loaded in {time.time() - t_load:.1f}s", flush=True)
+    print(f"[{tag}] Model loaded in {time.time() - t_load:.1f}s", flush=True)
 
     t0 = time.time()
-    reader = CachedReader(work, MODEL_REVISION, live=_wrap_log(live, "cord_v2"))
-    report = evaluate_cord(img_dir, meta_dir, reader, n_boot=n_boot)
-    print_table(report)
+    reader = CachedReader(work, MODEL_REVISION, live=_wrap_log(live, tag))
+    for t in mine:
+        img_path = Path(img_dir) / t["image_file"]
+        reader.ask(img_path, R1_CORD)
+        with tempfile.TemporaryDirectory() as tmp:
+            reader.ask(resized_copy(img_path, tmp, 0.85), R3_CORD, key_path=img_path, key_tag="scale=0.85")
+
     job_sec = time.time() - t0
     summary = {
-        "job": "cord_v2",
+        "job": tag,
         "gpu": GPU,
+        "receipts": len(mine),
         "new_live_calls": reader.calls,
         "job_sec": round(job_sec, 2),
         "peak_vram_gb": round(torch.cuda.max_memory_allocated(0) / (1024 ** 3), 2) if torch.cuda.is_available() else 0,
     }
-    print("[cord_v2] SUMMARY:", json.dumps(summary, indent=2), flush=True)
-    return {"summary": summary, "result": report, "new_cache_files": _collect_new_cache(work, set(known_cache_names))}
+    print(f"[{tag}] SUMMARY:", json.dumps(summary, indent=2), flush=True)
+    return {"summary": summary, "new_cache_files": _collect_new_cache(work, set(known_cache_names))}
 
 
 @app.function(
@@ -231,21 +235,22 @@ def run_rereads(known_cache_names: list[str], max_new_tokens: int = 512):
 
 
 @app.local_entrypoint()
-def main():
+def main(cord_shards: int = 4):
     local_cache = ROOT / "outputs" / "cache"
     local_cache.mkdir(parents=True, exist_ok=True)
     known = sorted(p.name for p in local_cache.glob("*.json"))
-    print(f"Spawning 2 parallel {GPU} jobs: cord_v2 (200 calls) + rereads (~28 calls)...", flush=True)
+    print(
+        f"Spawning {cord_shards + 1} parallel {GPU} jobs: "
+        f"{cord_shards} cord_v2 shards (200 calls total) + 1 rereads job (~28 calls)...",
+        flush=True,
+    )
 
-    h_cord = run_cord_v2.spawn(known_cache_names=known)
+    cord_handles = [(f"cord_{i}", run_cord_shard.spawn(i, cord_shards, known_cache_names=known)) for i in range(cord_shards)]
     h_reread = run_rereads.spawn(known_cache_names=known)
 
     Path("results").mkdir(parents=True, exist_ok=True)
     total_saved = 0
-    for tag, handle, out_file in (
-        ("cord_v2", h_cord, "results/cord_v2_eval.json"),
-        ("rereads", h_reread, "results/reread_eval.json"),
-    ):
+    for tag, handle in cord_handles:
         payload = handle.get()
         saved = 0
         for name, content in payload["new_cache_files"].items():
@@ -254,8 +259,18 @@ def main():
                 dst.write_text(content, encoding="utf-8")
                 saved += 1
         total_saved += saved
-        Path(out_file).write_text(json.dumps(payload["result"], indent=2), encoding="utf-8")
-        print(f"[{tag}] Saved {out_file} | merged {saved} cache file(s) | summary={payload['summary']}", flush=True)
+        print(f"[{tag}] Merged {saved} cache file(s) | summary={payload['summary']}", flush=True)
+
+    rpayload = h_reread.get()
+    rsaved = 0
+    for name, content in rpayload["new_cache_files"].items():
+        dst = local_cache / name
+        if not dst.exists():
+            dst.write_text(content, encoding="utf-8")
+            rsaved += 1
+    total_saved += rsaved
+    Path("results/reread_eval.json").write_text(json.dumps(rpayload["result"], indent=2), encoding="utf-8")
+    print(f"[rereads] Saved results/reread_eval.json | merged {rsaved} cache file(s) | summary={rpayload['summary']}", flush=True)
 
     print(f"\nALL EXTRA DONE: merged {total_saved} new cache file(s) -> {local_cache}")
-    print("Next: check your Modal usage page and push results + cache to GitHub.")
+    print("Run offline scoring: python eval/evaluate_cord.py --cached --revision " + MODEL_REVISION)
