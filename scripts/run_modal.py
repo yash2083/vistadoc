@@ -101,10 +101,17 @@ def _make_committing_live(live_fn, commit_every: int = 10):
     state = {"calls": 0}
 
     def wrapped(image_path, prompt):
+        t0 = time.time()
         ans = live_fn(image_path, prompt)
+        dt = time.time() - t0
         state["calls"] += 1
+        print(
+            f"[live #{state['calls']}] {Path(image_path).name} | {dt:.1f}s | {len(ans)} chars",
+            flush=True,
+        )
         if state["calls"] % commit_every == 0:
             cache_volume.commit()
+            print(f"[cache] committed volume at {state['calls']} live calls", flush=True)
         return ans
 
     return wrapped
