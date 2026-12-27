@@ -4,6 +4,7 @@ from .checks import TAXES, amounts, run
 from .normalise import money, number
 
 SOLVABLE = ("taxable_value", "grand_total", *TAXES)
+ARITH_CHECKS = {"K1", "K2", "K3", "K4", "K8"}
 
 
 def _rs(p):
@@ -48,8 +49,8 @@ def _set(doc, field, paise):
 
 
 def suspects(doc, words_line=None, max_size=2):
-    """Smallest field sets whose change can clear every failed rule. Never an answer to output."""
-    bad = [c for c in run(doc, words_line) if c.status == "FAIL"]
+    """Smallest arithmetic field sets whose change clears K1-K4/K8. Never an answer to output."""
+    bad = [c for c in run(doc, words_line) if c.status == "FAIL" and c.id.split(".")[0] in ARITH_CHECKS]
     if not bad:
         return []
     pool = sorted({
@@ -62,7 +63,10 @@ def suspects(doc, words_line=None, max_size=2):
             frontier = [doc]
             for f in combo:
                 frontier = [_set(d, f, v) for d in frontier for v in _candidates(d, f)]
-            if any(all(c.status != "FAIL" for c in run(d, words_line)) for d in frontier):
+            if any(
+                all(c.status != "FAIL" for c in run(d, words_line) if c.id.split(".")[0] in ARITH_CHECKS)
+                for d in frontier
+            ):
                 found.append(set(combo))
         if found:
             return found

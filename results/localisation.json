@@ -1,0 +1,37 @@
+{
+  "synthetic_single_fault_test_clean": {
+    "total_digit": {
+      "n": 60,
+      "hit": 60,
+      "hit_rate": 1.0,
+      "unique_singleton": 60
+    },
+    "total_transposed": {
+      "n": 60,
+      "hit": 60,
+      "hit_rate": 1.0,
+      "unique_singleton": 60
+    },
+    "subtotal_as_total": {
+      "n": 59,
+      "hit": 59,
+      "hit_rate": 1.0,
+      "unique_singleton": 59
+    },
+    "line_digit": {
+      "n": 60,
+      "hit": 60,
+      "hit_rate": 1.0,
+      "unique_singleton": 60
+    }
+  },
+  "real_patram_arithmetic_failures": {
+    "pages_with_arith_fail": 53,
+    "pages_with_suspect_set": 21,
+    "hit_in_suspects": 21,
+    "precision_when_emitted": 1.0,
+    "recall_over_arith_fails": 0.39622641509433965,
+    "all_wrong_fields_contained": 16,
+    "targeted_reread_calls": 28
+  }
+}

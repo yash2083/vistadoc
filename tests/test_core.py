@@ -118,6 +118,9 @@ def test_line_digit():
     d = copy.deepcopy(DOC)
     d["line_items"][0]["amount"] = "800.00"
     assert suspects(d, WORDS) == [{"line_items.0"}]
+    # An unrelated GSTIN check-digit failure must not mask arithmetic localisation.
+    d["seller_gstin"] = "29ABCCD1234E1Z0"
+    assert suspects(d, WORDS) == [{"line_items.0"}]
 
 
 def test_disagreement_and_missing():
