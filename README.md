@@ -4,7 +4,7 @@
 
 Built for the **Patram Innovision Hackathon by BharatGen** — Track 3 (*Zero silent errors*).
 
-- **Live interactive dashboard:** https://codergeekyash--vistadoc-dashboard-serve.us-east.modal.run *(CPU-only, offline replay of all 924 cached Patram outputs; scales to zero when idle)*
+- **Live interactive dashboard:** https://codergeekyash--vistadoc-dashboard-serve.us-east.modal.run *(CPU-only, offline replay of all 1,014 cached Patram outputs + interactive Tamper Lab; scales to zero when idle)*
 - [docs/writeup.md](docs/writeup.md) — 2-page technical write-up (results, failure analysis, fault matrix, cost, limitations)
 - [docs/video_script.md](docs/video_script.md) — 3-minute demo video script grounded in real cached Patram outputs
 - [VISTA_Doc_PRD.md](VISTA_Doc_PRD.md) — Product requirements, research basis, and evaluation protocol
@@ -45,7 +45,7 @@ image / PDF
 
 - **No bounding boxes, no training, and no second model** at runtime.
 - **3 calls per page** (up to 5 with targeted suspect re-reads); `R1` parse rate was **100.0%** across all 220 evaluated pages.
-- **OS-independent content-addressed caching** (`outputs/cache/`, 924 saved responses): `R3` hashes source image bytes + `"scale=0.85"` rather than re-encoded temp PNG bytes, reproducing Linux Modal results **byte-for-byte on macOS**.
+- **OS-independent content-addressed caching** (`outputs/cache/`, 1,014 saved responses): `R3` hashes source image bytes + `"scale=0.85"` rather than re-encoded temp PNG bytes, reproducing Linux Modal results **byte-for-byte on macOS**.
 
 ---
 
@@ -99,6 +99,15 @@ All gates score the exact same truth field list per page (3,643 fields across 22
   - Real Patram arithmetic failures (scoped to `K1`–`K4`/`K8`): **21 / 53 (39.6% recall, 21 / 21 = 100.0% precision when emitted)**.
   - Targeted full-page `R4`/`R5` re-reads (28 calls across those 21 pages): **0 / 28 recovered** (even after parsing bare JSON scalars)—Patram repeated the same `6`→`8` misreads or returned `null`. Conclusion: localisation is valuable for directing **human review**, not full-page self-correction.
 
+### Post-Freeze Ablations & Extended Adversarial Slices *(frozen tag untouched)*
+
+- **Sub-attribute witness scoping ([eval/ablation_scoping.py](eval/ablation_scoping.py), [results/ablation_scoping.json](results/ablation_scoping.json)):** separating `line_items.i` into numeric (`W-ARITH` eligible) vs. free-text `description` (never `W-ARITH` eligible) takes `V-strict` to **`0.00 / 1,000` silent errors on all 6 invoice splits** (`35.6%–55.5%` strict cov; `70.8%–92.1%` balanced cov). Post-freeze `"RupeesOne"` whitespace fix yields **`30 / 30` faithful, `0 / 30` contaminated**.
+- **Failure-correlation matrix ([eval/correlation.py](eval/correlation.py), [results/failure_correlation.json](results/failure_correlation.json)):** across **352** real Patram 1.5 errors, **`R1 == R3` agreed on the wrong value `147 / 352` times (`41.8%`)** — `60.0%` on `taxable_value` (independent checks saved `9/9`), `46.1%` on `line_items` (`24/53`), `41.3%` on `gstin` (`83/83`).
+- **Minimal-anchor unlock analysis ([eval/unlock_analysis.py](eval/unlock_analysis.py), [results/unlock_analysis.json](results/unlock_analysis.json)):** on clean dev templates, adding a signed QR triples strict straight-through processing (**`20.0% → 60.0%`**, 16 pages 1 anchor away). On unseen templates `C`–`E`, GSTIN OCR errors dominate—QR unlocks automation only once identifier OCR is accurate.
+- **Extended adversarial slices ([data/generate_ext.py](data/generate_ext.py), [results/qr_forged_eval.json](results/qr_forged_eval.json), [results/subtle_tamper_eval.json](results/subtle_tamper_eval.json)):**
+  - `qr_forged` (15 pages, attacker RSA key matching fake total): **`15 / 15 UNVERIFIED`** forged QRs rejected, **`0 / 15`** forged totals accepted (`B0` 131.69 → `B2` 74.07 → `V-strict` 16.46; on `qr_forged_0006` Patram read back the *original* true `13,936.50` instead of the forged `13,963.50`, and the other 3 were `M8→MB` description typos).
+  - `subtle_tamper` (15 pages, digit-transposition edit + rubber stamp + phone perspective tilt): **`15 / 15` (`100.0%`)** tampered totals refused; `V-strict` **beats `B3`** again (**`92.05` → `41.84` (`B2`) → `8.37` (`B3`) → `4.18` (`V-strict`)**; the 1 slip was `M8→MB`).
+
 ### External Real-Receipt Check: CORD-v2 (`naver-clova-ix/cord-v2`, CC BY 4.0)
 
 100 real photographed Indonesian receipts (no GSTIN, invoice ID/date, words line, or QR; 217 scored numeric fields, `100.0%` `R1` parse rate, 2 calls/page: `R1_CORD` + `R3_CORD`). Tests generalisation of arithmetic gating (`C1`/`C2`) and abstention only—not GST rules.
@@ -140,7 +149,7 @@ python app.py
 
 ### Live Patram 1.5 Inference (20 GB+ GPU required)
 - **Model:** [`bharatgenai/Patram1.5-7B`](https://huggingface.co/bharatgenai/Patram1.5-7B) at pinned revision `02bef1fe7f87ee19288aacca852a7314567e3d96` (gated repo; accept access and set `HF_TOKEN`).
-- **Modal (A10 24 GB, used for all cached runs above):** [scripts/run_modal.py](scripts/run_modal.py) (`--mode smoke`, `--mode eval`, `--mode test_batch`) and [scripts/run_modal_extra.py](scripts/run_modal_extra.py) (4-shard CORD-v2 + targeted re-reads, finished in **4.4 min wall-clock**). Peak VRAM: **16.41 GB**, ~**3.6 A10 GPU-hours** total across all 924 calls (estimated ~\$3.82 on Modal).
+- **Modal (A10 24 GB, used for all cached runs above):** [scripts/run_modal.py](scripts/run_modal.py), [scripts/run_modal_extra.py](scripts/run_modal_extra.py), and [scripts/run_modal_ext.py](scripts/run_modal_ext.py). Peak VRAM: **16.41 GB**, ~**4.0 A10 GPU-hours** total across all 1,014 calls / 380 pages (estimated ~\$4.28 on Modal).
 - **Colab Pro / Kaggle / HF adapter:** [colab/vistadoc_patram.ipynb](colab/vistadoc_patram.ipynb), [kaggle_job/run_smoke.py](kaggle_job/run_smoke.py), [scripts/run_patram.py](scripts/run_patram.py).
 
 > Never commit `HF_TOKEN`, private signing keys, or model weights. Synthetic specimen invoices are stamped `SYNTHETIC SPECIMEN` and contain no real personal or financial data.
@@ -160,8 +169,8 @@ scripts/        # run_patram.py (HF adapter), run_modal.py, run_modal_extra.py (
 colab/          # vistadoc_patram.ipynb
 kaggle_job/     # run_smoke.py, kernel-metadata.json
 docs/           # writeup.md, video_script.md, track3_checklist.md
-outputs/cache/  # 924 raw Patram responses for byte-for-byte offline reproduction
-results/        # dev/test/cord_v2 eval JSONs, contamination.json, localisation.json, reread_eval.json, faults*.json
+outputs/cache/  # 1,014 raw Patram responses for byte-for-byte offline reproduction
+results/        # frozen + post-freeze eval JSONs, ablation_scoping, failure_correlation, unlock_analysis, faults*.json
 tests/          # test_core.py, test_eval.py (17 unit tests)
 ```
 

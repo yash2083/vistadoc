@@ -23,13 +23,13 @@ Target length: **2:55 – 3:00** (Track 3 limit: 3 minutes max). Every number an
 - **Visual:** Clean slide/terminal showing `test_clean`, `test_degraded`, and `CORD-v2` rows (`B0` → `B2` → `B3` → `V-strict` / `V-balanced`), highlighting coverage next to silent errors.
 - **Voiceover:** "We froze 210 test pages on unseen templates before running Patram on Modal A10 GPUs, reproducing Linux outputs byte-for-byte from 924 cached responses. On degraded invoices, silent errors drop from **136.0** per 1,000 fields to **7.9**—a **94% cut**, beating `B3` (**9.9**) and dropping bad straight-through rate from **33%** to **0%**. On 100 real photographed **CORD-v2** receipts, silent errors fall from **124.4** to **4.6**—**99.3% accepted accuracy**, **68.7% coverage**, **74% straight-through**."
 
-### [2:00 – 2:30] Contamination Audit, Security, Localisation & Negative Result
-- **Visual:** Quick cuts: `results/contamination.json` (`0/30` contaminated, `"RupeesOne Lakh..."`), `qr_edited` (`15/15` refused), `injection` (`0/15`), `results/localisation.json` (`239/239` synthetic, `21/21` real precision), and `results/reread_eval.json` (`0/28` recovered).
-- **Voiceover:** "On 30 mismatched-words pages, **0 of 30** copied fake digits—22 parsed directly, 8 just dropped a space after `Rupees`. Signed-QR edits were refused **15 of 15** times; prompt injections succeeded **0 of 15**. Our localiser hits **239/239** synthetic faults and **100% precision** on real Patram failures—but full-page re-reads recovered **0 of 28**, proving localisation should guide humans, not re-ask the same blind spot."
+### [2:00 – 2:30] Live Tamper Lab, Correlation, Security & Negative Result
+- **Visual:** Click through **Tamper lab** tab on the live link (`dev_0003`: clean pass → add ₹1 → forged QR + consistent tamper), then quick cuts to Failure Correlation (`41.8%` repeated errors), `qr_forged` (`15/15 UNVERIFIED`), `subtle_tamper` (`15/15` refused, `V-strict 4.18` vs `B3 8.37`), and `0/28` re-read recovery.
+- **Voiceover:** "Watch the live Tamper Lab: change ₹1 on a clean invoice and it's blocked; forge a QR key and it's rejected **15 of 15** times. Across 352 real errors, `R3` repeated `R1`'s exact mistake **42%** of the time—60% on subtotals. Subtle transposed totals with stamps and tilt were refused **15 of 15** times. And full-page re-reads fixed **0 of 28** flagged values, showing localisation should guide humans, not re-ask the same blind spot."
 
 ### [2:30 – 2:55] What Still Slips Through & Closing
-- **Visual:** Show one `SSFASTENERKITMB` line-item error alongside `cord_0051` (`Before Rounding: 334,011` vs `Total: 334,000`) + GitHub URL + one-line `--cached` command.
-- **Voiceover:** "Across all 220 invoice pages—3,643 fields—`V-strict` let through **zero** wrong numbers, totals, GSTINs, invoice numbers, or dates; all 29 silent errors were 1-char typos in item descriptions like `M8` as `MB`. On real receipts, one `Before Rounding` line slipped through—11 Rupiah off. We don't claim zero errors: we report what slips through, and every number reproduces offline with one command."
+- **Visual:** Show Sub-attribute Scoping chart (`0.00 / 1,000` on all 6 splits post-freeze!) + `cord_0051` (`Before Rounding: 334,011` vs `Total: 334,000`) + GitHub URL & live dashboard link.
+- **Voiceover:** "Separating free-text descriptions from arithmetic takes `V-strict` to **0.00 silent errors per 1,000** across all 220 invoice pages post-freeze—zero wrong numbers, totals, GSTINs, invoice numbers, or dates. On real receipts, one `Before Rounding` line slipped through—11 Rupiah off. Every single number reproduces offline with one command, and the live dashboard is linked in the README."
 
 ---
 

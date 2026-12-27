@@ -42,6 +42,8 @@ SPLIT_LABELS = {
     "Hard cases (30 pages)": "hard_eval.json",
     "Edited totals with QR (15 pages)": "qr_edited_eval.json",
     "Prompt injection footer (15 pages)": "injection_eval.json",
+    "Forged attacker QR — post-freeze (15 pages)": "qr_forged_eval.json",
+    "Subtle transposition + stamp/tilt — post-freeze (15 pages)": "subtle_tamper_eval.json",
     "CORD-v2 store receipts (100 receipts)": "cord_v2_eval.json",
     "Dev set (40 pages)": "dev_eval.json",
 }
@@ -52,6 +54,8 @@ EXPLORER_SPLITS = {
     "Dev set": "dev",
     "Edited QR": "qr_edited",
     "Injection footer": "injection",
+    "Forged QR (post-freeze)": "qr_forged",
+    "Subtle tamper (post-freeze)": "subtle_tamper",
 }
 GATES = ("B0", "B2", "B3", "V-strict", "V-balanced")
 GATE_META = {
@@ -472,7 +476,7 @@ def _masthead() -> str:
       <h1>VISTA-Doc</h1>
       <p class="deck">Field-level verification for Patram 1.5 invoice extraction.
       Auto-accepts a value only when arithmetic, GSTIN checksums, amount in words, or a signed e-invoice QR independently confirms it.
-      Model revision <code>02bef1fe7f</code> · v2 prompts · offline replay of 924 cached responses.</p>
+      Model revision <code>02bef1fe7f</code> · v2 prompts · offline replay of 1,014 cached responses.</p>
     </div>
     <div class="vd-stats">
       <div class="vd-stat">
@@ -536,10 +540,11 @@ def _split_chart(label: str):
 
 
 def _all_splits_chart():
-    names = ["Degraded", "Clean unseen", "Hard cases", "Edited QR", "Injection", "CORD-v2"]
+    names = ["Degraded", "Clean", "Hard", "Edited QR", "Injection", "Forged QR*", "Subtle*", "CORD-v2"]
     files = [
         "test_degraded_eval.json", "test_clean_eval.json", "hard_eval.json",
-        "qr_edited_eval.json", "injection_eval.json", "cord_v2_eval.json",
+        "qr_edited_eval.json", "injection_eval.json", "qr_forged_eval.json",
+        "subtle_tamper_eval.json", "cord_v2_eval.json",
     ]
     fig = go.Figure()
     for g in ("B0", "B2", "V-strict"):
