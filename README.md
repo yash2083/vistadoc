@@ -4,6 +4,7 @@
 
 Built for the **Patram Innovision Hackathon by BharatGen** — Track 3 (*Zero silent errors*).
 
+- **Live interactive dashboard:** https://codergeekyash--vistadoc-dashboard-serve.us-east.modal.run *(CPU-only, offline replay of all 924 cached Patram outputs; scales to zero when idle)*
 - [docs/writeup.md](docs/writeup.md) — 2-page technical write-up (results, failure analysis, fault matrix, cost, limitations)
 - [docs/video_script.md](docs/video_script.md) — 3-minute demo video script grounded in real cached Patram outputs
 - [VISTA_Doc_PRD.md](VISTA_Doc_PRD.md) — Product requirements, research basis, and evaluation protocol
