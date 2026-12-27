@@ -1,0 +1,567 @@
+{
+  "summary": {
+    "mode": "smoke",
+    "gpu": "A10",
+    "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+    "model_load_sec": 60.03,
+    "pages": [
+      "data/dev/dev_0003.png",
+      "data/dev/dev_0002.png",
+      "data/dev/dev_0006.png"
+    ],
+    "new_live_calls": 9,
+    "timings": {
+      "dev_0003.R1": {
+        "sec": 27.72,
+        "live": true,
+        "chars": 1552
+      },
+      "dev_0003.R2": {
+        "sec": 2.69,
+        "live": true,
+        "chars": 81
+      },
+      "dev_0003.R3": {
+        "sec": 26.08,
+        "live": true,
+        "chars": 1531
+      },
+      "dev_0002.R1": {
+        "sec": 14.27,
+        "live": true,
+        "chars": 791
+      },
+      "dev_0002.R2": {
+        "sec": 1.83,
+        "live": true,
+        "chars": 4
+      },
+      "dev_0002.R3": {
+        "sec": 13.82,
+        "live": true,
+        "chars": 762
+      },
+      "dev_0006.R1": {
+        "sec": 37.16,
+        "live": true,
+        "chars": 2184
+      },
+      "dev_0006.R2": {
+        "sec": 2.7,
+        "live": true,
+        "chars": 80
+      },
+      "dev_0006.R3": {
+        "sec": 37.29,
+        "live": true,
+        "chars": 2184
+      }
+    },
+    "avg_live_sec_per_call": 18.17,
+    "est_hourly_usd_assumed": 1.06,
+    "est_cost_usd": {
+      "dev_120_calls": 0.64,
+      "test_600_calls": 3.21,
+      "full_1050_calls": 5.62
+    },
+    "job_sec": 165.02,
+    "peak_vram_gb": {
+      "cuda:0": 16.35
+    }
+  },
+  "audits": {
+    "dev_0003": {
+      "document_id": "dev_0003",
+      "mode": "strict",
+      "document_status": "STRAIGHT_THROUGH",
+      "fields": {
+        "seller_name": {
+          "status": "AGREED",
+          "action": "review",
+          "accept": false,
+          "witnesses": [],
+          "failed": []
+        },
+        "seller_gstin": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-CHECK",
+            "W-QR"
+          ],
+          "failed": []
+        },
+        "buyer_gstin": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-CHECK",
+            "W-QR"
+          ],
+          "failed": []
+        },
+        "invoice_number": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-QR"
+          ],
+          "failed": []
+        },
+        "invoice_date": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-QR"
+          ],
+          "failed": []
+        },
+        "place_of_supply": {
+          "status": "AGREED",
+          "action": "review",
+          "accept": false,
+          "witnesses": [],
+          "failed": []
+        },
+        "taxable_value": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "igst": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "grand_total": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH",
+            "W-WORDS",
+            "W-QR"
+          ],
+          "failed": []
+        },
+        "line_items.0": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "line_items.1": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "line_items.2": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "line_items.3": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "line_items.4": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "line_items.5": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "line_items.6": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        }
+      },
+      "constraints": {
+        "K1.0": "PASS",
+        "K1.1": "PASS",
+        "K1.2": "PASS",
+        "K1.3": "PASS",
+        "K1.4": "PASS",
+        "K1.5": "PASS",
+        "K1.6": "PASS",
+        "K2": "PASS",
+        "K3": "PASS",
+        "K4": "PASS",
+        "K5": "PASS",
+        "K6.seller_gstin": "PASS",
+        "K7.seller_gstin": "PASS",
+        "K6.buyer_gstin": "PASS",
+        "K7.buyer_gstin": "PASS",
+        "K8": "PASS",
+        "K9": "PASS"
+      },
+      "suspects": [],
+      "qr": "VERIFIED",
+      "model_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+      "prompt_version": "v1",
+      "calls": 3
+    },
+    "dev_0002": {
+      "document_id": "dev_0002",
+      "mode": "strict",
+      "document_status": "NEEDS_REVIEW",
+      "fields": {
+        "seller_name": {
+          "status": "AGREED",
+          "action": "review",
+          "accept": false,
+          "witnesses": [],
+          "failed": []
+        },
+        "seller_gstin": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-CHECK"
+          ],
+          "failed": []
+        },
+        "buyer_gstin": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-CHECK"
+          ],
+          "failed": []
+        },
+        "invoice_number": {
+          "status": "AGREED",
+          "action": "review",
+          "accept": false,
+          "witnesses": [],
+          "failed": []
+        },
+        "invoice_date": {
+          "status": "AGREED",
+          "action": "review",
+          "accept": false,
+          "witnesses": [],
+          "failed": []
+        },
+        "place_of_supply": {
+          "status": "AGREED",
+          "action": "review",
+          "accept": false,
+          "witnesses": [],
+          "failed": []
+        },
+        "taxable_value": {
+          "status": "ABSTAIN",
+          "action": "abstain",
+          "accept": false,
+          "witnesses": [],
+          "failed": []
+        },
+        "igst": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "grand_total": {
+          "status": "AGREED",
+          "action": "review",
+          "accept": false,
+          "witnesses": [],
+          "failed": []
+        },
+        "line_items.0": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "line_items.1": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        }
+      },
+      "constraints": {
+        "K1.0": "PASS",
+        "K1.1": "PASS",
+        "K2": "NOT_EVALUATED",
+        "K3": "PASS",
+        "K4": "NOT_EVALUATED",
+        "K5": "PASS",
+        "K6.seller_gstin": "PASS",
+        "K7.seller_gstin": "PASS",
+        "K6.buyer_gstin": "PASS",
+        "K7.buyer_gstin": "PASS",
+        "K8": "NOT_EVALUATED",
+        "K9": "PASS"
+      },
+      "suspects": [],
+      "qr": "NONE",
+      "model_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+      "prompt_version": "v1",
+      "calls": 3
+    },
+    "dev_0006": {
+      "document_id": "dev_0006",
+      "mode": "strict",
+      "document_status": "NEEDS_REVIEW",
+      "fields": {
+        "seller_name": {
+          "status": "AGREED",
+          "action": "review",
+          "accept": false,
+          "witnesses": [],
+          "failed": []
+        },
+        "seller_gstin": {
+          "status": "REVIEW",
+          "action": "review",
+          "accept": false,
+          "witnesses": [],
+          "failed": [
+            "K6.seller_gstin"
+          ]
+        },
+        "buyer_gstin": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-CHECK"
+          ],
+          "failed": []
+        },
+        "invoice_number": {
+          "status": "AGREED",
+          "action": "review",
+          "accept": false,
+          "witnesses": [],
+          "failed": []
+        },
+        "invoice_date": {
+          "status": "AGREED",
+          "action": "review",
+          "accept": false,
+          "witnesses": [],
+          "failed": []
+        },
+        "place_of_supply": {
+          "status": "AGREED",
+          "action": "review",
+          "accept": false,
+          "witnesses": [],
+          "failed": []
+        },
+        "taxable_value": {
+          "status": "ABSTAIN",
+          "action": "abstain",
+          "accept": false,
+          "witnesses": [],
+          "failed": []
+        },
+        "igst": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "grand_total": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-WORDS"
+          ],
+          "failed": []
+        },
+        "line_items.0": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "line_items.1": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "line_items.2": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "line_items.3": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "line_items.4": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "line_items.5": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "line_items.6": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "line_items.7": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "line_items.8": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "line_items.9": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        },
+        "line_items.10": {
+          "status": "VERIFIED",
+          "action": "accept",
+          "accept": true,
+          "witnesses": [
+            "W-ARITH"
+          ],
+          "failed": []
+        }
+      },
+      "constraints": {
+        "K1.0": "PASS",
+        "K1.1": "PASS",
+        "K1.2": "PASS",
+        "K1.3": "PASS",
+        "K1.4": "PASS",
+        "K1.5": "PASS",
+        "K1.6": "PASS",
+        "K1.7": "PASS",
+        "K1.8": "PASS",
+        "K1.9": "PASS",
+        "K1.10": "PASS",
+        "K2": "NOT_EVALUATED",
+        "K3": "PASS",
+        "K4": "NOT_EVALUATED",
+        "K5": "PASS",
+        "K6.seller_gstin": "FAIL",
+        "K7.seller_gstin": "PASS",
+        "K6.buyer_gstin": "PASS",
+        "K7.buyer_gstin": "PASS",
+        "K8": "PASS",
+        "K9": "PASS"
+      },
+      "suspects": [],
+      "qr": "NONE",
+      "model_revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+      "prompt_version": "v1",
+      "calls": 3
+    }
+  }
+}
