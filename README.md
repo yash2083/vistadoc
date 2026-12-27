@@ -121,11 +121,12 @@ All gates score the exact same truth field list per page (3,643 fields across 22
 | `injection` | 27 | 40.7% | **77.8%** | 62.1% | 20.2% |
 | `qr_forged` *(post-freeze)* | 32 | 43.8% | **87.5%** | 29.4% | 15.8% |
 | `subtle_tamper` *(post-freeze)* | 22 | 54.5% | **95.5%** | 43.3% | 14.6% |
+| `Divya52` *(500 third-party GST, post-freeze)* | 1,103 | 41.2% | **74.9%** | 60.0% | 25.4% |
 | `CORD-v2` *(real receipts)* | 27 | 92.6% | **96.3%** | 77.9% | 38.2% |
 
 - **₹-weighted silent error (205 natural invoice pages: `dev`, `test_clean`, `test_degraded`, `hard`, `injection`):** across all parseable money fields (`grand_total`, `taxable_value`, taxes, charges, and `line_items.i` amounts), `B0` silently passed **₹99,22,901.32** (+1 missing field) and `B2` (`R1 == R3`) silently passed **₹99,05,684.00** (dominated by `hard_0020`: ₹99,01,386.00; plus `test_0003_jpeg` ₹2,000.00 and `test_0057_jpeg` ₹2,000.00). `B3`, **`V-strict`**, and **`V-balanced`** all passed **₹0.00** (`0` missing). *(Tampered splits are excluded from INR error sums and scored on refusal rate: `15/15` refused on each.)*
 - **Deterministic verifier CPU overhead (`test_clean`, `n=60`, `Darwin arm64`):** rules + localise + decide = **`0.92 ms` p50** (`25.71 ms` p95); QR decode + RS256 verify = **`42.84 ms` p50** (`63.80 ms` p95); total verifier **`46.06 ms` p50** (`91.30 ms` p95) — **< 0.1%** of Patram's GPU time. (`R3` `0.85×` resize prep: `77.00 ms` p50.)
-- **Patram A10 latency & cost (`modal_smoke.json`, `n=3` pages, `v1` prompts — not a p95 benchmark):** per-page `R1+R2+R3` took `29.9 s` (`dev_0002`), `56.5 s` (`dev_0003`), and `77.2 s` (`dev_0006`) — mean **`54.5 s` vs `26.4 s` for `R1` alone (`2.07×` overhead**, not `3×`, because `R2` is only `1.8–2.7 s`). Estimated cost at `\$1.06/hr`: **`\$0.0088–\$0.0227/page`** (`B0`: `\$0.0042–\$0.0109/page`). Aggregate run throughput: `~4.0 A10 GPU-hrs / 1,014 calls ≈ 14.2 s/call avg` *(per-call timestamps are not saved in `outputs/cache/*.json`)*.
+- **Patram A10 latency & cost (`modal_smoke.json`, `n=3` pages, `v1` prompts — not a p95 benchmark):** per-page `R1+R2+R3` took `29.9 s` (`dev_0002`), `56.5 s` (`dev_0003`), and `77.2 s` (`dev_0006`) — mean **`54.5 s` vs `26.4 s` for `R1` alone (`2.07×` overhead**, not `3×`, because `R2` is only `1.8–2.7 s`). Estimated cost at `\$1.06/hr`: **`\$0.0088–\$0.0227/page`** (`B0`: `\$0.0042–\$0.0109/page`). Aggregate run throughput: `~9.1 A10 GPU-hrs / 2,514 calls ≈ 13.0 s/call avg` (`Divya52`: `5.119 hrs / 1,500 calls ≈ 12.3 s/call`; *per-call timestamps are not saved in `outputs/cache/*.json`*).
 
 ### External Real-Receipt Check: CORD-v2 (`naver-clova-ix/cord-v2`, CC BY 4.0)
 
@@ -258,7 +259,8 @@ We do **not** claim "zero errors", "first of its kind", or calibrated probabilit
 - [Prompt injection in image-rendered documents (arXiv:2611.24231)](https://arxiv.org/pdf/2611.24231)
 - [RBI Cheque CTS FAQ (courtesy vs legal amounts)](https://rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3878)
 - External real-receipt benchmark: [CORD-v2 (`naver-clova-ix/cord-v2`, CC BY 4.0)](https://huggingface.co/datasets/naver-clova-ix/cord-v2)
+- External third-party synthetic GST benchmark: [`Divya52/indian-gst-invoices` (CC BY 4.0)](https://huggingface.co/datasets/Divya52/indian-gst-invoices)
 
 ## License
 
-Code in this repository is licensed under the [MIT License](LICENSE). Third-party benchmarks and model weights retain their own licenses (`bharatgenai/Patram1.5-7B`: Apache 2.0; `CORD-v2`: CC BY 4.0).
+Code in this repository is licensed under the [MIT License](LICENSE). Third-party benchmarks and model weights retain their own licenses (`bharatgenai/Patram1.5-7B`: Apache 2.0; `CORD-v2`: CC BY 4.0; `Divya52/indian-gst-invoices`: CC BY 4.0).
