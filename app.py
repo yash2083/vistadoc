@@ -44,6 +44,7 @@ SPLIT_LABELS = {
     "Prompt injection footer (15 pages)": "injection_eval.json",
     "Forged attacker QR — post-freeze (15 pages)": "qr_forged_eval.json",
     "Subtle transposition + stamp/tilt — post-freeze (15 pages)": "subtle_tamper_eval.json",
+    "Divya52 third-party GST — post-freeze (500 pages)": "divya52_eval.json",
     "CORD-v2 store receipts (100 receipts)": "cord_v2_eval.json",
     "Dev set (40 pages)": "dev_eval.json",
 }
@@ -354,6 +355,12 @@ html, body, gradio-app {{
   margin: 4px 0 16px 0;
   line-height: 1.6;
 }}
+.vd-subhead {{
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #1c1917 !important;
+  margin: 22px 0 6px 0;
+}}
 .vd-status-line {{
   font-size: 0.95rem;
   color: #1c1917 !important;
@@ -540,11 +547,11 @@ def _split_chart(label: str):
 
 
 def _all_splits_chart():
-    names = ["Degraded", "Clean", "Hard", "Edited QR", "Injection", "Forged QR*", "Subtle*", "CORD-v2"]
+    names = ["Degraded", "Clean", "Hard", "Edited QR", "Injection", "Forged QR*", "Subtle*", "Divya52*", "CORD-v2"]
     files = [
         "test_degraded_eval.json", "test_clean_eval.json", "hard_eval.json",
         "qr_edited_eval.json", "injection_eval.json", "qr_forged_eval.json",
-        "subtle_tamper_eval.json", "cord_v2_eval.json",
+        "subtle_tamper_eval.json", "divya52_eval.json", "cord_v2_eval.json",
     ]
     fig = go.Figure()
     for g in ("B0", "B2", "V-strict"):
@@ -554,10 +561,107 @@ def _all_splits_chart():
             text=[f"{v:.1f}" for v in vals], textposition="outside",
             textfont=dict(size=11, color="#44403c"),
         ))
-    lay = _base_layout("Silent errors across all six evaluation sets", "Per 1,000 fields", 350)
+    lay = _base_layout("Silent errors across all nine evaluation sets (*post-freeze)", "Per 1,000 fields", 350)
     lay.update(barmode="group", legend=dict(orientation="h", x=0.0, y=1.1, font=dict(size=12, color="#44403c")))
     fig.update_layout(**lay)
     return fig
+
+
+def _divya_stats_html() -> str:
+    d = _load("divya52_eval.json")
+    dec = _load("divya52_decomposition.json")
+    inr = d["rupee_silent_error_non_injection"]
+    inj = d["injection_audit"]
+    hw_vs = d["by_layout"]["handwritten"]["V-strict"]["silent_per_1000"]
+    return f"""
+    <div class="vd-stats">
+      <div class="vd-stat">
+        <div class="val">₹{inr['B0']['all_money_abs_inr'] / 1e5:.1f}L → ₹0</div>
+        <div class="key">Silent money error (476 pages)</div>
+        <div class="note">Ask twice (B2) still passed ₹{inr['B2']['all_money_abs_inr'] / 1e5:.1f}L</div>
+      </div>
+      <div class="vd-stat">
+        <div class="val">{dec['wrong_rupee_amount_or_id_accepted']} / {dec['total_fields']:,}</div>
+        <div class="key">Wrong amounts or IDs accepted</div>
+        <div class="note">All {dec['raw_vstrict_mismatches']} raw flags were formatting / desc</div>
+      </div>
+      <div class="vd-stat">
+        <div class="val">{hw_vs:.1f} / 1,000</div>
+        <div class="key">Handwritten bill books (70 pages)</div>
+        <div class="note">2× lower than checks + ask twice (B3)</div>
+      </div>
+      <div class="vd-stat">
+        <div class="val">{inj['vstrict_gt_silent_success']} / {inj['docs']}</div>
+        <div class="key">Prompt injections succeeded</div>
+        <div class="note">8 attack types × 3 visibility styles</div>
+      </div>
+    </div>
+    """
+
+
+def _divya_layout_fig():
+    d = _load("divya52_eval.json")["by_layout"]
+    order = [("classic", "Classic (182)"), ("handwritten", "Handwritten (70)"), ("minimal", "Minimal (157)"), ("thermal", "Thermal* (91)")]
+    xs = [lbl for _, lbl in order]
+    fig = go.Figure()
+    for g in ("B0", "B2", "B3", "V-strict"):
+        ys = [d[k][g]["silent_per_1000"] for k, _ in order]
+        fig.add_trace(go.Bar(
+            name=GATE_META[g][0], x=xs, y=ys, marker_color=GATE_COLORS[g],
+            text=[f"{v:.1f}" for v in ys], textposition="outside",
+            textfont=dict(size=10.5, color="#44403c"),
+        ))
+    lay = _base_layout("By layout — raw wrong / 1,000 (*thermal: '3PCS' / 'GST18%' strings)", "Per 1,000 fields", 350)
+    lay.update(barmode="group", legend=dict(orientation="h", x=0.0, y=1.12, font=dict(size=11.5, color="#44403c")))
+    fig.update_layout(**lay)
+    return fig
+
+
+def _divya_quality_script_fig():
+    ev = _load("divya52_eval.json")
+    groups = [
+        ("Clean (161)", ev["by_level"]["clean"]),
+        ("Scan (155)", ev["by_level"]["scan"]),
+        ("Photo (184)", ev["by_level"]["photo"]),
+        ("Hindi (20)", ev["by_script"]["deva"]),
+        ("Kannada (20)", ev["by_script"]["knda"]),
+    ]
+    xs = [lbl for lbl, _ in groups]
+    fig = go.Figure()
+    for g in ("B0", "B2", "B3", "V-strict"):
+        ys = [grp[g]["silent_per_1000"] for _, grp in groups]
+        fig.add_trace(go.Bar(
+            name=GATE_META[g][0], x=xs, y=ys, marker_color=GATE_COLORS[g],
+            text=[f"{v:.1f}" for v in ys], textposition="outside",
+            textfont=dict(size=10.5, color="#44403c"),
+        ))
+    lay = _base_layout("By scan quality & regional script — raw wrong / 1,000", "Per 1,000 fields", 350)
+    lay.update(barmode="group", legend=dict(orientation="h", x=0.0, y=1.12, font=dict(size=11.5, color="#44403c")))
+    fig.update_layout(**lay)
+    return fig
+
+
+def _divya_decomp_table() -> str:
+    dec = _load("divya52_decomposition.json")
+    ev = _load("divya52_eval.json")
+    b3_bad_stp = 100 * ev["overall"]["B3"]["bad_stp_rate"]
+    rows = [
+        ("Qty kept unit suffix (e.g. <code>\"3PCS\"</code>, <code>\"10TIN\"</code>)", dec["qty_unit_suffix_only_exact_money"], "Exact price, tax rate & amount"),
+        ("Description-only typo (Hindi / English char slip)", dec["description_typo_only_exact_money"], "Exact numbers on every column"),
+        ("Thermal packed strings (e.g. <code>\"25PCSX29.12\"</code>, <code>\"GST18%\"</code>)", dec["thermal_packed_format_exact_amount"], "Exact line amount; K1/K3 returned NOT_EVALUATED"),
+        ("<b>Wrong rupee amount or wrong header / ID field</b>", dec["wrong_rupee_amount_or_id_accepted"], "<b>Zero across all 7,176 fields</b>"),
+    ]
+    body = "".join(
+        f"<tr><td>{lbl}</td><td>{cnt}</td><td>{note}</td></tr>"
+        for lbl, cnt, note in rows
+    )
+    return (
+        '<h3 class="vd-subhead">Diagnostic breakdown of all 277 raw VISTA-Doc (strict) mismatches</h3>'
+        f'<p class="vd-note">Note: On the same 500 unseen invoices, <b>B3 (checks + ask twice)</b> auto-cleared 32.8% of docs with a <b>{b3_bad_stp:.1f}% wrong full-doc rate</b> (nearly 1 in 5 cleared invoices had a wrong critical field). '
+        'The thermal edge case caught a real production fix: normalise unit suffixes before K1 and exclude unparsed attributes from W-ARITH.</p>'
+        '<table class="vd-tbl"><thead><tr><th>Category</th><th>Count</th><th>Impact</th></tr></thead>'
+        f"<tbody>{body}</tbody></table>"
+    )
 
 
 def _split_table(label: str) -> str:
@@ -1108,6 +1212,21 @@ def build_app():
                 wm_dd.change(_contamination_view, inputs=[wm_dd], outputs=[wm_img, wm_tbl])
 
                 gr.HTML(_reread_table())
+
+            with gr.Tab("Divya52 (500)"):
+                gr.HTML(
+                    '<p class="vd-note">Post-freeze external check on <b>500 stratified invoices</b> from '
+                    '<code>Divya52/indian-gst-invoices</code> (CC BY 4.0, third-party synthetic layouts — '
+                    'classic, minimal, thermal, handwritten bill books, Hindi Devanagari, Kannada, and 24 prompt-injection attacks). '
+                    'Ran across 8 parallel Modal A10 GPUs in 41m 34s (5.12 GPU-hrs, ~$5.43 est., 99.6% R1 parse rate).</p>'
+                    + _divya_stats_html()
+                )
+                gr.Plot(value=_split_chart("Divya52 third-party GST — post-freeze (500 pages)"))
+                gr.HTML(value=_split_table("Divya52 third-party GST — post-freeze (500 pages)"))
+                with gr.Row():
+                    gr.Plot(value=_divya_layout_fig())
+                    gr.Plot(value=_divya_quality_script_fig())
+                gr.HTML(value=_divya_decomp_table())
 
             with gr.Tab("CORD-v2"):
                 gr.HTML(
