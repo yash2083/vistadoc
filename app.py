@@ -476,7 +476,7 @@ def _masthead() -> str:
       <h1>VISTA-Doc</h1>
       <p class="deck">Field-level verification for Patram 1.5 invoice extraction.
       Auto-accepts a value only when arithmetic, GSTIN checksums, amount in words, or a signed e-invoice QR independently confirms it.
-      Model revision <code>02bef1fe7f</code> · v2 prompts · offline replay of 1,014 cached responses.</p>
+      Model revision <code>02bef1fe7f</code> · v2 prompts · offline replay of 2,514 cached responses.</p>
     </div>
     <div class="vd-stats">
       <div class="vd-stat">

@@ -1,0 +1,90 @@
+{
+  "num_shards": 8,
+  "wall_sec": 2494.0,
+  "total_gpu_sec": 18430.2,
+  "total_gpu_hrs": 5.119,
+  "est_usd_at_1_06": 5.43,
+  "merged_cache_files": 1500,
+  "shards": [
+    {
+      "shard": "divya_0",
+      "gpu": "A10",
+      "pages": 63,
+      "calls": 189,
+      "load_sec": 13.74,
+      "job_sec": 2341.22,
+      "avg_sec_per_call": 12.39,
+      "peak_vram_gb": 16.38
+    },
+    {
+      "shard": "divya_1",
+      "gpu": "A10",
+      "pages": 63,
+      "calls": 189,
+      "load_sec": 13.73,
+      "job_sec": 2454.0,
+      "avg_sec_per_call": 12.98,
+      "peak_vram_gb": 16.81
+    },
+    {
+      "shard": "divya_2",
+      "gpu": "A10",
+      "pages": 63,
+      "calls": 189,
+      "load_sec": 13.8,
+      "job_sec": 2240.16,
+      "avg_sec_per_call": 11.85,
+      "peak_vram_gb": 16.38
+    },
+    {
+      "shard": "divya_3",
+      "gpu": "A10",
+      "pages": 63,
+      "calls": 189,
+      "load_sec": 12.88,
+      "job_sec": 2209.31,
+      "avg_sec_per_call": 11.69,
+      "peak_vram_gb": 16.38
+    },
+    {
+      "shard": "divya_4",
+      "gpu": "A10",
+      "pages": 62,
+      "calls": 186,
+      "load_sec": 13.81,
+      "job_sec": 2318.35,
+      "avg_sec_per_call": 12.46,
+      "peak_vram_gb": 16.38
+    },
+    {
+      "shard": "divya_5",
+      "gpu": "A10",
+      "pages": 62,
+      "calls": 186,
+      "load_sec": 14.28,
+      "job_sec": 2323.46,
+      "avg_sec_per_call": 12.49,
+      "peak_vram_gb": 16.38
+    },
+    {
+      "shard": "divya_6",
+      "gpu": "A10",
+      "pages": 62,
+      "calls": 186,
+      "load_sec": 17.61,
+      "job_sec": 2123.79,
+      "avg_sec_per_call": 11.42,
+      "peak_vram_gb": 16.38
+    },
+    {
+      "shard": "divya_7",
+      "gpu": "A10",
+      "pages": 62,
+      "calls": 186,
+      "load_sec": 14.14,
+      "job_sec": 2305.9,
+      "avg_sec_per_call": 12.4,
+      "peak_vram_gb": 16.38
+    }
+  ]
+}

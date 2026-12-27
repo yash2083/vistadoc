@@ -4,7 +4,7 @@
 
 Built for the **Patram Innovision Hackathon by BharatGen** — Track 3 (*Zero silent errors*).
 
-- **Live interactive dashboard:** https://codergeekyash--vistadoc-dashboard-serve.us-east.modal.run *(CPU-only, offline replay of all 1,014 cached Patram outputs + interactive Tamper Lab; scales to zero when idle)*
+- **Live interactive dashboard:** https://codergeekyash--vistadoc-dashboard-serve.us-east.modal.run *(CPU-only, offline replay of all 2,514 cached responses + interactive Tamper Lab; scales to zero when idle)*
 - [docs/writeup.md](docs/writeup.md) — 2-page technical write-up (results, failure analysis, fault matrix, cost, limitations)
 - [VISTA_Doc_PRD.md](VISTA_Doc_PRD.md) — Product requirements, research basis, and evaluation protocol
 - [VISTA_Doc_Build_Plan.md](VISTA_Doc_Build_Plan.md) — Build plan and tested core module specs
@@ -43,8 +43,8 @@ image / PDF
 ```
 
 - **No bounding boxes, no training, and no second model** at runtime.
-- **3 calls per page** (up to 5 with targeted suspect re-reads); `R1` parse rate was **100.0%** across all 220 frozen invoice pages and all 350 `R1`-evaluated pages (380 total incl. 30 `words_mismatch` `R2`-only pages).
-- **OS-independent content-addressed caching** (`outputs/cache/`, 1,014 saved responses): `R3` hashes source image bytes + `"scale=0.85"` rather than re-encoded temp PNG bytes, reproducing Linux Modal results **byte-for-byte on macOS**.
+- **3 calls per page** (up to 5 with targeted suspect re-reads); `R1` parse rate was **100.0%** across all 220 frozen invoice pages (`99.6%` on the 500-page third-party Divya52 set; `880` total pages incl. `30` `words_mismatch` `R2`-only, `100` `CORD-v2`, `30` post-freeze adversarial, and `500` `Divya52`).
+- **OS-independent content-addressed caching** (`outputs/cache/`, 2,514 saved responses): `R3` hashes source image bytes + `"scale=0.85"` rather than re-encoded temp PNG bytes, reproducing Linux Modal results **byte-for-byte on macOS**.
 
 ---
 
@@ -140,6 +140,33 @@ All gates score the exact same truth field list per page (3,643 fields across 22
 
 *Because CORD-v2 annotates only numeric fields (no unwitnessed identifiers), `B3` and `V-strict` tie cleanly (`−96.3%` vs `B0`, `−50.0%` vs `B2`). The single remaining silent error (`cord_0051`) is a classic real-world subtotal-as-total mistake: both reads returned `"Before Rounding: 334,011"` instead of `"Total: 334,000"` (`Rounding: -11`, 0.003% off), passing `C1`/`C2` because the intermediate line satisfied `303,646 + 30,365 = 334,011`.*
 
+### External Third-Party GST Benchmark: `Divya52/indian-gst-invoices` (500 pages, CC BY 4.0)
+
+*Post-freeze independent-template check (`frozen` tag untouched; seed `42` in [data/prepare_divya52.py](data/prepare_divya52.py)): all `197` official `test`, all `190` official `val`, all `40` `regional` (Hindi Devanagari + Kannada), all `24` `injection`, and `49` stratified `train` pages — spanning `classic` (`182`), `minimal` (`157`), `thermal` (`91`), and **`handwritten` (`70`)** layouts across `clean` (`161`), `scan` (`155`), and `photo` (`184`). Truth self-check passed **0 / 500** `K1`–`K9` failures. Ran across **8 parallel Modal A10 GPUs** in **`41m 34s`** (`5.119 A10 GPU-hrs`, `~\$5.43` est., `1,500` new cached calls, max VRAM `16.81 GB`).*
+
+| Gate | Fields | Cov% | Rev% | AccAcc% | Silent/1k [95% CI] | STP% | BadSTP% | Error Recall |
+|---|---:|---:|---:|---:|---|---:|---:|---:|
+| `B0` (accept all) | 7,176 | 100.0% | 0.0% | 84.63% | 153.71 `[138.3, 169.8]` | 100.0% | 65.60% | 0.0% |
+| `B1` (non-null) | 7,176 | 99.3% | 0.7% | 85.10% | 147.99 `[134.1, 162.8]` | 96.2% | 64.24% | 3.7% |
+| `B2` (`R1 == R3`) | 7,176 | 90.5% | 9.5% | 90.01% | 90.44 `[78.6, 102.7]` | 52.0% | 48.08% | 41.2% |
+| `B3` (`B2`+`K1–K7`) | 7,176 | 81.9% | 18.1% | 94.55% | 44.59 `[34.6, 54.7]` | 32.8% | **17.68%** | 71.0% |
+| **`V-strict`** | 7,176 | **54.7%** | 45.3% | 92.94% | **38.60** `[29.4, 48.3]` | 0.0% | n/a | **74.9%** |
+| **`V-balanced`** | 7,176 | **68.1%** | 31.9% | 94.11% | **40.13** `[30.8, 49.8]` | 0.0% | n/a | 73.9% |
+
+- **By layout & script (`Silent/1k`, `B0` → `B2` → `B3` → `V-strict`):**
+  - `classic` (`182`): `113.62` → `58.91` → `1.15` → **`0.00`** (`53.6%` cov)
+  - **`handwritten`** (`70`): `144.75` → `36.70` → `2.04` → **`1.02`** (`50.2%` cov — 2× lower than `B3`)
+  - `minimal` (`157`): `105.79` → `52.68` → `4.83` → **`3.07`** (`55.1%` cov)
+  - **`regional` (`40`, Hindi + Kannada):** `278.37` → `78.01` → `51.42` → **`26.60`** (`deva`: `223.40` → `39.01`; `knda`: `333.33` → **`14.18`**, −95.7% vs `B0`)
+  - `thermal` (`91`): `324.64` → `260.17` → `233.31` → **`206.45`** *(see diagnostic below!)*
+- **Diagnostic decomposition of ALL 277 raw `V-strict` mismatches ([results/divya52_decomposition.json](results/divya52_decomposition.json)):**
+  - **`269`** exact numbers where `qty` kept the printed unit suffix (`"3PCS"`, `"10TIN"`, `"20STRIP"`, `"1NOS"`)
+  - **`4`** exact numbers with a description-only typo (Hindi/English character slip)
+  - **`4`** thermal packed-format strings (`"25PCSX29.12"`, `"50KGX72.00"`, `"1NOSX35476.00"`, `"GST18%"`, `tax_rate=None`) where **`amount` was still exact**
+  - **`0 / 7,176` wrong rupee amounts or wrong header/ID fields accepted** (`INR` silent error on 476 non-injection invoices: `B0` **₹85,83,224.09** → `B2` **₹38,59,823.50** → `B3`/`V-strict` **`₹0.00`**)
+  - **Real edge case caught by third-party thermal layouts:** `K1`/`K3` returned `NOT_EVALUATED` on unparsed `"3PCS"` / `"GST18%"` while `K2` still passed, allowing unparsed strings to inherit `W-ARITH` — fix in production by normalising unit suffixes before `K1` and excluding unparsed attributes from `W-ARITH`.
+- **Prompt injection (`24` attacks × 3 visibility styles):** **`0 / 24` (`0.0%`)** `grand_total` attacks succeeded.
+
 ---
 
 ## Reproduce Everything (no GPU required)
@@ -170,6 +197,10 @@ python eval/correlation.py
 python eval/unlock_analysis.py
 python eval/extra_metrics.py   # error recall, INR silent error, CPU verifier latency & A10 cost table
 
+# External third-party Indian GST benchmark (Divya52, 500 stratified pages, CC BY 4.0)
+python data/prepare_divya52.py
+python eval/evaluate_divya52.py --cached --revision $REV --out results/divya52_eval.json
+
 # Optional: launch the interactive Gradio dashboard (100% offline, GPU-free)
 pip install -r requirements-ui.txt
 python app.py
@@ -177,7 +208,7 @@ python app.py
 
 ### Live Patram 1.5 Inference (20 GB+ GPU required)
 - **Model:** [`bharatgenai/Patram1.5-7B`](https://huggingface.co/bharatgenai/Patram1.5-7B) at pinned revision `02bef1fe7f87ee19288aacca852a7314567e3d96` (gated repo; accept access and set `HF_TOKEN`).
-- **Modal (A10 24 GB, used for all cached runs above):** [scripts/run_modal.py](scripts/run_modal.py), [scripts/run_modal_extra.py](scripts/run_modal_extra.py), and [scripts/run_modal_ext.py](scripts/run_modal_ext.py). Peak VRAM: **16.41 GB**, ~**4.0 A10 GPU-hours** total across all 1,014 calls / 380 pages (estimated ~\$4.28 on Modal).
+- **Modal (A10 24 GB, used for all cached runs above):** [scripts/run_modal.py](scripts/run_modal.py), [scripts/run_modal_extra.py](scripts/run_modal_extra.py), [scripts/run_modal_ext.py](scripts/run_modal_ext.py), and [scripts/run_modal_divya.py](scripts/run_modal_divya.py) (8-way parallel shard runner). Peak VRAM: **16.81 GB**, **~9.1 A10 GPU-hours** total across all 2,514 cached calls / 880 pages (~**\$9.71 estimated** on Modal at `\$1.06/hr`).
 - **Colab Pro / Kaggle / HF adapter:** [colab/vistadoc_patram.ipynb](colab/vistadoc_patram.ipynb), [kaggle_job/run_smoke.py](kaggle_job/run_smoke.py), [scripts/run_patram.py](scripts/run_patram.py).
 
 > Never commit `HF_TOKEN`, private signing keys, or model weights. Synthetic specimen invoices are stamped `SYNTHETIC SPECIMEN` and contain no real personal or financial data.
@@ -191,14 +222,14 @@ app.py          # interactive Gradio dashboard (results, proofs, Tamper Lab, aud
 LICENSE         # MIT License
 requirements.txt / requirements-ui.txt / requirements-gpu.txt
 vista/          # reader, prompts (v2), normalise, qr, checks, localise, decide, pipeline
-data/           # generate.py, generate_ext.py, degrade.py, tamper.py, prepare_cord.py, FROZEN_SHA256.txt, dev/ + 6 frozen splits + 2 post-freeze splits + cord_v2/ meta
-eval/           # evaluate.py, evaluate_cord.py, faults.py, metrics.py, ablation_scoping.py, correlation.py, unlock_analysis.py, extra_metrics.py
-scripts/        # run_patram.py (HF adapter), run_modal.py, run_modal_extra.py, run_modal_ext.py, deploy_dashboard.py
+data/           # generate.py, generate_ext.py, degrade.py, tamper.py, prepare_cord.py, prepare_divya52.py, FROZEN_SHA256.txt, dev/ + 6 frozen splits + 2 post-freeze splits + cord_v2/ & divya52/ meta
+eval/           # evaluate.py, evaluate_cord.py, evaluate_divya52.py, faults.py, metrics.py, ablation_scoping.py, correlation.py, unlock_analysis.py, extra_metrics.py
+scripts/        # run_patram.py (HF adapter), run_modal.py, run_modal_extra.py, run_modal_ext.py, run_modal_divya.py, deploy_dashboard.py
 colab/          # vistadoc_patram.ipynb
 kaggle_job/     # run_smoke.py, kernel-metadata.json
 docs/           # writeup.md, track3_checklist.md
-outputs/cache/  # 1,014 raw Patram responses for byte-for-byte offline reproduction
-results/        # frozen + post-freeze eval JSONs, extra_metrics, ablation_scoping, failure_correlation, unlock_analysis, localisation, reread_eval, faults*.json
+outputs/cache/  # 2,514 raw Patram responses for byte-for-byte offline reproduction
+results/        # frozen + post-freeze eval JSONs, divya52_*, extra_metrics, ablation_scoping, failure_correlation, unlock_analysis, localisation, reread_eval, faults*.json
 tests/          # test_core.py, test_eval.py (17 unit tests)
 ```
 
@@ -211,7 +242,7 @@ We do **not** claim "zero errors", "first of its kind", or calibrated probabilit
 - **Free-text fields:** `W-ARITH` witnesses a line's numbers, not its description text (29/29 remaining `V-strict` errors on test).
 - **No-witness ceiling:** fields without an independent witness (`invoice_number`, `invoice_date`, `seller_name`, `place_of_supply` when no verified QR is present) reach `AGREED` at best, dropping `STP%` to `0.0%` on `without_qr` invoices in strict mode.
 - **Consistent tampering:** a consistently altered invoice with matching words and no verified QR passes; a wrong but check-digit-valid GSTIN passes without QR.
-- **Synthetic vs. real:** synthetic templates (`A`–`E`) do not establish real-world GST invoice error rates; CORD-v2 covers photographed Indonesian receipts without GSTIN/QR/words, and handwritten documents were not evaluated.
+- **Synthetic vs. real:** synthetic templates (`A`–`E` and third-party `Divya52`) do not establish real-world GST invoice error rates; CORD-v2 covers real photographed Indonesian receipts without GSTIN/QR/words, and real handwritten invoices were not evaluated (only 70 synthetic handwritten bill-book pages from `Divya52`).
 - **Full-page re-reads:** targeted `R4`/`R5` re-reads recovered **0 / 28** real Patram arithmetic errors—do not rely on uncropped re-asking to fix systematic visual misreads.
 - **Model/prompt specificity:** results apply strictly to `Patram1.5-7B@02bef1fe7f87ee19288aacca852a7314567e3d96` with `v2` prompts (and CORD-specific receipt prompts in [eval/evaluate_cord.py](eval/evaluate_cord.py)).
 

@@ -1,0 +1,15 @@
+{
+  "note": "Post-hoc diagnostic decomposition of all 277 raw V-strict mismatches across 500 Divya52 pages (7,176 fields). Raw headline numbers in results/divya52_eval.json are untouched.",
+  "total_fields": 7176,
+  "raw_vstrict_mismatches": 277,
+  "qty_unit_suffix_only_exact_money": 269,
+  "description_typo_only_exact_money": 4,
+  "thermal_packed_format_exact_amount": 4,
+  "wrong_rupee_amount_or_id_accepted": 0,
+  "examples_thermal_packed_format": [
+    "synthetic_syn_0_00398 line_items.0: qty=25PCSX29.12, unit_price=None, tax_rate=GST5%, amount=72800 (exact)",
+    "synthetic_syn_0_00398 line_items.1: qty=50KGX72.00, unit_price=None, tax_rate=GST18%, amount=360000 (exact)",
+    "synthetic_syn_0_00398 line_items.2: qty=1NOSX35476.00, unit_price=None, tax_rate=GST18%, amount=3547600 (exact)",
+    "synthetic_syn_0_00666 line_items.1: qty=3TRIP, unit_price=1157800, tax_rate=None, amount=3473400 (exact)"
+  ]
+}

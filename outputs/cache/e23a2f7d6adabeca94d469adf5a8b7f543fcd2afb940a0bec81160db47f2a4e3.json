@@ -1,0 +1,1 @@
+{"prompt": "Find the line that states the invoice amount in words. Transcribe that line exactly, letter by letter. Do not convert it to digits and do not correct it. If there is no such line, answer: NONE", "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96", "answer": "Amount in words: Rupees Thirty Eight Thousand Seventy Five Only"}
