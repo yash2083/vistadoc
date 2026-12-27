@@ -1,4 +1,4 @@
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"
 
 KEYS = (
     "seller_name, seller_gstin, buyer_gstin, invoice_number, invoice_date, "
@@ -7,8 +7,16 @@ KEYS = (
     "other_charges, round_off, grand_total"
 )
 
+LABEL_NOTES = (
+    "Map common invoice labels to the matching key "
+    "(e.g., taxable_value may be printed as 'Sub Total', 'Subtotal', 'Taxable Amount', "
+    "or 'Total before Tax'; grand_total may be printed as 'Grand Total', 'Amount Payable', "
+    "'Net Payable', or 'Invoice Total'). "
+)
+
 R1 = (
     f"Extract this invoice as JSON with exactly these keys:\n{KEYS}.\n"
+    f"{LABEL_NOTES}"
     "Copy values as printed. Do not calculate. Use null if a value is not "
     "visible or not readable. Return JSON only."
 )
@@ -23,6 +31,7 @@ R3 = (
     "Read the totals block, the header identifiers and the item table of this "
     "page. Report each value next to the label printed beside it, as JSON "
     f"with exactly these keys:\n{KEYS}.\n"
+    f"{LABEL_NOTES}"
     "Use null for anything you cannot read. Return JSON only."
 )
 
