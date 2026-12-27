@@ -1,0 +1,45 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "30ECECV9709V1Z9",
+  "buyer_gstin": "30AQBCE0420Z1ZM",
+  "invoice_number": "VD-D-2026-0026",
+  "invoice_date": "25 Sep 2026",
+  "place_of_supply": "30-Goa",
+  "line_items": [
+    {
+      "description": "Ethernet Cat6 Patch 5m #1",
+      "qty": "3",
+      "unit_price": "613.00",
+      "tax_rate": "28",
+      "amount": "1839.00"
+    },
+    {
+      "description": "CNC Bearing Block #2",
+      "qty": "2",
+      "unit_price": "210.00",
+      "tax_rate": "28",
+      "amount": "420.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #3",
+      "qty": "20",
+      "unit_price": "576.50",
+      "tax_rate": "28",
+      "amount": "11530.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "13789.00",
+  "cgst": "1930.46",
+  "sgst": "1930.46",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "17649.92",
+  "words_line": "Rupees Seventeen Thousand Six Hundred And Forty-Nine And Ninety-Two Paise Only",
+  "has_qr": false,
+  "template": "D",
+  "split": "hard",
+  "seed": 26
+}

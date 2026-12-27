@@ -1,0 +1,80 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "10QWYCS8218P1ZV",
+  "buyer_gstin": "10FUZCK4128H1Z5",
+  "invoice_number": "VD-C-2026-0019",
+  "invoice_date": "22-10-2026",
+  "place_of_supply": "10-Bihar",
+  "line_items": [
+    {
+      "description": "Circuit Breaker MCB 32A #1",
+      "qty": "14",
+      "unit_price": "564.00",
+      "tax_rate": "0",
+      "amount": "7896.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #2",
+      "qty": "8",
+      "unit_price": "451.00",
+      "tax_rate": "0",
+      "amount": "3608.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #3",
+      "qty": "15",
+      "unit_price": "1032.00",
+      "tax_rate": "12",
+      "amount": "15480.00"
+    },
+    {
+      "description": "Annual Support Retainer #4",
+      "qty": "18",
+      "unit_price": "642.00",
+      "tax_rate": "0",
+      "amount": "11556.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #5",
+      "qty": "15",
+      "unit_price": "624.00",
+      "tax_rate": "12",
+      "amount": "9360.00"
+    },
+    {
+      "description": "Control Relay 24VDC #6",
+      "qty": "9",
+      "unit_price": "913.00",
+      "tax_rate": "5",
+      "amount": "8217.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #7",
+      "qty": "11",
+      "unit_price": "472.50",
+      "tax_rate": "28",
+      "amount": "5197.50"
+    },
+    {
+      "description": "Hydraulic Pump Seal #8",
+      "qty": "11",
+      "unit_price": "86.50",
+      "tax_rate": "28",
+      "amount": "951.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "62266.00",
+  "cgst": "2556.68",
+  "sgst": "2556.68",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "67379.37",
+  "words_line": "Rupees Sixty-Seven Thousand Three Hundred And Seventy-Nine And Thirty-Seven Paise Only",
+  "has_qr": false,
+  "template": "C",
+  "split": "test",
+  "seed": 19
+}

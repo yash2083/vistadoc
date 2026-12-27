@@ -1,0 +1,111 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "08STICX1465P1Z0",
+  "buyer_gstin": "29TCHCM9055I1ZA",
+  "invoice_number": "VD-D-2026-0005",
+  "invoice_date": "24 Aug 2026",
+  "place_of_supply": "29-Karnataka",
+  "line_items": [
+    {
+      "description": "Annual Support Retainer #1",
+      "qty": "16",
+      "unit_price": "553.00",
+      "tax_rate": "0",
+      "amount": "8848.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #2",
+      "qty": "1",
+      "unit_price": "1069.00",
+      "tax_rate": "0",
+      "amount": "1069.00"
+    },
+    {
+      "description": "Annual Support Retainer #3",
+      "qty": "7",
+      "unit_price": "512.00",
+      "tax_rate": "18",
+      "amount": "3584.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #4",
+      "qty": "19",
+      "unit_price": "857.50",
+      "tax_rate": "0",
+      "amount": "16292.50"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #5",
+      "qty": "5",
+      "unit_price": "1199.00",
+      "tax_rate": "18",
+      "amount": "5995.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #6",
+      "qty": "9",
+      "unit_price": "222.00",
+      "tax_rate": "18",
+      "amount": "1998.00"
+    },
+    {
+      "description": "Control Relay 24VDC #7",
+      "qty": "19",
+      "unit_price": "769.00",
+      "tax_rate": "12",
+      "amount": "14611.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #8",
+      "qty": "16",
+      "unit_price": "1435.00",
+      "tax_rate": "18",
+      "amount": "22960.00"
+    },
+    {
+      "description": "Control Relay 24VDC #9",
+      "qty": "12",
+      "unit_price": "883.50",
+      "tax_rate": "0",
+      "amount": "10602.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #10",
+      "qty": "5",
+      "unit_price": "963.00",
+      "tax_rate": "5",
+      "amount": "4815.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #11",
+      "qty": "12",
+      "unit_price": "950.50",
+      "tax_rate": "12",
+      "amount": "11406.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #12",
+      "qty": "14",
+      "unit_price": "1262.00",
+      "tax_rate": "18",
+      "amount": "17668.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "119848.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "12759.69",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "232608.19",
+  "words_line": "Rupees One Lakh Thirty-Two Thousand Six Hundred And Eight And Nineteen Paise Only",
+  "has_qr": true,
+  "template": "D",
+  "split": "qr_edited",
+  "seed": 5,
+  "qr_grand_total": "132608.19",
+  "tamper_type": "qr_edited",
+  "expected_refuse": true
+}

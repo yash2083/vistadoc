@@ -1,0 +1,65 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "27TSFCT0583P1Z7",
+  "buyer_gstin": "27QSSCR4839H1Z9",
+  "invoice_number": "VD-E-2026-0036",
+  "invoice_date": "27/08/2026",
+  "place_of_supply": "27-Maharashtra",
+  "line_items": [
+    {
+      "description": "PVC Conduit Pipe 25mm #1",
+      "qty": "8",
+      "unit_price": "655.00",
+      "tax_rate": "0",
+      "amount": "5240.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #2",
+      "qty": "8",
+      "unit_price": "1110.50",
+      "tax_rate": "12",
+      "amount": "8884.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #3",
+      "qty": "17",
+      "unit_price": "411.00",
+      "tax_rate": "12",
+      "amount": "6987.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #4",
+      "qty": "9",
+      "unit_price": "587.50",
+      "tax_rate": "28",
+      "amount": "5287.50"
+    },
+    {
+      "description": "Control Relay 24VDC #5",
+      "qty": "19",
+      "unit_price": "717.00",
+      "tax_rate": "0",
+      "amount": "13623.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "40021.50",
+  "cgst": "1692.51",
+  "sgst": "1692.51",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "43406.52",
+  "words_line": "Rupees Forty-Three Thousand Four Hundred And Six And Fifty-Two Paise Only",
+  "has_qr": true,
+  "template": "E",
+  "split": "test",
+  "seed": 36,
+  "degradation": {
+    "kind": "crop",
+    "param": 0.1,
+    "edge": "right"
+  },
+  "expected_abstain": true
+}

@@ -1,0 +1,90 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "36AARCK2640Q1ZT",
+  "buyer_gstin": "37KVUCR6770Q1ZL",
+  "invoice_number": "VD-E-2026-0006",
+  "invoice_date": "05/11/2026",
+  "place_of_supply": "37-Andhra Pradesh (New)",
+  "line_items": [
+    {
+      "description": "Circuit Breaker MCB 32A #1",
+      "qty": "2",
+      "unit_price": "424.50",
+      "tax_rate": "5",
+      "amount": "849.00"
+    },
+    {
+      "description": "Control Relay 24VDC #2",
+      "qty": "17",
+      "unit_price": "880.50",
+      "tax_rate": "18",
+      "amount": "14968.50"
+    },
+    {
+      "description": "Freight & Packing Service #3",
+      "qty": "17",
+      "unit_price": "1475.50",
+      "tax_rate": "18",
+      "amount": "25083.50"
+    },
+    {
+      "description": "LED High-Bay Luminaire #4",
+      "qty": "15",
+      "unit_price": "557.50",
+      "tax_rate": "12",
+      "amount": "8362.50"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #5",
+      "qty": "10",
+      "unit_price": "649.50",
+      "tax_rate": "18",
+      "amount": "6495.00"
+    },
+    {
+      "description": "Steel Flange DN50 #6",
+      "qty": "3",
+      "unit_price": "1346.00",
+      "tax_rate": "28",
+      "amount": "4038.00"
+    },
+    {
+      "description": "CNC Bearing Block #7",
+      "qty": "1",
+      "unit_price": "577.00",
+      "tax_rate": "18",
+      "amount": "577.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #8",
+      "qty": "18",
+      "unit_price": "607.00",
+      "tax_rate": "5",
+      "amount": "10926.00"
+    },
+    {
+      "description": "Freight & Packing Service #9",
+      "qty": "17",
+      "unit_price": "1441.50",
+      "tax_rate": "28",
+      "amount": "24505.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "95805.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "18066.75",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "213871.75",
+  "words_line": "Rupees One Lakh Thirteen Thousand Eight Hundred And Seventy-One And Seventy-Five Paise Only",
+  "has_qr": false,
+  "template": "E",
+  "split": "words_mismatch",
+  "seed": 6,
+  "original_grand_total": "113871.75",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

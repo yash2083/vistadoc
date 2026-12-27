@@ -1,0 +1,34 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "21ZOWCE6535A1ZA",
+  "buyer_gstin": "21TMHCX5326X1ZA",
+  "invoice_number": "VD-D-2026-0008",
+  "invoice_date": "04 Oct 2026",
+  "place_of_supply": "21-Orissa",
+  "line_items": [
+    {
+      "description": "SS Fastener Kit M8 #1",
+      "qty": "16",
+      "unit_price": "1093.50",
+      "tax_rate": "12",
+      "amount": "17496.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "17496.00",
+  "cgst": "1049.76",
+  "sgst": "1049.76",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "29595.52",
+  "words_line": "Rupees Nineteen Thousand Five Hundred And Ninety-Five And Fifty-Two Paise Only",
+  "has_qr": false,
+  "template": "D",
+  "split": "words_mismatch",
+  "seed": 8,
+  "original_grand_total": "19595.52",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

@@ -1,0 +1,58 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "37MVBCC4425E1ZI",
+  "buyer_gstin": "37DGPCH1188G1ZT",
+  "invoice_number": "VD-E-2026-0030",
+  "invoice_date": "28/11/2026",
+  "place_of_supply": "37-Andhra Pradesh (New)",
+  "line_items": [
+    {
+      "description": "Thermal Paste Tube 50g #1",
+      "qty": "13",
+      "unit_price": "1031.50",
+      "tax_rate": "0",
+      "amount": "13409.50"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #2",
+      "qty": "8",
+      "unit_price": "411.50",
+      "tax_rate": "12",
+      "amount": "3292.00"
+    },
+    {
+      "description": "CNC Bearing Block #3",
+      "qty": "14",
+      "unit_price": "279.00",
+      "tax_rate": "12",
+      "amount": "3906.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #4",
+      "qty": "3",
+      "unit_price": "207.00",
+      "tax_rate": "18",
+      "amount": "621.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "21228.50",
+  "cgst": "487.77",
+  "sgst": "487.77",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "22204.04",
+  "words_line": null,
+  "has_qr": true,
+  "template": "E",
+  "split": "test",
+  "seed": 30,
+  "degradation": {
+    "kind": "crop",
+    "param": 0.1,
+    "edge": "top"
+  },
+  "expected_abstain": true
+}

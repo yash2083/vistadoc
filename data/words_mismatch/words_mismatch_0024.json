@@ -1,0 +1,111 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "21CBUCY8482R1ZX",
+  "buyer_gstin": "03VITCT1897X1ZU",
+  "invoice_number": "VD-E-2026-0024",
+  "invoice_date": "20/10/2026",
+  "place_of_supply": "03-Punjab",
+  "line_items": [
+    {
+      "description": "Copper Cable 2.5mm (Coil) #1",
+      "qty": "7",
+      "unit_price": "755.50",
+      "tax_rate": "5",
+      "amount": "5288.50"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #2",
+      "qty": "6",
+      "unit_price": "1366.00",
+      "tax_rate": "28",
+      "amount": "8196.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #3",
+      "qty": "16",
+      "unit_price": "1481.00",
+      "tax_rate": "28",
+      "amount": "23696.00"
+    },
+    {
+      "description": "Annual Support Retainer #4",
+      "qty": "15",
+      "unit_price": "879.50",
+      "tax_rate": "0",
+      "amount": "13192.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #5",
+      "qty": "12",
+      "unit_price": "1103.00",
+      "tax_rate": "0",
+      "amount": "13236.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #6",
+      "qty": "1",
+      "unit_price": "489.00",
+      "tax_rate": "0",
+      "amount": "489.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #7",
+      "qty": "18",
+      "unit_price": "967.50",
+      "tax_rate": "5",
+      "amount": "17415.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #8",
+      "qty": "10",
+      "unit_price": "1171.50",
+      "tax_rate": "18",
+      "amount": "11715.00"
+    },
+    {
+      "description": "Annual Support Retainer #9",
+      "qty": "19",
+      "unit_price": "351.50",
+      "tax_rate": "5",
+      "amount": "6678.50"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #10",
+      "qty": "11",
+      "unit_price": "147.00",
+      "tax_rate": "5",
+      "amount": "1617.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #11",
+      "qty": "19",
+      "unit_price": "103.50",
+      "tax_rate": "18",
+      "amount": "1966.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #12",
+      "qty": "4",
+      "unit_price": "1422.00",
+      "tax_rate": "5",
+      "amount": "5688.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "109178.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "13226.79",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "222404.79",
+  "words_line": "Rupees One Lakh Twenty-Two Thousand Four Hundred And Four And Seventy-Nine Paise Only",
+  "has_qr": false,
+  "template": "E",
+  "split": "words_mismatch",
+  "seed": 24,
+  "original_grand_total": "122404.79",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

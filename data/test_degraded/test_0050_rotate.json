@@ -1,0 +1,92 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "04HHWCI1014E1ZB",
+  "buyer_gstin": "15KNBCR4063C1ZT",
+  "invoice_number": "VD-D-2026-0050",
+  "invoice_date": "26 Nov 2026",
+  "place_of_supply": "15-Mizoram",
+  "line_items": [
+    {
+      "description": "Freight & Packing Service #1",
+      "qty": "1",
+      "unit_price": "506.00",
+      "tax_rate": "18",
+      "amount": "506.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #2",
+      "qty": "18",
+      "unit_price": "1490.50",
+      "tax_rate": "18",
+      "amount": "26829.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #3",
+      "qty": "16",
+      "unit_price": "887.00",
+      "tax_rate": "12",
+      "amount": "14192.00"
+    },
+    {
+      "description": "Control Relay 24VDC #4",
+      "qty": "12",
+      "unit_price": "1349.50",
+      "tax_rate": "28",
+      "amount": "16194.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #5",
+      "qty": "14",
+      "unit_price": "352.50",
+      "tax_rate": "18",
+      "amount": "4935.00"
+    },
+    {
+      "description": "Freight & Packing Service #6",
+      "qty": "16",
+      "unit_price": "1285.50",
+      "tax_rate": "18",
+      "amount": "20568.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #7",
+      "qty": "16",
+      "unit_price": "848.00",
+      "tax_rate": "5",
+      "amount": "13568.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #8",
+      "qty": "6",
+      "unit_price": "1306.50",
+      "tax_rate": "12",
+      "amount": "7839.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #9",
+      "qty": "17",
+      "unit_price": "351.50",
+      "tax_rate": "5",
+      "amount": "5975.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "110606.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "17666.06",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "128272.56",
+  "words_line": null,
+  "has_qr": false,
+  "template": "D",
+  "split": "test",
+  "seed": 50,
+  "degradation": {
+    "kind": "rotate",
+    "param": 3,
+    "edge": null
+  }
+}

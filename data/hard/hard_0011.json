@@ -1,0 +1,38 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "09SVLCO1209T1Z2",
+  "buyer_gstin": "09JFHCV2864O1Z0",
+  "invoice_number": "VD-D-2026-0011",
+  "invoice_date": "01 Nov 2026",
+  "place_of_supply": "09-Uttar Pradesh",
+  "line_items": [
+    {
+      "description": "Copper Cable 2.5mm (Coil) #1",
+      "qty": "17",
+      "unit_price": "663.00",
+      "tax_rate": "18",
+      "amount": "11271.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #2",
+      "qty": "18",
+      "unit_price": "227.50",
+      "tax_rate": "0",
+      "amount": "4095.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "15366.00",
+  "cgst": "1014.39",
+  "sgst": "1014.39",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "17394.78",
+  "words_line": null,
+  "has_qr": false,
+  "template": "D",
+  "split": "hard",
+  "seed": 11
+}

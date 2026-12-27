@@ -1,0 +1,108 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "16KZXCQ5497K1ZL",
+  "buyer_gstin": "16YIWCN1388V1ZX",
+  "invoice_number": "VD-E-2026-0060",
+  "invoice_date": "18/09/2026",
+  "place_of_supply": "16-Tripura",
+  "line_items": [
+    {
+      "description": "Copper Cable 2.5mm (Coil) #1",
+      "qty": "12",
+      "unit_price": "1300.00",
+      "tax_rate": "5",
+      "amount": "15600.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #2",
+      "qty": "19",
+      "unit_price": "80.00",
+      "tax_rate": "28",
+      "amount": "1520.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #3",
+      "qty": "5",
+      "unit_price": "712.00",
+      "tax_rate": "12",
+      "amount": "3560.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #4",
+      "qty": "5",
+      "unit_price": "1443.00",
+      "tax_rate": "0",
+      "amount": "7215.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #5",
+      "qty": "13",
+      "unit_price": "661.50",
+      "tax_rate": "5",
+      "amount": "8599.50"
+    },
+    {
+      "description": "CNC Bearing Block #6",
+      "qty": "2",
+      "unit_price": "655.50",
+      "tax_rate": "12",
+      "amount": "1311.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #7",
+      "qty": "14",
+      "unit_price": "578.00",
+      "tax_rate": "0",
+      "amount": "8092.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #8",
+      "qty": "16",
+      "unit_price": "1146.50",
+      "tax_rate": "5",
+      "amount": "18344.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #9",
+      "qty": "13",
+      "unit_price": "872.50",
+      "tax_rate": "18",
+      "amount": "11342.50"
+    },
+    {
+      "description": "Control Relay 24VDC #10",
+      "qty": "5",
+      "unit_price": "1289.00",
+      "tax_rate": "28",
+      "amount": "6445.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #11",
+      "qty": "12",
+      "unit_price": "283.50",
+      "tax_rate": "28",
+      "amount": "3402.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #12",
+      "qty": "3",
+      "unit_price": "544.50",
+      "tax_rate": "12",
+      "amount": "1633.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "87064.50",
+  "cgst": "4066.06",
+  "sgst": "4066.06",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "95196.63",
+  "words_line": "Rupees Ninety-Five Thousand One Hundred And Ninety-Six And Sixty-Three Paise Only",
+  "has_qr": false,
+  "template": "E",
+  "split": "test",
+  "seed": 60
+}

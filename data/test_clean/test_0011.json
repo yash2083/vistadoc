@@ -1,0 +1,108 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "18QYNCX6858Y1ZP",
+  "buyer_gstin": "18FWBCL9573D1ZX",
+  "invoice_number": "VD-D-2026-0011",
+  "invoice_date": "22 Nov 2026",
+  "place_of_supply": "18-Assam",
+  "line_items": [
+    {
+      "description": "PVC Conduit Pipe 25mm #1",
+      "qty": "7",
+      "unit_price": "1451.50",
+      "tax_rate": "28",
+      "amount": "10160.50"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #2",
+      "qty": "13",
+      "unit_price": "332.50",
+      "tax_rate": "5",
+      "amount": "4322.50"
+    },
+    {
+      "description": "Control Relay 24VDC #3",
+      "qty": "16",
+      "unit_price": "658.50",
+      "tax_rate": "5",
+      "amount": "10536.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #4",
+      "qty": "17",
+      "unit_price": "145.50",
+      "tax_rate": "0",
+      "amount": "2473.50"
+    },
+    {
+      "description": "Annual Support Retainer #5",
+      "qty": "4",
+      "unit_price": "1499.50",
+      "tax_rate": "0",
+      "amount": "5998.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #6",
+      "qty": "16",
+      "unit_price": "635.50",
+      "tax_rate": "18",
+      "amount": "10168.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #7",
+      "qty": "12",
+      "unit_price": "1326.00",
+      "tax_rate": "12",
+      "amount": "15912.00"
+    },
+    {
+      "description": "Annual Support Retainer #8",
+      "qty": "12",
+      "unit_price": "1032.50",
+      "tax_rate": "5",
+      "amount": "12390.00"
+    },
+    {
+      "description": "Control Relay 24VDC #9",
+      "qty": "5",
+      "unit_price": "956.50",
+      "tax_rate": "0",
+      "amount": "4782.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #10",
+      "qty": "4",
+      "unit_price": "1322.50",
+      "tax_rate": "18",
+      "amount": "5290.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #11",
+      "qty": "18",
+      "unit_price": "175.00",
+      "tax_rate": "18",
+      "amount": "3150.00"
+    },
+    {
+      "description": "Annual Support Retainer #12",
+      "qty": "12",
+      "unit_price": "832.50",
+      "tax_rate": "5",
+      "amount": "9990.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "95173.00",
+  "cgst": "4982.87",
+  "sgst": "4982.87",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "105138.75",
+  "words_line": null,
+  "has_qr": true,
+  "template": "D",
+  "split": "test",
+  "seed": 11
+}

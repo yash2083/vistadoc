@@ -1,0 +1,31 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "24OTJCD6097V1Z3",
+  "buyer_gstin": "24FHOCE1660I1Z2",
+  "invoice_number": "VD-D-2026-0014",
+  "invoice_date": "10 Sep 2026",
+  "place_of_supply": "24-Gujarat",
+  "line_items": [
+    {
+      "description": "Copper Cable 2.5mm (Coil) #1",
+      "qty": "9",
+      "unit_price": "600.50",
+      "tax_rate": "28",
+      "amount": "5404.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "5404.50",
+  "cgst": "756.63",
+  "sgst": "756.63",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "6917.76",
+  "words_line": null,
+  "has_qr": false,
+  "template": "D",
+  "split": "hard",
+  "seed": 14
+}

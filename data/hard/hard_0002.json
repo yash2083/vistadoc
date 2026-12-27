@@ -1,0 +1,80 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "09BPQCE9465F1Z3",
+  "buyer_gstin": null,
+  "invoice_number": "VD-D-2026-0002",
+  "invoice_date": "28 Sep 2026",
+  "place_of_supply": "13-Nagaland",
+  "line_items": [
+    {
+      "description": "Industrial Valve Assembly #1",
+      "qty": "3",
+      "unit_price": "424.00",
+      "tax_rate": "18",
+      "amount": "1272.00"
+    },
+    {
+      "description": "CNC Bearing Block #2",
+      "qty": "11",
+      "unit_price": "1228.00",
+      "tax_rate": "5",
+      "amount": "13508.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #3",
+      "qty": "6",
+      "unit_price": "1331.50",
+      "tax_rate": "0",
+      "amount": "7989.00"
+    },
+    {
+      "description": "Steel Flange DN50 #4",
+      "qty": "14",
+      "unit_price": "54.00",
+      "tax_rate": "0",
+      "amount": "756.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #5",
+      "qty": "5",
+      "unit_price": "395.50",
+      "tax_rate": "12",
+      "amount": "1977.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #6",
+      "qty": "1",
+      "unit_price": "1324.50",
+      "tax_rate": "28",
+      "amount": "1324.50"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #7",
+      "qty": "1",
+      "unit_price": "579.00",
+      "tax_rate": "28",
+      "amount": "579.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #8",
+      "qty": "1",
+      "unit_price": "179.00",
+      "tax_rate": "12",
+      "amount": "179.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "27585.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1696.12",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "29281.12",
+  "words_line": null,
+  "has_qr": true,
+  "template": "D",
+  "split": "hard",
+  "seed": 2
+}

@@ -1,0 +1,62 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "20QEFCD8387T1Z7",
+  "buyer_gstin": "36OXRCY2409B1ZM",
+  "invoice_number": "VD-E-2026-0015",
+  "invoice_date": "26/08/2026",
+  "place_of_supply": "36-Telangana",
+  "line_items": [
+    {
+      "description": "Freight & Packing Service #1",
+      "qty": "20",
+      "unit_price": "1397.00",
+      "tax_rate": "0",
+      "amount": "27940.00"
+    },
+    {
+      "description": "Annual Support Retainer #2",
+      "qty": "7",
+      "unit_price": "425.00",
+      "tax_rate": "5",
+      "amount": "2975.00"
+    },
+    {
+      "description": "Control Relay 24VDC #3",
+      "qty": "12",
+      "unit_price": "239.50",
+      "tax_rate": "5",
+      "amount": "2874.00"
+    },
+    {
+      "description": "Steel Flange DN50 #4",
+      "qty": "2",
+      "unit_price": "672.50",
+      "tax_rate": "0",
+      "amount": "1345.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #5",
+      "qty": "12",
+      "unit_price": "75.00",
+      "tax_rate": "18",
+      "amount": "900.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "36034.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "454.45",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "46488.45",
+  "words_line": "Rupees Thirty-Six Thousand Four Hundred And Eighty-Eight And Forty-Five Paise Only",
+  "has_qr": false,
+  "template": "E",
+  "split": "words_mismatch",
+  "seed": 15,
+  "original_grand_total": "36488.45",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

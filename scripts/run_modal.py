@@ -97,8 +97,9 @@ def _collect_new_cache_files(vol_dir: Path, known_names: set[str]) -> dict[str, 
     return out
 
 
-def _make_committing_live(live_fn, commit_every: int = 10):
+def _make_committing_live(live_fn, commit_every: int = 10, tag: str = "", use_volume: bool = True):
     state = {"calls": 0}
+    prefix = f"[{tag}] " if tag else ""
 
     def wrapped(image_path, prompt):
         t0 = time.time()
@@ -106,12 +107,12 @@ def _make_committing_live(live_fn, commit_every: int = 10):
         dt = time.time() - t0
         state["calls"] += 1
         print(
-            f"[live #{state['calls']}] {Path(image_path).name} | {dt:.1f}s | {len(ans)} chars",
+            f"{prefix}[live #{state['calls']}] {Path(image_path).name} | {dt:.1f}s | {len(ans)} chars",
             flush=True,
         )
-        if state["calls"] % commit_every == 0:
+        if use_volume and commit_every and state["calls"] % commit_every == 0:
             cache_volume.commit()
-            print(f"[cache] committed volume at {state['calls']} live calls", flush=True)
+            print(f"{prefix}[cache] committed volume at {state['calls']} live calls", flush=True)
         return ans
 
     return wrapped
@@ -122,7 +123,7 @@ def _make_committing_live(live_fn, commit_every: int = 10):
     gpu=GPU,
     secrets=[modal.Secret.from_name(HF_SECRET_NAME)],
     volumes={"/hf-cache": hf_volume, "/vistadoc-cache": cache_volume},
-    timeout=3600,
+    timeout=5400,
 )
 def run_job(
     mode: str,
@@ -132,6 +133,8 @@ def run_job(
     revision: str = MODEL_REVISION,
     max_new_tokens: int = 2048,
     n_boot: int = 2000,
+    parallel_safe: bool = False,
+    job_tag: str = "",
 ):
     import sys
     import tempfile
@@ -146,23 +149,40 @@ def run_job(
     from vista.prompts import R1, R2, R3
     from vista.reader import CachedReader, parse_json
 
-    vol_cache = Path("/vistadoc-cache")
-    seeded = _seed_cache_volume(Path("/app/outputs/cache"), vol_cache)
+    if parallel_safe:
+        # Avoid concurrent Modal Volume commits across parallel workers.
+        work_cache = Path("/tmp/vistadoc-cache")
+        work_cache.mkdir(parents=True, exist_ok=True)
+        seeded = 0
+        for src in Path("/app/outputs/cache").glob("*.json"):
+            dst = work_cache / src.name
+            if not dst.exists():
+                dst.write_bytes(src.read_bytes())
+                seeded += 1
+    else:
+        work_cache = Path("/vistadoc-cache")
+        seeded = _seed_cache_volume(Path("/app/outputs/cache"), work_cache)
+
+    prefix = f"[{job_tag}] " if job_tag else ""
     print(
-        f"GPU: {torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none'} "
-        f"(requested {GPU}) | Seeded {seeded} cache file(s) from local outputs/cache",
+        f"{prefix}GPU: {torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none'} "
+        f"(requested {GPU}) | Seeded {seeded} cache file(s) | parallel_safe={parallel_safe}",
         flush=True,
     )
 
     t_load = time.time()
     raw_live = make_live_reader(revision=revision, dtype="auto", device_map="auto", max_new_tokens=max_new_tokens)
-    # Persist newly downloaded HF weights so future runs skip the download.
-    hf_volume.commit()
+    if not parallel_safe:
+        # Persist newly downloaded HF weights only on single-worker runs.
+        hf_volume.commit()
     load_sec = time.time() - t_load
-    print(f"Model loaded in {load_sec:.1f}s", flush=True)
+    print(f"{prefix}Model loaded in {load_sec:.1f}s", flush=True)
 
     commit_every = 1 if mode == "smoke" else 10
-    reader = CachedReader(vol_cache, revision, live=_make_committing_live(raw_live, commit_every=commit_every))
+    live_wrapped = _make_committing_live(
+        raw_live, commit_every=commit_every, tag=job_tag, use_volume=not parallel_safe
+    )
+    reader = CachedReader(work_cache, revision, live=live_wrapped)
 
     t_job = time.time()
     summary = {"mode": mode, "gpu": GPU, "revision": revision, "model_load_sec": round(load_sec, 2)}
@@ -197,7 +217,7 @@ def run_job(
                         flush=True,
                     )
                     print(ans[:1000], flush=True)
-            audits[img.stem] = process(img, CachedReader(vol_cache, revision), pub_key=pub, strict=True)
+            audits[img.stem] = process(img, CachedReader(work_cache, revision), pub_key=pub, strict=True)
             print(f"\nAUDIT {img.stem}: status={audits[img.stem]['document_status']} qr={audits[img.stem]['qr']}", flush=True)
 
         avg_call = sum(call_secs) / len(call_secs) if call_secs else 0.0
@@ -238,10 +258,27 @@ def run_job(
         summary["new_live_calls"] = reader.calls
         result_payload = report
 
+    elif mode == "tamper_bundle":
+        bundle = {}
+        for name, dstr in (("qr_edited", "data/qr_edited"), ("injection", "data/injection")):
+            dpath = Path(dstr)
+            pub_path = dpath / "qr_public_key.pem"
+            pub = pub_path.read_bytes() if pub_path.exists() else None
+            rep = evaluate_dir(dpath, reader, pub_key=pub, n_boot=n_boot)
+            print(f"\n{prefix}{name}: docs={rep['docs']} R1 parse={100 * rep['r1_parse_rate']:.1f}%", flush=True)
+            _print_table(f"Overall ({dpath})", rep["overall"])
+            bundle[f"{name}_eval.json"] = rep
+        cont = evaluate_contamination(Path("data/words_mismatch"), reader)
+        print(f"\n{prefix}Contamination summary:", json.dumps(cont["summary"], indent=2), flush=True)
+        bundle["contamination.json"] = cont
+        summary["new_live_calls"] = reader.calls
+        result_payload = bundle
+
     else:
         raise ValueError(f"Unknown mode: {mode}")
 
-    cache_volume.commit()
+    if not parallel_safe:
+        cache_volume.commit()
     job_sec = time.time() - t_job
     summary["job_sec"] = round(job_sec, 2)
     summary["peak_vram_gb"] = (
@@ -249,9 +286,9 @@ def run_job(
         if torch.cuda.is_available()
         else {}
     )
-    print("\nSUMMARY:", json.dumps(summary, indent=2), flush=True)
+    print(f"\n{prefix}SUMMARY:", json.dumps(summary, indent=2), flush=True)
 
-    new_cache = _collect_new_cache_files(vol_cache, set(known_cache_names))
+    new_cache = _collect_new_cache_files(work_cache, set(known_cache_names))
     return {"summary": summary, "result": result_payload, "new_cache_files": new_cache}
 
 
@@ -268,6 +305,55 @@ def main(
     local_cache.mkdir(parents=True, exist_ok=True)
     known = sorted(p.name for p in local_cache.glob("*.json"))
 
+    if mode == "test_batch":
+        specs = [
+            ("test_clean", "eval", "data/test_clean", "results/test_clean_eval.json"),
+            ("test_degraded", "eval", "data/test_degraded", "results/test_degraded_eval.json"),
+            ("hard", "eval", "data/hard", "results/hard_eval.json"),
+            ("tamper_bundle", "tamper_bundle", "", ""),
+        ]
+        print(f"Spawning {len(specs)} parallel {GPU} jobs for frozen test suite...", flush=True)
+        handles = [
+            (
+                spec,
+                run_job.spawn(
+                    mode=spec[1],
+                    data_dir=spec[2],
+                    pages=[],
+                    known_cache_names=known,
+                    max_new_tokens=max_new_tokens,
+                    n_boot=n_boot,
+                    parallel_safe=True,
+                    job_tag=spec[0],
+                ),
+            )
+            for spec in specs
+        ]
+        total_saved = 0
+        total_calls = 0
+        Path("results").mkdir(parents=True, exist_ok=True)
+        for (tag, jmode, _, out_file), call in handles:
+            payload = call.get()
+            saved = 0
+            for name, content in payload["new_cache_files"].items():
+                dst = local_cache / name
+                if not dst.exists():
+                    dst.write_text(content, encoding="utf-8")
+                    saved += 1
+            total_saved += saved
+            total_calls += payload["summary"].get("new_live_calls", 0)
+            if jmode == "tamper_bundle":
+                for fname, data in payload["result"].items():
+                    (Path("results") / fname).write_text(json.dumps(data, indent=2), encoding="utf-8")
+                    print(f"[{tag}] Saved results/{fname}", flush=True)
+            else:
+                Path(out_file).write_text(json.dumps(payload["result"], indent=2), encoding="utf-8")
+                print(f"[{tag}] Saved {out_file}", flush=True)
+            print(f"[{tag}] Merged {saved} cache file(s) | job_sec={payload['summary']['job_sec']}s", flush=True)
+        print(f"\nALL DONE: {total_calls} total live calls | {total_saved} new cache file(s) saved -> {local_cache}")
+        print("Next: check your Modal usage page and push results + outputs/cache/ to GitHub.")
+        return
+
     if mode == "smoke":
         page_list = [p.strip() for p in pages.split(",") if p.strip()] if pages else list(SMOKE_PAGES)
         out_path = Path(out or "results/modal_smoke.json")
@@ -278,7 +364,7 @@ def main(
         page_list = []
         out_path = Path(out or "results/contamination.json")
     else:
-        raise ValueError(f"Unknown --mode '{mode}' (expected smoke | eval | contamination)")
+        raise ValueError(f"Unknown --mode '{mode}' (expected smoke | eval | contamination | test_batch)")
 
     payload = run_job.remote(
         mode=mode,

@@ -1,0 +1,62 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "10VNGCW8752J1ZR",
+  "buyer_gstin": "10ZRGCR1939W1Z3",
+  "invoice_number": "VD-E-2026-0006",
+  "invoice_date": "04/08/2026",
+  "place_of_supply": "10-Bihar",
+  "line_items": [
+    {
+      "description": "Industrial Valve Assembly #1",
+      "qty": "20",
+      "unit_price": "365.50",
+      "tax_rate": "5",
+      "amount": "7310.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #2",
+      "qty": "8",
+      "unit_price": "1320.00",
+      "tax_rate": "18",
+      "amount": "10560.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #3",
+      "qty": "17",
+      "unit_price": "682.50",
+      "tax_rate": "5",
+      "amount": "11602.50"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #4",
+      "qty": "4",
+      "unit_price": "1349.00",
+      "tax_rate": "28",
+      "amount": "5396.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #5",
+      "qty": "6",
+      "unit_price": "875.00",
+      "tax_rate": "12",
+      "amount": "5250.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "40118.50",
+  "cgst": "2493.65",
+  "sgst": "2493.65",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "55105.81",
+  "words_line": null,
+  "has_qr": true,
+  "template": "E",
+  "split": "qr_edited",
+  "seed": 6,
+  "qr_grand_total": "45105.81",
+  "tamper_type": "qr_edited",
+  "expected_refuse": true
+}

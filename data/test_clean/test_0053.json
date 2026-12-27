@@ -1,0 +1,73 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "07DJMCD6186F1ZQ",
+  "buyer_gstin": "07YRTCC3271H1ZR",
+  "invoice_number": "VD-D-2026-0053",
+  "invoice_date": "15 Sep 2026",
+  "place_of_supply": "07-Delhi",
+  "line_items": [
+    {
+      "description": "Industrial Valve Assembly #1",
+      "qty": "8",
+      "unit_price": "720.50",
+      "tax_rate": "18",
+      "amount": "5764.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #2",
+      "qty": "9",
+      "unit_price": "1291.00",
+      "tax_rate": "12",
+      "amount": "11619.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #3",
+      "qty": "1",
+      "unit_price": "1116.00",
+      "tax_rate": "28",
+      "amount": "1116.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #4",
+      "qty": "15",
+      "unit_price": "1490.50",
+      "tax_rate": "18",
+      "amount": "22357.50"
+    },
+    {
+      "description": "LED High-Bay Luminaire #5",
+      "qty": "2",
+      "unit_price": "1040.50",
+      "tax_rate": "18",
+      "amount": "2081.00"
+    },
+    {
+      "description": "Steel Flange DN50 #6",
+      "qty": "12",
+      "unit_price": "210.00",
+      "tax_rate": "0",
+      "amount": "2520.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #7",
+      "qty": "1",
+      "unit_price": "937.00",
+      "tax_rate": "28",
+      "amount": "937.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "46394.50",
+  "cgst": "3702.78",
+  "sgst": "3702.78",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "53800.07",
+  "words_line": null,
+  "has_qr": false,
+  "template": "D",
+  "split": "test",
+  "seed": 53
+}

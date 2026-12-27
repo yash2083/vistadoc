@@ -1,0 +1,108 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "03IYICZ2092Z1ZN",
+  "buyer_gstin": null,
+  "invoice_number": "VD-C-2026-0001",
+  "invoice_date": "31-10-2026",
+  "place_of_supply": "03-Punjab",
+  "line_items": [
+    {
+      "description": "SS Fastener Kit M8 #1",
+      "qty": "7",
+      "unit_price": "238.00",
+      "tax_rate": "28",
+      "amount": "1666.00"
+    },
+    {
+      "description": "Control Relay 24VDC #2",
+      "qty": "9",
+      "unit_price": "1210.50",
+      "tax_rate": "28",
+      "amount": "10894.50"
+    },
+    {
+      "description": "Annual Support Retainer #3",
+      "qty": "6",
+      "unit_price": "889.00",
+      "tax_rate": "18",
+      "amount": "5334.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #4",
+      "qty": "19",
+      "unit_price": "230.50",
+      "tax_rate": "12",
+      "amount": "4379.50"
+    },
+    {
+      "description": "SS Fastener Kit M8 #5",
+      "qty": "18",
+      "unit_price": "1454.50",
+      "tax_rate": "0",
+      "amount": "26181.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #6",
+      "qty": "4",
+      "unit_price": "1473.00",
+      "tax_rate": "18",
+      "amount": "5892.00"
+    },
+    {
+      "description": "Freight & Packing Service #7",
+      "qty": "16",
+      "unit_price": "643.50",
+      "tax_rate": "0",
+      "amount": "10296.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #8",
+      "qty": "20",
+      "unit_price": "1432.00",
+      "tax_rate": "18",
+      "amount": "28640.00"
+    },
+    {
+      "description": "Steel Flange DN50 #9",
+      "qty": "2",
+      "unit_price": "519.00",
+      "tax_rate": "5",
+      "amount": "1038.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #10",
+      "qty": "5",
+      "unit_price": "371.00",
+      "tax_rate": "5",
+      "amount": "1855.00"
+    },
+    {
+      "description": "Freight & Packing Service #11",
+      "qty": "10",
+      "unit_price": "270.50",
+      "tax_rate": "5",
+      "amount": "2705.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #12",
+      "qty": "17",
+      "unit_price": "1387.50",
+      "tax_rate": "12",
+      "amount": "23587.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "122468.50",
+  "cgst": "7164.38",
+  "sgst": "7164.38",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "136797.26",
+  "words_line": null,
+  "has_qr": false,
+  "template": "C",
+  "split": "hard",
+  "seed": 1
+}

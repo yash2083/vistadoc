@@ -1,0 +1,71 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "37ZSSCS5664X1Z0",
+  "buyer_gstin": "24ZOQCM8496J1Z3",
+  "invoice_number": "VD-C-2026-0058",
+  "invoice_date": "04-08-2026",
+  "place_of_supply": "24-Gujarat",
+  "line_items": [
+    {
+      "description": "Circuit Breaker MCB 32A #1",
+      "qty": "9",
+      "unit_price": "323.50",
+      "tax_rate": "18",
+      "amount": "2911.50"
+    },
+    {
+      "description": "Steel Flange DN50 #2",
+      "qty": "4",
+      "unit_price": "1342.00",
+      "tax_rate": "18",
+      "amount": "5368.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #3",
+      "qty": "6",
+      "unit_price": "635.00",
+      "tax_rate": "12",
+      "amount": "3810.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #4",
+      "qty": "16",
+      "unit_price": "951.50",
+      "tax_rate": "18",
+      "amount": "15224.00"
+    },
+    {
+      "description": "Steel Flange DN50 #5",
+      "qty": "1",
+      "unit_price": "531.50",
+      "tax_rate": "0",
+      "amount": "531.50"
+    },
+    {
+      "description": "SS Fastener Kit M8 #6",
+      "qty": "7",
+      "unit_price": "1409.50",
+      "tax_rate": "28",
+      "amount": "9866.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "37711.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "7450.45",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "45161.95",
+  "words_line": "Rupees Forty-Five Thousand One Hundred And Sixty-One And Ninety-Five Paise Only",
+  "has_qr": false,
+  "template": "C",
+  "split": "test",
+  "seed": 58,
+  "degradation": {
+    "kind": "contrast",
+    "param": 0.7,
+    "edge": null
+  }
+}

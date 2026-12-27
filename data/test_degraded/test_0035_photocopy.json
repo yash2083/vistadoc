@@ -1,0 +1,78 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "16VDHCK2376T1ZZ",
+  "buyer_gstin": "30CWWCP4458K1ZK",
+  "invoice_number": "VD-D-2026-0035",
+  "invoice_date": "12 Oct 2026",
+  "place_of_supply": "30-Goa",
+  "line_items": [
+    {
+      "description": "Industrial Valve Assembly #1",
+      "qty": "16",
+      "unit_price": "851.00",
+      "tax_rate": "12",
+      "amount": "13616.00"
+    },
+    {
+      "description": "Freight & Packing Service #2",
+      "qty": "16",
+      "unit_price": "1175.00",
+      "tax_rate": "5",
+      "amount": "18800.00"
+    },
+    {
+      "description": "Steel Flange DN50 #3",
+      "qty": "13",
+      "unit_price": "284.50",
+      "tax_rate": "18",
+      "amount": "3698.50"
+    },
+    {
+      "description": "Steel Flange DN50 #4",
+      "qty": "4",
+      "unit_price": "981.00",
+      "tax_rate": "28",
+      "amount": "3924.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #5",
+      "qty": "8",
+      "unit_price": "572.00",
+      "tax_rate": "18",
+      "amount": "4576.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #6",
+      "qty": "7",
+      "unit_price": "379.50",
+      "tax_rate": "0",
+      "amount": "2656.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #7",
+      "qty": "13",
+      "unit_price": "698.00",
+      "tax_rate": "12",
+      "amount": "9074.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "56345.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "6250.93",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "62595.93",
+  "words_line": null,
+  "has_qr": false,
+  "template": "D",
+  "split": "test",
+  "seed": 35,
+  "degradation": {
+    "kind": "photocopy",
+    "param": 180,
+    "edge": null
+  }
+}

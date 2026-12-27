@@ -1,0 +1,80 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "30CRZCR0639Q1ZM",
+  "buyer_gstin": "30ZKGCI1546R1Z3",
+  "invoice_number": "VD-E-2026-0033",
+  "invoice_date": "29/10/2026",
+  "place_of_supply": "30-Goa",
+  "line_items": [
+    {
+      "description": "Copper Cable 2.5mm (Coil) #1",
+      "qty": "6",
+      "unit_price": "642.50",
+      "tax_rate": "0",
+      "amount": "3855.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #2",
+      "qty": "13",
+      "unit_price": "146.50",
+      "tax_rate": "12",
+      "amount": "1904.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #3",
+      "qty": "2",
+      "unit_price": "1170.00",
+      "tax_rate": "5",
+      "amount": "2340.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #4",
+      "qty": "19",
+      "unit_price": "1194.50",
+      "tax_rate": "18",
+      "amount": "22695.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #5",
+      "qty": "13",
+      "unit_price": "102.00",
+      "tax_rate": "28",
+      "amount": "1326.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #6",
+      "qty": "9",
+      "unit_price": "1013.00",
+      "tax_rate": "5",
+      "amount": "9117.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #7",
+      "qty": "9",
+      "unit_price": "1040.50",
+      "tax_rate": "5",
+      "amount": "9364.50"
+    },
+    {
+      "description": "SS Fastener Kit M8 #8",
+      "qty": "9",
+      "unit_price": "1241.00",
+      "tax_rate": "0",
+      "amount": "11169.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "61771.50",
+  "cgst": "2863.04",
+  "sgst": "2863.04",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "67497.59",
+  "words_line": null,
+  "has_qr": true,
+  "template": "E",
+  "split": "test",
+  "seed": 33
+}

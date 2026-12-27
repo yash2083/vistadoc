@@ -1,0 +1,48 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "06TMPCY5106Q1ZD",
+  "buyer_gstin": "17BOECY4081M1ZZ",
+  "invoice_number": "VD-E-2026-0009",
+  "invoice_date": "26/08/2026",
+  "place_of_supply": "17-Meghalaya",
+  "line_items": [
+    {
+      "description": "Circuit Breaker MCB 32A #1",
+      "qty": "1",
+      "unit_price": "1187.00",
+      "tax_rate": "0",
+      "amount": "1187.00"
+    },
+    {
+      "description": "Steel Flange DN50 #2",
+      "qty": "18",
+      "unit_price": "915.00",
+      "tax_rate": "0",
+      "amount": "16470.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #3",
+      "qty": "12",
+      "unit_price": "1312.00",
+      "tax_rate": "0",
+      "amount": "15744.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "33401.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "0.00",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "43401.00",
+  "words_line": "Rupees Thirty-Three Thousand Four Hundred And One Only",
+  "has_qr": true,
+  "template": "E",
+  "split": "qr_edited",
+  "seed": 9,
+  "qr_grand_total": "33401.00",
+  "tamper_type": "qr_edited",
+  "expected_refuse": true
+}

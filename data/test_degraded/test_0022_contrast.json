@@ -1,0 +1,71 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "30KZGCB0121X1ZY",
+  "buyer_gstin": "35ZHBCH4501P1ZH",
+  "invoice_number": "VD-C-2026-0022",
+  "invoice_date": "22-11-2026",
+  "place_of_supply": "35-Anadaman and Nicobar Islands",
+  "line_items": [
+    {
+      "description": "Pressure Gauge 0-10 bar #1",
+      "qty": "18",
+      "unit_price": "1211.50",
+      "tax_rate": "18",
+      "amount": "21807.00"
+    },
+    {
+      "description": "Steel Flange DN50 #2",
+      "qty": "5",
+      "unit_price": "916.00",
+      "tax_rate": "12",
+      "amount": "4580.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #3",
+      "qty": "6",
+      "unit_price": "1240.50",
+      "tax_rate": "28",
+      "amount": "7443.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #4",
+      "qty": "13",
+      "unit_price": "1065.00",
+      "tax_rate": "12",
+      "amount": "13845.00"
+    },
+    {
+      "description": "Control Relay 24VDC #5",
+      "qty": "17",
+      "unit_price": "1311.50",
+      "tax_rate": "28",
+      "amount": "22295.50"
+    },
+    {
+      "description": "Industrial Valve Assembly #6",
+      "qty": "3",
+      "unit_price": "1490.00",
+      "tax_rate": "0",
+      "amount": "4470.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "74440.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "14463.04",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "88903.54",
+  "words_line": null,
+  "has_qr": true,
+  "template": "C",
+  "split": "test",
+  "seed": 22,
+  "degradation": {
+    "kind": "contrast",
+    "param": 0.7,
+    "edge": null
+  }
+}

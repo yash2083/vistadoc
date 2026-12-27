@@ -1,0 +1,59 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "24VOSCO4109O1ZJ",
+  "buyer_gstin": "24STQCQ8503U1ZU",
+  "invoice_number": "VD-E-2026-0021",
+  "invoice_date": "21/08/2026",
+  "place_of_supply": "24-Gujarat",
+  "line_items": [
+    {
+      "description": "Industrial Valve Assembly #1",
+      "qty": "19",
+      "unit_price": "478.50",
+      "tax_rate": "0",
+      "amount": "9091.50"
+    },
+    {
+      "description": "CNC Bearing Block #2",
+      "qty": "12",
+      "unit_price": "322.00",
+      "tax_rate": "0",
+      "amount": "3864.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #3",
+      "qty": "11",
+      "unit_price": "1142.00",
+      "tax_rate": "5",
+      "amount": "12562.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #4",
+      "qty": "1",
+      "unit_price": "919.00",
+      "tax_rate": "0",
+      "amount": "919.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #5",
+      "qty": "13",
+      "unit_price": "265.00",
+      "tax_rate": "5",
+      "amount": "3445.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "29881.50",
+  "cgst": "400.17",
+  "sgst": "400.17",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "30681.85",
+  "words_line": "Rupees Thirty Thousand Six Hundred And Eighty-One And Eighty-Five Paise Only",
+  "has_qr": false,
+  "template": "E",
+  "split": "hard",
+  "seed": 21
+}

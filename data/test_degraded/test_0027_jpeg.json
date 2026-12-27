@@ -1,0 +1,78 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "15LUQCY7916B1ZM",
+  "buyer_gstin": "27OYCCN2351H1ZW",
+  "invoice_number": "VD-E-2026-0027",
+  "invoice_date": "16/09/2026",
+  "place_of_supply": "27-Maharashtra",
+  "line_items": [
+    {
+      "description": "CNC Bearing Block #1",
+      "qty": "1",
+      "unit_price": "773.50",
+      "tax_rate": "12",
+      "amount": "773.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #2",
+      "qty": "8",
+      "unit_price": "336.00",
+      "tax_rate": "5",
+      "amount": "2688.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #3",
+      "qty": "18",
+      "unit_price": "974.50",
+      "tax_rate": "0",
+      "amount": "17541.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #4",
+      "qty": "13",
+      "unit_price": "1401.50",
+      "tax_rate": "28",
+      "amount": "18219.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #5",
+      "qty": "9",
+      "unit_price": "509.00",
+      "tax_rate": "18",
+      "amount": "4581.00"
+    },
+    {
+      "description": "CNC Bearing Block #6",
+      "qty": "3",
+      "unit_price": "1015.50",
+      "tax_rate": "12",
+      "amount": "3046.50"
+    },
+    {
+      "description": "CNC Bearing Block #7",
+      "qty": "12",
+      "unit_price": "973.50",
+      "tax_rate": "12",
+      "amount": "11682.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "58531.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "7920.68",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "66452.18",
+  "words_line": "Rupees Sixty-Six Thousand Four Hundred And Fifty-Two And Eighteen Paise Only",
+  "has_qr": false,
+  "template": "E",
+  "split": "test",
+  "seed": 27,
+  "degradation": {
+    "kind": "jpeg",
+    "param": 15,
+    "edge": null
+  }
+}

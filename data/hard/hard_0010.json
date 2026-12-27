@@ -1,0 +1,101 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "23PBVCA6932X1Z0",
+  "buyer_gstin": "11QKRCN4990L1ZU",
+  "invoice_number": "VD-C-2026-0010",
+  "invoice_date": "30-08-2026",
+  "place_of_supply": "11-Sikkim",
+  "line_items": [
+    {
+      "description": "Steel Flange DN50 #1",
+      "qty": "20",
+      "unit_price": "241.50",
+      "tax_rate": "12",
+      "amount": "4830.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #2",
+      "qty": "2",
+      "unit_price": "798.50",
+      "tax_rate": "12",
+      "amount": "1597.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #3",
+      "qty": "19",
+      "unit_price": "600.50",
+      "tax_rate": "0",
+      "amount": "11409.50"
+    },
+    {
+      "description": "Annual Support Retainer #4",
+      "qty": "3",
+      "unit_price": "1304.50",
+      "tax_rate": "28",
+      "amount": "3913.50"
+    },
+    {
+      "description": "Industrial Valve Assembly #5",
+      "qty": "8",
+      "unit_price": "723.00",
+      "tax_rate": "5",
+      "amount": "5784.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #6",
+      "qty": "1",
+      "unit_price": "1388.00",
+      "tax_rate": "0",
+      "amount": "1388.00"
+    },
+    {
+      "description": "CNC Bearing Block #7",
+      "qty": "19",
+      "unit_price": "629.00",
+      "tax_rate": "5",
+      "amount": "11951.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #8",
+      "qty": "10",
+      "unit_price": "1131.00",
+      "tax_rate": "18",
+      "amount": "11310.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #9",
+      "qty": "15",
+      "unit_price": "981.50",
+      "tax_rate": "28",
+      "amount": "14722.50"
+    },
+    {
+      "description": "Steel Flange DN50 #10",
+      "qty": "4",
+      "unit_price": "1289.00",
+      "tax_rate": "12",
+      "amount": "5156.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #11",
+      "qty": "6",
+      "unit_price": "246.50",
+      "tax_rate": "28",
+      "amount": "1479.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "73540.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "9944.71",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "83485.21",
+  "words_line": "Rupees Eighty-Three Thousand Four Hundred And Eighty-Five And Twenty-One Paise Only",
+  "has_qr": true,
+  "template": "C",
+  "split": "hard",
+  "seed": 10
+}

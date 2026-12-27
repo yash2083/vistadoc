@@ -1,0 +1,101 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "13GEFCZ3473P1ZD",
+  "buyer_gstin": "03FZSCY7291Q1ZM",
+  "invoice_number": "VD-E-2026-0012",
+  "invoice_date": "11/11/2026",
+  "place_of_supply": "03-Punjab",
+  "line_items": [
+    {
+      "description": "Ethernet Cat6 Patch 5m #1",
+      "qty": "12",
+      "unit_price": "407.50",
+      "tax_rate": "12",
+      "amount": "4890.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #2",
+      "qty": "9",
+      "unit_price": "1497.00",
+      "tax_rate": "5",
+      "amount": "13473.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #3",
+      "qty": "14",
+      "unit_price": "765.50",
+      "tax_rate": "18",
+      "amount": "10717.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #4",
+      "qty": "8",
+      "unit_price": "51.00",
+      "tax_rate": "0",
+      "amount": "408.00"
+    },
+    {
+      "description": "Control Relay 24VDC #5",
+      "qty": "9",
+      "unit_price": "820.00",
+      "tax_rate": "5",
+      "amount": "7380.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #6",
+      "qty": "13",
+      "unit_price": "771.50",
+      "tax_rate": "12",
+      "amount": "10029.50"
+    },
+    {
+      "description": "LED High-Bay Luminaire #7",
+      "qty": "19",
+      "unit_price": "420.00",
+      "tax_rate": "28",
+      "amount": "7980.00"
+    },
+    {
+      "description": "Freight & Packing Service #8",
+      "qty": "15",
+      "unit_price": "458.00",
+      "tax_rate": "5",
+      "amount": "6870.00"
+    },
+    {
+      "description": "Freight & Packing Service #9",
+      "qty": "5",
+      "unit_price": "552.00",
+      "tax_rate": "12",
+      "amount": "2760.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #10",
+      "qty": "17",
+      "unit_price": "1241.00",
+      "tax_rate": "28",
+      "amount": "21097.00"
+    },
+    {
+      "description": "Annual Support Retainer #11",
+      "qty": "16",
+      "unit_price": "1439.00",
+      "tax_rate": "5",
+      "amount": "23024.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "108628.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "14729.51",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "123358.01",
+  "words_line": "Rupees One Lakh Twenty-Three Thousand Three Hundred And Fifty-Eight And One Paise Only",
+  "has_qr": false,
+  "template": "E",
+  "split": "hard",
+  "seed": 12
+}

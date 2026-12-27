@@ -1,0 +1,108 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "03HTQCA0477D1ZN",
+  "buyer_gstin": null,
+  "invoice_number": "VD-E-2026-0027",
+  "invoice_date": "17/08/2026",
+  "place_of_supply": "25-Daman and Diu",
+  "line_items": [
+    {
+      "description": "PVC Conduit Pipe 25mm #1",
+      "qty": "10",
+      "unit_price": "316.50",
+      "tax_rate": "18",
+      "amount": "3165.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #2",
+      "qty": "5",
+      "unit_price": "557.00",
+      "tax_rate": "0",
+      "amount": "2785.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #3",
+      "qty": "2",
+      "unit_price": "195.50",
+      "tax_rate": "28",
+      "amount": "391.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #4",
+      "qty": "14",
+      "unit_price": "958.00",
+      "tax_rate": "12",
+      "amount": "13412.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #5",
+      "qty": "10",
+      "unit_price": "695.50",
+      "tax_rate": "5",
+      "amount": "6955.00"
+    },
+    {
+      "description": "Control Relay 24VDC #6",
+      "qty": "19",
+      "unit_price": "1433.50",
+      "tax_rate": "18",
+      "amount": "27236.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #7",
+      "qty": "2",
+      "unit_price": "383.00",
+      "tax_rate": "5",
+      "amount": "766.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #8",
+      "qty": "2",
+      "unit_price": "412.50",
+      "tax_rate": "28",
+      "amount": "825.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #9",
+      "qty": "5",
+      "unit_price": "1256.00",
+      "tax_rate": "0",
+      "amount": "6280.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #10",
+      "qty": "18",
+      "unit_price": "374.50",
+      "tax_rate": "12",
+      "amount": "6741.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #11",
+      "qty": "13",
+      "unit_price": "509.00",
+      "tax_rate": "28",
+      "amount": "6617.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #12",
+      "qty": "9",
+      "unit_price": "957.00",
+      "tax_rate": "0",
+      "amount": "8613.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "83786.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "10469.92",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "94256.42",
+  "words_line": "Rupees Ninety-Four Thousand Two Hundred And Fifty-Six And Forty-Two Paise Only",
+  "has_qr": true,
+  "template": "E",
+  "split": "hard",
+  "seed": 27
+}

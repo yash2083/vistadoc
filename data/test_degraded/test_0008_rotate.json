@@ -1,0 +1,57 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "34TCICM2195W1ZV",
+  "buyer_gstin": "33BDJCV8696B1ZS",
+  "invoice_number": "VD-D-2026-0008",
+  "invoice_date": "05 Oct 2026",
+  "place_of_supply": "33-Tamil Nadu",
+  "line_items": [
+    {
+      "description": "CNC Bearing Block #1",
+      "qty": "4",
+      "unit_price": "1263.50",
+      "tax_rate": "28",
+      "amount": "5054.00"
+    },
+    {
+      "description": "CNC Bearing Block #2",
+      "qty": "1",
+      "unit_price": "731.50",
+      "tax_rate": "28",
+      "amount": "731.50"
+    },
+    {
+      "description": "CNC Bearing Block #3",
+      "qty": "5",
+      "unit_price": "1231.00",
+      "tax_rate": "18",
+      "amount": "6155.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #4",
+      "qty": "5",
+      "unit_price": "274.50",
+      "tax_rate": "0",
+      "amount": "1372.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "13313.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2727.84",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "16040.84",
+  "words_line": null,
+  "has_qr": false,
+  "template": "D",
+  "split": "test",
+  "seed": 8,
+  "degradation": {
+    "kind": "rotate",
+    "param": 3,
+    "edge": null
+  }
+}

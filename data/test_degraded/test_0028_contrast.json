@@ -1,0 +1,92 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "21CQCCA0819L1Z3",
+  "buyer_gstin": "21LHLCY0292F1ZQ",
+  "invoice_number": "VD-C-2026-0028",
+  "invoice_date": "12-11-2026",
+  "place_of_supply": "21-Orissa",
+  "line_items": [
+    {
+      "description": "Freight & Packing Service #1",
+      "qty": "20",
+      "unit_price": "512.00",
+      "tax_rate": "12",
+      "amount": "10240.00"
+    },
+    {
+      "description": "Annual Support Retainer #2",
+      "qty": "7",
+      "unit_price": "828.00",
+      "tax_rate": "28",
+      "amount": "5796.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #3",
+      "qty": "4",
+      "unit_price": "697.00",
+      "tax_rate": "12",
+      "amount": "2788.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #4",
+      "qty": "19",
+      "unit_price": "62.00",
+      "tax_rate": "12",
+      "amount": "1178.00"
+    },
+    {
+      "description": "Steel Flange DN50 #5",
+      "qty": "18",
+      "unit_price": "917.50",
+      "tax_rate": "5",
+      "amount": "16515.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #6",
+      "qty": "11",
+      "unit_price": "87.50",
+      "tax_rate": "12",
+      "amount": "962.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #7",
+      "qty": "10",
+      "unit_price": "1002.00",
+      "tax_rate": "5",
+      "amount": "10020.00"
+    },
+    {
+      "description": "Control Relay 24VDC #8",
+      "qty": "11",
+      "unit_price": "850.00",
+      "tax_rate": "28",
+      "amount": "9350.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #9",
+      "qty": "10",
+      "unit_price": "1194.50",
+      "tax_rate": "28",
+      "amount": "11945.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "68794.50",
+  "cgst": "5366.22",
+  "sgst": "5366.22",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "79526.95",
+  "words_line": "Rupees Seventy-Nine Thousand Five Hundred And Twenty-Six And Ninety-Five Paise Only",
+  "has_qr": false,
+  "template": "C",
+  "split": "test",
+  "seed": 28,
+  "degradation": {
+    "kind": "contrast",
+    "param": 0.7,
+    "edge": null
+  }
+}

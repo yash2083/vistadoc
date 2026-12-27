@@ -1,0 +1,108 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "14EHJCZ5538N1Z5",
+  "buyer_gstin": "14ZXICY8514B1ZG",
+  "invoice_number": "VD-C-2026-0019",
+  "invoice_date": "27-11-2026",
+  "place_of_supply": "14-Manipur",
+  "line_items": [
+    {
+      "description": "Freight & Packing Service #1",
+      "qty": "2",
+      "unit_price": "693.00",
+      "tax_rate": "5",
+      "amount": "1386.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #2",
+      "qty": "14",
+      "unit_price": "183.50",
+      "tax_rate": "5",
+      "amount": "2569.00"
+    },
+    {
+      "description": "Freight & Packing Service #3",
+      "qty": "2",
+      "unit_price": "659.00",
+      "tax_rate": "28",
+      "amount": "1318.00"
+    },
+    {
+      "description": "Steel Flange DN50 #4",
+      "qty": "3",
+      "unit_price": "711.00",
+      "tax_rate": "28",
+      "amount": "2133.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #5",
+      "qty": "13",
+      "unit_price": "140.00",
+      "tax_rate": "12",
+      "amount": "1820.00"
+    },
+    {
+      "description": "Freight & Packing Service #6",
+      "qty": "5",
+      "unit_price": "316.00",
+      "tax_rate": "12",
+      "amount": "1580.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #7",
+      "qty": "17",
+      "unit_price": "1288.50",
+      "tax_rate": "0",
+      "amount": "21904.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #8",
+      "qty": "7",
+      "unit_price": "1276.50",
+      "tax_rate": "0",
+      "amount": "8935.50"
+    },
+    {
+      "description": "LED High-Bay Luminaire #9",
+      "qty": "1",
+      "unit_price": "400.50",
+      "tax_rate": "12",
+      "amount": "400.50"
+    },
+    {
+      "description": "CNC Bearing Block #10",
+      "qty": "18",
+      "unit_price": "258.00",
+      "tax_rate": "12",
+      "amount": "4644.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #11",
+      "qty": "1",
+      "unit_price": "1355.50",
+      "tax_rate": "0",
+      "amount": "1355.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #12",
+      "qty": "5",
+      "unit_price": "577.00",
+      "tax_rate": "18",
+      "amount": "2885.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "50931.00",
+  "cgst": "1348.33",
+  "sgst": "1348.33",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "53627.67",
+  "words_line": "Rupees Fifty-Three Thousand Six Hundred And Twenty-Seven And Sixty-Seven Paise Only",
+  "has_qr": true,
+  "template": "C",
+  "split": "hard",
+  "seed": 19
+}

@@ -1,0 +1,41 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "22XUPCM9248K1Z4",
+  "buyer_gstin": "19UZSCL2975P1ZC",
+  "invoice_number": "VD-C-2026-0010",
+  "invoice_date": "18-11-2026",
+  "place_of_supply": "19-West Bengal",
+  "line_items": [
+    {
+      "description": "Circuit Breaker MCB 32A #1",
+      "qty": "16",
+      "unit_price": "958.00",
+      "tax_rate": "28",
+      "amount": "15328.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #2",
+      "qty": "1",
+      "unit_price": "1408.50",
+      "tax_rate": "5",
+      "amount": "1408.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "16736.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "4362.27",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "31098.77",
+  "words_line": null,
+  "has_qr": true,
+  "template": "C",
+  "split": "qr_edited",
+  "seed": 10,
+  "qr_grand_total": "21098.77",
+  "tamper_type": "qr_edited",
+  "expected_refuse": true
+}

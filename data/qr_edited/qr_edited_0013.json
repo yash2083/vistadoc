@@ -1,0 +1,104 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "07WYBCE3352E1Z3",
+  "buyer_gstin": "27KFHCH0244B1ZK",
+  "invoice_number": "VD-C-2026-0013",
+  "invoice_date": "05-10-2026",
+  "place_of_supply": "27-Maharashtra",
+  "line_items": [
+    {
+      "description": "Control Relay 24VDC #1",
+      "qty": "16",
+      "unit_price": "372.00",
+      "tax_rate": "28",
+      "amount": "5952.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #2",
+      "qty": "17",
+      "unit_price": "1483.50",
+      "tax_rate": "12",
+      "amount": "25219.50"
+    },
+    {
+      "description": "LED High-Bay Luminaire #3",
+      "qty": "20",
+      "unit_price": "1202.00",
+      "tax_rate": "0",
+      "amount": "24040.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #4",
+      "qty": "7",
+      "unit_price": "521.50",
+      "tax_rate": "12",
+      "amount": "3650.50"
+    },
+    {
+      "description": "Freight & Packing Service #5",
+      "qty": "6",
+      "unit_price": "701.00",
+      "tax_rate": "0",
+      "amount": "4206.00"
+    },
+    {
+      "description": "Steel Flange DN50 #6",
+      "qty": "19",
+      "unit_price": "535.00",
+      "tax_rate": "18",
+      "amount": "10165.00"
+    },
+    {
+      "description": "Annual Support Retainer #7",
+      "qty": "5",
+      "unit_price": "295.00",
+      "tax_rate": "28",
+      "amount": "1475.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #8",
+      "qty": "2",
+      "unit_price": "397.50",
+      "tax_rate": "5",
+      "amount": "795.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #9",
+      "qty": "9",
+      "unit_price": "1375.50",
+      "tax_rate": "18",
+      "amount": "12379.50"
+    },
+    {
+      "description": "Steel Flange DN50 #10",
+      "qty": "15",
+      "unit_price": "1332.50",
+      "tax_rate": "12",
+      "amount": "19987.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #11",
+      "qty": "15",
+      "unit_price": "504.00",
+      "tax_rate": "0",
+      "amount": "7560.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "115430.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "12040.22",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "227470.22",
+  "words_line": "Rupees One Lakh Twenty-Seven Thousand Four Hundred And Seventy And Twenty-Two Paise Only",
+  "has_qr": true,
+  "template": "C",
+  "split": "qr_edited",
+  "seed": 13,
+  "qr_grand_total": "127470.22",
+  "tamper_type": "qr_edited",
+  "expected_refuse": true
+}

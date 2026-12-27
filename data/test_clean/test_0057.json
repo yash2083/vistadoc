@@ -1,0 +1,101 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "03MVECC0591G1ZJ",
+  "buyer_gstin": "29KLBCS2922Z1ZG",
+  "invoice_number": "VD-E-2026-0057",
+  "invoice_date": "25/10/2026",
+  "place_of_supply": "29-Karnataka",
+  "line_items": [
+    {
+      "description": "Annual Support Retainer #1",
+      "qty": "11",
+      "unit_price": "1294.50",
+      "tax_rate": "5",
+      "amount": "14239.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #2",
+      "qty": "6",
+      "unit_price": "646.50",
+      "tax_rate": "0",
+      "amount": "3879.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #3",
+      "qty": "5",
+      "unit_price": "174.50",
+      "tax_rate": "0",
+      "amount": "872.50"
+    },
+    {
+      "description": "LED High-Bay Luminaire #4",
+      "qty": "13",
+      "unit_price": "515.00",
+      "tax_rate": "18",
+      "amount": "6695.00"
+    },
+    {
+      "description": "Annual Support Retainer #5",
+      "qty": "9",
+      "unit_price": "811.50",
+      "tax_rate": "28",
+      "amount": "7303.50"
+    },
+    {
+      "description": "CNC Bearing Block #6",
+      "qty": "5",
+      "unit_price": "1358.50",
+      "tax_rate": "12",
+      "amount": "6792.50"
+    },
+    {
+      "description": "Freight & Packing Service #7",
+      "qty": "14",
+      "unit_price": "786.00",
+      "tax_rate": "0",
+      "amount": "11004.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #8",
+      "qty": "18",
+      "unit_price": "514.50",
+      "tax_rate": "5",
+      "amount": "9261.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #9",
+      "qty": "4",
+      "unit_price": "872.50",
+      "tax_rate": "18",
+      "amount": "3490.00"
+    },
+    {
+      "description": "CNC Bearing Block #10",
+      "qty": "2",
+      "unit_price": "246.50",
+      "tax_rate": "12",
+      "amount": "493.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #11",
+      "qty": "16",
+      "unit_price": "135.00",
+      "tax_rate": "0",
+      "amount": "2160.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "66190.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "5927.57",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "72117.57",
+  "words_line": "Rupees Seventy-Two Thousand One Hundred And Seventeen And Fifty-Seven Paise Only",
+  "has_qr": true,
+  "template": "E",
+  "split": "test",
+  "seed": 57
+}

@@ -1,0 +1,66 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "10MYLCI2780N1ZN",
+  "buyer_gstin": "10OBQCO0479P1ZH",
+  "invoice_number": "VD-D-2026-0029",
+  "invoice_date": "12 Oct 2026",
+  "place_of_supply": "10-Bihar",
+  "line_items": [
+    {
+      "description": "LED High-Bay Luminaire #1",
+      "qty": "12",
+      "unit_price": "809.50",
+      "tax_rate": "5",
+      "amount": "9714.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #2",
+      "qty": "18",
+      "unit_price": "1336.50",
+      "tax_rate": "5",
+      "amount": "24057.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #3",
+      "qty": "15",
+      "unit_price": "472.00",
+      "tax_rate": "28",
+      "amount": "7080.00"
+    },
+    {
+      "description": "CNC Bearing Block #4",
+      "qty": "6",
+      "unit_price": "1379.50",
+      "tax_rate": "12",
+      "amount": "8277.00"
+    },
+    {
+      "description": "Control Relay 24VDC #5",
+      "qty": "16",
+      "unit_price": "1138.50",
+      "tax_rate": "12",
+      "amount": "18216.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #6",
+      "qty": "2",
+      "unit_price": "252.00",
+      "tax_rate": "18",
+      "amount": "504.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "67848.00",
+  "cgst": "3470.41",
+  "sgst": "3470.41",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "74788.83",
+  "words_line": "Rupees Seventy-Four Thousand Seven Hundred And Eighty-Eight And Eighty-Three Paise Only",
+  "has_qr": true,
+  "template": "D",
+  "split": "hard",
+  "seed": 29
+}

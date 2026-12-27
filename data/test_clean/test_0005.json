@@ -1,0 +1,31 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "35XHQCC3542E1ZP",
+  "buyer_gstin": "35VDECK1990L1ZG",
+  "invoice_number": "VD-D-2026-0005",
+  "invoice_date": "16 Oct 2026",
+  "place_of_supply": "35-Anadaman and Nicobar Islands",
+  "line_items": [
+    {
+      "description": "Pressure Gauge 0-10 bar #1",
+      "qty": "5",
+      "unit_price": "640.00",
+      "tax_rate": "12",
+      "amount": "3200.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "3200.00",
+  "cgst": "192.00",
+  "sgst": "192.00",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "3584.00",
+  "words_line": null,
+  "has_qr": false,
+  "template": "D",
+  "split": "test",
+  "seed": 5
+}

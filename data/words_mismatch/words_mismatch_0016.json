@@ -1,0 +1,83 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "13APDCH0945U1ZB",
+  "buyer_gstin": "13LJNCD0114S1ZP",
+  "invoice_number": "VD-C-2026-0016",
+  "invoice_date": "22-10-2026",
+  "place_of_supply": "13-Nagaland",
+  "line_items": [
+    {
+      "description": "Control Relay 24VDC #1",
+      "qty": "3",
+      "unit_price": "1098.00",
+      "tax_rate": "18",
+      "amount": "3294.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #2",
+      "qty": "17",
+      "unit_price": "790.00",
+      "tax_rate": "28",
+      "amount": "13430.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #3",
+      "qty": "18",
+      "unit_price": "825.00",
+      "tax_rate": "5",
+      "amount": "14850.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #4",
+      "qty": "14",
+      "unit_price": "1123.00",
+      "tax_rate": "18",
+      "amount": "15722.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #5",
+      "qty": "7",
+      "unit_price": "318.00",
+      "tax_rate": "28",
+      "amount": "2226.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #6",
+      "qty": "20",
+      "unit_price": "634.00",
+      "tax_rate": "28",
+      "amount": "12680.00"
+    },
+    {
+      "description": "CNC Bearing Block #7",
+      "qty": "5",
+      "unit_price": "1231.50",
+      "tax_rate": "28",
+      "amount": "6157.50"
+    },
+    {
+      "description": "SS Fastener Kit M8 #8",
+      "qty": "5",
+      "unit_price": "818.00",
+      "tax_rate": "12",
+      "amount": "4090.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "72449.50",
+  "cgst": "7157.18",
+  "sgst": "7157.18",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "96763.86",
+  "words_line": "Rupees Eighty-Six Thousand Seven Hundred And Sixty-Three And Eighty-Six Paise Only",
+  "has_qr": false,
+  "template": "C",
+  "split": "words_mismatch",
+  "seed": 16,
+  "original_grand_total": "86763.86",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

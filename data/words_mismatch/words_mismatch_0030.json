@@ -1,0 +1,55 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "26QYACW6070O1Z2",
+  "buyer_gstin": "05GGMCR1489F1ZO",
+  "invoice_number": "VD-E-2026-0030",
+  "invoice_date": "18/10/2026",
+  "place_of_supply": "05-Uttarakhand",
+  "line_items": [
+    {
+      "description": "SS Fastener Kit M8 #1",
+      "qty": "10",
+      "unit_price": "851.50",
+      "tax_rate": "0",
+      "amount": "8515.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #2",
+      "qty": "1",
+      "unit_price": "400.00",
+      "tax_rate": "18",
+      "amount": "400.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #3",
+      "qty": "3",
+      "unit_price": "695.50",
+      "tax_rate": "12",
+      "amount": "2086.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #4",
+      "qty": "7",
+      "unit_price": "1057.00",
+      "tax_rate": "28",
+      "amount": "7399.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "18400.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2394.10",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "30794.60",
+  "words_line": "Rupees Twenty Thousand Seven Hundred And Ninety-Four And Sixty Paise Only",
+  "has_qr": false,
+  "template": "E",
+  "split": "words_mismatch",
+  "seed": 30,
+  "original_grand_total": "20794.60",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

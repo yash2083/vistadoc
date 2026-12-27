@@ -1,0 +1,55 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "12GCACU4783T1ZE",
+  "buyer_gstin": "12HZLCB2222W1ZQ",
+  "invoice_number": "VD-D-2026-0011",
+  "invoice_date": "28 Sep 2026",
+  "place_of_supply": "12-Arunachal Pradesh",
+  "line_items": [
+    {
+      "description": "Pressure Gauge 0-10 bar #1",
+      "qty": "16",
+      "unit_price": "448.50",
+      "tax_rate": "18",
+      "amount": "7176.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #2",
+      "qty": "10",
+      "unit_price": "262.00",
+      "tax_rate": "12",
+      "amount": "2620.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #3",
+      "qty": "11",
+      "unit_price": "1045.00",
+      "tax_rate": "28",
+      "amount": "11495.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #4",
+      "qty": "3",
+      "unit_price": "916.50",
+      "tax_rate": "28",
+      "amount": "2749.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "24040.50",
+  "cgst": "2797.27",
+  "sgst": "2797.27",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "39635.04",
+  "words_line": "Rupees Twenty-Nine Thousand Six Hundred And Thirty-Five And Four Paise Only",
+  "has_qr": false,
+  "template": "D",
+  "split": "words_mismatch",
+  "seed": 11,
+  "original_grand_total": "29635.04",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

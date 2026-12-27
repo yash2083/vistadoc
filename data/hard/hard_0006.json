@@ -1,0 +1,38 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "02ITTCS5046N1ZJ",
+  "buyer_gstin": "02TNZCZ3046G1ZQ",
+  "invoice_number": "VD-E-2026-0006",
+  "invoice_date": "04/11/2026",
+  "place_of_supply": "02-Himachal Pradesh",
+  "line_items": [
+    {
+      "description": "Annual Support Retainer #1",
+      "qty": "11",
+      "unit_price": "340.50",
+      "tax_rate": "0",
+      "amount": "3745.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #2",
+      "qty": "19",
+      "unit_price": "348.00",
+      "tax_rate": "28",
+      "amount": "6612.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "10357.50",
+  "cgst": "925.68",
+  "sgst": "925.68",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "12208.86",
+  "words_line": "Rupees Twelve Thousand Two Hundred And Eight And Eighty-Six Paise Only",
+  "has_qr": true,
+  "template": "E",
+  "split": "hard",
+  "seed": 6
+}

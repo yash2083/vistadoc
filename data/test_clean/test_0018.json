@@ -1,0 +1,87 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "16YPKCY2526W1ZS",
+  "buyer_gstin": "16KOSCT3895K1ZB",
+  "invoice_number": "VD-E-2026-0018",
+  "invoice_date": "29/09/2026",
+  "place_of_supply": "16-Tripura",
+  "line_items": [
+    {
+      "description": "Annual Support Retainer #1",
+      "qty": "15",
+      "unit_price": "281.50",
+      "tax_rate": "12",
+      "amount": "4222.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #2",
+      "qty": "3",
+      "unit_price": "546.00",
+      "tax_rate": "12",
+      "amount": "1638.00"
+    },
+    {
+      "description": "Annual Support Retainer #3",
+      "qty": "6",
+      "unit_price": "154.00",
+      "tax_rate": "28",
+      "amount": "924.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #4",
+      "qty": "15",
+      "unit_price": "419.50",
+      "tax_rate": "12",
+      "amount": "6292.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #5",
+      "qty": "3",
+      "unit_price": "71.50",
+      "tax_rate": "0",
+      "amount": "214.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #6",
+      "qty": "3",
+      "unit_price": "199.50",
+      "tax_rate": "5",
+      "amount": "598.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #7",
+      "qty": "20",
+      "unit_price": "861.00",
+      "tax_rate": "12",
+      "amount": "17220.00"
+    },
+    {
+      "description": "CNC Bearing Block #8",
+      "qty": "2",
+      "unit_price": "1333.50",
+      "tax_rate": "0",
+      "amount": "2667.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #9",
+      "qty": "5",
+      "unit_price": "1381.00",
+      "tax_rate": "28",
+      "amount": "6905.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "40682.00",
+  "cgst": "2873.40",
+  "sgst": "2873.40",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "46428.81",
+  "words_line": "Rupees Forty-Six Thousand Four Hundred And Twenty-Eight And Eighty-One Paise Only",
+  "has_qr": true,
+  "template": "E",
+  "split": "test",
+  "seed": 18
+}

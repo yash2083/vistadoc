@@ -1,0 +1,45 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "13ZVJCT4358K1Z5",
+  "buyer_gstin": "14TOQCW4619G1ZQ",
+  "invoice_number": "VD-E-2026-0051",
+  "invoice_date": "23/09/2026",
+  "place_of_supply": "14-Manipur",
+  "line_items": [
+    {
+      "description": "Pressure Gauge 0-10 bar #1",
+      "qty": "15",
+      "unit_price": "198.00",
+      "tax_rate": "18",
+      "amount": "2970.00"
+    },
+    {
+      "description": "Control Relay 24VDC #2",
+      "qty": "2",
+      "unit_price": "77.50",
+      "tax_rate": "12",
+      "amount": "155.00"
+    },
+    {
+      "description": "CNC Bearing Block #3",
+      "qty": "3",
+      "unit_price": "755.50",
+      "tax_rate": "0",
+      "amount": "2266.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "5391.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "553.20",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "5944.70",
+  "words_line": null,
+  "has_qr": false,
+  "template": "E",
+  "split": "test",
+  "seed": 51
+}

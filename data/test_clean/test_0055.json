@@ -1,0 +1,52 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "21ABXCD9087D1Z7",
+  "buyer_gstin": "21WYDCT5032A1Z7",
+  "invoice_number": "VD-C-2026-0055",
+  "invoice_date": "12-09-2026",
+  "place_of_supply": "21-Orissa",
+  "line_items": [
+    {
+      "description": "Industrial Valve Assembly #1",
+      "qty": "8",
+      "unit_price": "942.50",
+      "tax_rate": "0",
+      "amount": "7540.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #2",
+      "qty": "5",
+      "unit_price": "1395.00",
+      "tax_rate": "28",
+      "amount": "6975.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #3",
+      "qty": "6",
+      "unit_price": "903.50",
+      "tax_rate": "28",
+      "amount": "5421.00"
+    },
+    {
+      "description": "CNC Bearing Block #4",
+      "qty": "3",
+      "unit_price": "731.00",
+      "tax_rate": "28",
+      "amount": "2193.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "22129.00",
+  "cgst": "2042.46",
+  "sgst": "2042.46",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "26213.92",
+  "words_line": "Rupees Twenty-Six Thousand Two Hundred And Thirteen And Ninety-Two Paise Only",
+  "has_qr": false,
+  "template": "C",
+  "split": "test",
+  "seed": 55
+}

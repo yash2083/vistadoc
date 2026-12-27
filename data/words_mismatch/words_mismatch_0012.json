@@ -1,0 +1,97 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "13RMVCA2037A1ZZ",
+  "buyer_gstin": "13GRGCV2836T1ZK",
+  "invoice_number": "VD-E-2026-0012",
+  "invoice_date": "03/11/2026",
+  "place_of_supply": "13-Nagaland",
+  "line_items": [
+    {
+      "description": "Circuit Breaker MCB 32A #1",
+      "qty": "3",
+      "unit_price": "1371.00",
+      "tax_rate": "12",
+      "amount": "4113.00"
+    },
+    {
+      "description": "Annual Support Retainer #2",
+      "qty": "6",
+      "unit_price": "1067.00",
+      "tax_rate": "5",
+      "amount": "6402.00"
+    },
+    {
+      "description": "Freight & Packing Service #3",
+      "qty": "15",
+      "unit_price": "877.00",
+      "tax_rate": "28",
+      "amount": "13155.00"
+    },
+    {
+      "description": "Control Relay 24VDC #4",
+      "qty": "12",
+      "unit_price": "1268.00",
+      "tax_rate": "28",
+      "amount": "15216.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #5",
+      "qty": "20",
+      "unit_price": "241.50",
+      "tax_rate": "28",
+      "amount": "4830.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #6",
+      "qty": "8",
+      "unit_price": "1449.50",
+      "tax_rate": "12",
+      "amount": "11596.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #7",
+      "qty": "11",
+      "unit_price": "980.00",
+      "tax_rate": "12",
+      "amount": "10780.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #8",
+      "qty": "4",
+      "unit_price": "965.50",
+      "tax_rate": "0",
+      "amount": "3862.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #9",
+      "qty": "15",
+      "unit_price": "980.50",
+      "tax_rate": "28",
+      "amount": "14707.50"
+    },
+    {
+      "description": "CNC Bearing Block #10",
+      "qty": "9",
+      "unit_price": "1432.50",
+      "tax_rate": "12",
+      "amount": "12892.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "97554.00",
+  "cgst": "9230.13",
+  "sgst": "9230.13",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "216014.26",
+  "words_line": "Rupees One Lakh Sixteen Thousand And Fourteen And Twenty-Six Paise Only",
+  "has_qr": false,
+  "template": "E",
+  "split": "words_mismatch",
+  "seed": 12,
+  "original_grand_total": "116014.26",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

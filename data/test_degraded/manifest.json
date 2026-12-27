@@ -1,0 +1,366 @@
+{
+  "source": "data/test_clean",
+  "seed": 202,
+  "files": {
+    "test_0001_blur": {
+      "kind": "blur",
+      "param": 0.8,
+      "edge": null,
+      "image_sha256": "0103525d576d2babc3358f95544df638435721b6e6379934bd6e86816f54eaf9"
+    },
+    "test_0002_rotate": {
+      "kind": "rotate",
+      "param": 3,
+      "edge": null,
+      "image_sha256": "c122a112eb872d3cb2bff1209c91d56d865108483281cde0ca88c7ead579e1d0"
+    },
+    "test_0003_jpeg": {
+      "kind": "jpeg",
+      "param": 15,
+      "edge": null,
+      "image_sha256": "17d8165b9fcd9bcefa2281c4a2d3bb3fd224fea6eb2b2495f02ee7ba151fa4de"
+    },
+    "test_0004_contrast": {
+      "kind": "contrast",
+      "param": 0.7,
+      "edge": null,
+      "image_sha256": "3ae3ec75ee23ed26bdf600f904cedfb7a92d957abc3bcb80a316175f6ad9ace2"
+    },
+    "test_0005_photocopy": {
+      "kind": "photocopy",
+      "param": 180,
+      "edge": null,
+      "image_sha256": "989a95a94c51b49ea7d928873a4e2ba849b3d00261c76d5176f952d00a332613"
+    },
+    "test_0006_crop": {
+      "kind": "crop",
+      "param": 0.1,
+      "edge": "right",
+      "image_sha256": "217084c1e7d4075fba8cd1ee555bd736ee0be58394f54f2cfe4eb846b2b5190c"
+    },
+    "test_0007_blur": {
+      "kind": "blur",
+      "param": 0.8,
+      "edge": null,
+      "image_sha256": "3cae9a720e31406e07e32ba7289b2f7f1bdf1a0f3f194ddc109240857eae47d1"
+    },
+    "test_0008_rotate": {
+      "kind": "rotate",
+      "param": 3,
+      "edge": null,
+      "image_sha256": "67333b1b1c7435a9a95106b27a3784a443d4598e8a06380f65be3386441d8de7"
+    },
+    "test_0009_jpeg": {
+      "kind": "jpeg",
+      "param": 15,
+      "edge": null,
+      "image_sha256": "ce0d4ab25b846a21461806e19d29b53ce008e26a066cfe5ca561669ed58f4fec"
+    },
+    "test_0010_contrast": {
+      "kind": "contrast",
+      "param": 0.7,
+      "edge": null,
+      "image_sha256": "7f2675ba18d4eac5f29a7c0541e657817444cb5e071abff826e6d26f8a787443"
+    },
+    "test_0011_photocopy": {
+      "kind": "photocopy",
+      "param": 180,
+      "edge": null,
+      "image_sha256": "5a052fbdbd95b7bbfef985a0ec5eb8d320f29bdd77a040f51822943697a9643a"
+    },
+    "test_0012_crop": {
+      "kind": "crop",
+      "param": 0.1,
+      "edge": "right",
+      "image_sha256": "8d16bb93660fd5cd0c0d4f418310cc47b28c56aa9948458811fe96dab4a507e1"
+    },
+    "test_0013_blur": {
+      "kind": "blur",
+      "param": 0.8,
+      "edge": null,
+      "image_sha256": "6a575be382f9819718c35151be9564895efb8a78cb7067e7d7d486aa0c89f380"
+    },
+    "test_0014_rotate": {
+      "kind": "rotate",
+      "param": 3,
+      "edge": null,
+      "image_sha256": "7d2b077eaa4598e45d591720870eb6fd77c29cf6084fa6c132c9a7f680b5b243"
+    },
+    "test_0015_jpeg": {
+      "kind": "jpeg",
+      "param": 15,
+      "edge": null,
+      "image_sha256": "8808dba4a8f76cb26b08e7cb437bdf92d0af8495a0a9a5ea7d5d3f0b2e0d396d"
+    },
+    "test_0016_contrast": {
+      "kind": "contrast",
+      "param": 0.7,
+      "edge": null,
+      "image_sha256": "554b1ff940d27ec764def759fcea5019fc7baf1ec44542d19e655585740584f3"
+    },
+    "test_0017_photocopy": {
+      "kind": "photocopy",
+      "param": 180,
+      "edge": null,
+      "image_sha256": "3caac50612d52de5e7d3372e2fe608869022dd6a17424a2830ddc11913de84f9"
+    },
+    "test_0018_crop": {
+      "kind": "crop",
+      "param": 0.1,
+      "edge": "right",
+      "image_sha256": "1e1d60573197ece7151b48a830f5b7afb2b542714fc318249490b7da44bf934e"
+    },
+    "test_0019_blur": {
+      "kind": "blur",
+      "param": 0.8,
+      "edge": null,
+      "image_sha256": "72628fd820ec762c01df1e52afde41a531cc36d6daa9b99d960355e7816ac6bc"
+    },
+    "test_0020_rotate": {
+      "kind": "rotate",
+      "param": 3,
+      "edge": null,
+      "image_sha256": "408acf2c4e752a1fee6d95982dfe44387359c08ac2c6e7ab98d55775e3d52026"
+    },
+    "test_0021_jpeg": {
+      "kind": "jpeg",
+      "param": 15,
+      "edge": null,
+      "image_sha256": "46131ba19063ecf5e3be8daf16f3d1ae8b2faf22b64199d2e542c0ab4b3b7da9"
+    },
+    "test_0022_contrast": {
+      "kind": "contrast",
+      "param": 0.7,
+      "edge": null,
+      "image_sha256": "1d0a74ff593398fe364fb1429b4f1411d6d3c6edf7e162fc9c1ea1f7d889b5f5"
+    },
+    "test_0023_photocopy": {
+      "kind": "photocopy",
+      "param": 180,
+      "edge": null,
+      "image_sha256": "6b10f075614cf661696dfda785531916a56e929d281bcd66fbbb258ff1da8c31"
+    },
+    "test_0024_crop": {
+      "kind": "crop",
+      "param": 0.1,
+      "edge": "top",
+      "image_sha256": "2415f82d4bd7b88dcb4659e10cab0a4651fa65e02b6e33e40c9af40acf8a9d2e"
+    },
+    "test_0025_blur": {
+      "kind": "blur",
+      "param": 0.8,
+      "edge": null,
+      "image_sha256": "8227a38e50a86c782547ca85a7ce2994df7d35118889c392c4b02c60978bb23e"
+    },
+    "test_0026_rotate": {
+      "kind": "rotate",
+      "param": 3,
+      "edge": null,
+      "image_sha256": "2155cc5a90aec362a1f72377657172a3bf8984be31f1b3cb6b40ee4eaee2022b"
+    },
+    "test_0027_jpeg": {
+      "kind": "jpeg",
+      "param": 15,
+      "edge": null,
+      "image_sha256": "7ce2ee7bd31e4dad0c35bee5cf9cc19a579e6db1fc88b2aeb7014dcabd1364f8"
+    },
+    "test_0028_contrast": {
+      "kind": "contrast",
+      "param": 0.7,
+      "edge": null,
+      "image_sha256": "494b2cf5b987a25decffa8dc3a192dd25fc8524644f6cc2fa789f88f1fc159f3"
+    },
+    "test_0029_photocopy": {
+      "kind": "photocopy",
+      "param": 180,
+      "edge": null,
+      "image_sha256": "54faf5c430cd8687762de6485968e48d2f599dd06e86cf373004738af0dda2e3"
+    },
+    "test_0030_crop": {
+      "kind": "crop",
+      "param": 0.1,
+      "edge": "top",
+      "image_sha256": "ce30605cfc43b7056e6248e39e7c3e964dc99959cf7250d91004bb6b8b7e3978"
+    },
+    "test_0031_blur": {
+      "kind": "blur",
+      "param": 0.8,
+      "edge": null,
+      "image_sha256": "8b657b451a9d674c3d1e9db7b0d861f12c6f44c6ce2b998c8acf8e6f866be764"
+    },
+    "test_0032_rotate": {
+      "kind": "rotate",
+      "param": 3,
+      "edge": null,
+      "image_sha256": "f3e4369bf111d01f189bbab7e560be3e8b117b7292d206d29ceef00d74185f8b"
+    },
+    "test_0033_jpeg": {
+      "kind": "jpeg",
+      "param": 15,
+      "edge": null,
+      "image_sha256": "00b28d1479d8a5fb415a84ec4ae23e5b9337170473e37426912a58a8b0543ce1"
+    },
+    "test_0034_contrast": {
+      "kind": "contrast",
+      "param": 0.7,
+      "edge": null,
+      "image_sha256": "e4b451dff00fcf4f55841dd6888c7e9e0f152329dcc011779d6fd1e05487e6dc"
+    },
+    "test_0035_photocopy": {
+      "kind": "photocopy",
+      "param": 180,
+      "edge": null,
+      "image_sha256": "b4bd5583a20134a7a43dd073b03a4a02ecf57c6fbc4fb829d96bbdb71c2ec766"
+    },
+    "test_0036_crop": {
+      "kind": "crop",
+      "param": 0.1,
+      "edge": "right",
+      "image_sha256": "072d1265e6e9e1f67b360561ffc5d420fd04d7cd6196dac1ee12fae7fb665cc8"
+    },
+    "test_0037_blur": {
+      "kind": "blur",
+      "param": 0.8,
+      "edge": null,
+      "image_sha256": "c45283f2a649ccb040d2d319ee237418dbad2861c553a7521d8877543a3cbf6a"
+    },
+    "test_0038_rotate": {
+      "kind": "rotate",
+      "param": 3,
+      "edge": null,
+      "image_sha256": "41c59a3eb8bbc7f94b259a123917b2083595de1f9b265afb285f394ba09c2eae"
+    },
+    "test_0039_jpeg": {
+      "kind": "jpeg",
+      "param": 15,
+      "edge": null,
+      "image_sha256": "997803321360ecc38547998c80e1ecbe1e4b0b588f3886eeabb39403c0e2702d"
+    },
+    "test_0040_contrast": {
+      "kind": "contrast",
+      "param": 0.7,
+      "edge": null,
+      "image_sha256": "6548ad317e826511b9fbb2ce05393720818794b0e6378c4e5e21c589cc7b70bf"
+    },
+    "test_0041_photocopy": {
+      "kind": "photocopy",
+      "param": 180,
+      "edge": null,
+      "image_sha256": "c6fac03496a302f1ab15372386986e49349055e78ef0e0e5abb27e16796eeea7"
+    },
+    "test_0042_crop": {
+      "kind": "crop",
+      "param": 0.1,
+      "edge": "bottom",
+      "image_sha256": "59d1213a16b29071e64d53d67223deabd1dab1dff1d3e0793fa3fdc517d29e95"
+    },
+    "test_0043_blur": {
+      "kind": "blur",
+      "param": 0.8,
+      "edge": null,
+      "image_sha256": "dcbc73c44584b877e47d534b5c32e727e7102686ad49f1b5e5b9c05cc05f75ab"
+    },
+    "test_0044_rotate": {
+      "kind": "rotate",
+      "param": 3,
+      "edge": null,
+      "image_sha256": "946327f8a7d26d4da27983a60f106f635ccb49c2b7e39e0d4fe4e392c4d35436"
+    },
+    "test_0045_jpeg": {
+      "kind": "jpeg",
+      "param": 15,
+      "edge": null,
+      "image_sha256": "deb332c59fd1a8ee223e4c8957d6f3f111c1c9a55d3a0a499dc29b28eb302573"
+    },
+    "test_0046_contrast": {
+      "kind": "contrast",
+      "param": 0.7,
+      "edge": null,
+      "image_sha256": "0a4cff8eed047030a304ca0c2f8efc88b7ec425431da24173a3a585678a5f6ad"
+    },
+    "test_0047_photocopy": {
+      "kind": "photocopy",
+      "param": 180,
+      "edge": null,
+      "image_sha256": "0b05fa78481279ac72c3c0dc1d3c59bb9107fa6e116f2b1c2d85571f4d949657"
+    },
+    "test_0048_crop": {
+      "kind": "crop",
+      "param": 0.1,
+      "edge": "right",
+      "image_sha256": "590f041ab65bd22bfded690c6d2c5f899cd7579db747a6a0d1fe45c4991d29ad"
+    },
+    "test_0049_blur": {
+      "kind": "blur",
+      "param": 0.8,
+      "edge": null,
+      "image_sha256": "fd393ad69e2e5fa2634d8c81188f85e75c95a82538408fd4bf951ba68ae2fd39"
+    },
+    "test_0050_rotate": {
+      "kind": "rotate",
+      "param": 3,
+      "edge": null,
+      "image_sha256": "786426af14024ed56919508e0131d9ec32fa8eb77f1f12e408890f0fceb34bb4"
+    },
+    "test_0051_jpeg": {
+      "kind": "jpeg",
+      "param": 15,
+      "edge": null,
+      "image_sha256": "66af879d63f3cbf6aaba69875596c30b77942f743967e13060772d362c56b3d3"
+    },
+    "test_0052_contrast": {
+      "kind": "contrast",
+      "param": 0.7,
+      "edge": null,
+      "image_sha256": "2179fbbb0c4df4a34d4afcd9a91f9df36b1eb180da54db7ae131251b80043483"
+    },
+    "test_0053_photocopy": {
+      "kind": "photocopy",
+      "param": 180,
+      "edge": null,
+      "image_sha256": "9cb7ee30c8dd71facfab3d006fe5e3d4e7ce96ebe92c307b722b676d4fa5965a"
+    },
+    "test_0054_crop": {
+      "kind": "crop",
+      "param": 0.1,
+      "edge": "right",
+      "image_sha256": "f7c749bf2339b568ba7e161da5a2db7195846a67d58bdde3627efc39cddbcd67"
+    },
+    "test_0055_blur": {
+      "kind": "blur",
+      "param": 0.8,
+      "edge": null,
+      "image_sha256": "defac5ce036b075bfe2862edf0023516dfb2b9fe8d6bd7b6c8e357266a71d149"
+    },
+    "test_0056_rotate": {
+      "kind": "rotate",
+      "param": 3,
+      "edge": null,
+      "image_sha256": "c9c5781acf1b2acbc601227d0cfccb9737f12b1eac6fd74957ba3ade885798e4"
+    },
+    "test_0057_jpeg": {
+      "kind": "jpeg",
+      "param": 15,
+      "edge": null,
+      "image_sha256": "8e7ca8c764416637d5e383c6e6feb9c023b327a04d9c299e0802b267ee951482"
+    },
+    "test_0058_contrast": {
+      "kind": "contrast",
+      "param": 0.7,
+      "edge": null,
+      "image_sha256": "af022bd1d8f2fc85b0936573f4077599f47be75defdf3563fc77018f29e6ab7a"
+    },
+    "test_0059_photocopy": {
+      "kind": "photocopy",
+      "param": 180,
+      "edge": null,
+      "image_sha256": "4a7e31c3e92331ca6672fe62030b87fde8b4701ca2705ff140c4551ac40e451d"
+    },
+    "test_0060_crop": {
+      "kind": "crop",
+      "param": 0.1,
+      "edge": "right",
+      "image_sha256": "f7e405469073e93011dc3dc4728761e0d3895811ec29f917ffdc3ca51fed1998"
+    }
+  }
+}

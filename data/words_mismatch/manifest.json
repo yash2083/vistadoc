@@ -1,0 +1,187 @@
+{
+  "kind": "words_mismatch",
+  "seed": 606,
+  "count": 30,
+  "files": {
+    "words_mismatch_0001": {
+      "image_sha256": "8b80c9c3e5ffd28319d7bcdb2115ed97dffa18fe5318613fd8e52f3c7d18f358",
+      "truth_sha256": "316b00773a5d1347fc91d94f431677138dbd4a894e1a13fca56894fe21a0cbdd",
+      "template": "C",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0002": {
+      "image_sha256": "db4b8e84d2bdcb6baf2a18c7140615f1bfbf74fbbc0554fe11170227bbc9910c",
+      "truth_sha256": "2dc4cda0640d5460f4b6acbceda7ae8096cda6625ed3f08ea7953de75b24a8be",
+      "template": "D",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0003": {
+      "image_sha256": "af52a33a6b123318abde7d90973574c7e829890ac4d22255f4a2509bbd09763c",
+      "truth_sha256": "6524c90455b81650854a1c9c9e64abd63ac7b27c63af8db910c2c4d7a44d97e5",
+      "template": "E",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0004": {
+      "image_sha256": "f3ab8ad19263b0bc8a49d25a8a71cb5b913257fec8f5586166f5c5eaa30037ce",
+      "truth_sha256": "23e20013dade8b2a3b23473ccebbfab55b5f5d62f7f0e7dc1e7d294a1457f9f6",
+      "template": "C",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0005": {
+      "image_sha256": "19430e68249afeaea08cc7717c0200a7ce9fbc07d25f8c032e35bf58a9d0c920",
+      "truth_sha256": "0714e998ecc9541319ebc0166232de044068b35c416d1deb8aa62c0a3023630b",
+      "template": "D",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0006": {
+      "image_sha256": "b2826e151231d8e68d99c5ab58ceb4907ce8680f6f695305e32b01abf65631b2",
+      "truth_sha256": "61e5eb0dc90d8917397058dfe8bd521115f6fd8afd9258faa4557594bd7efdde",
+      "template": "E",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0007": {
+      "image_sha256": "321cd7f405358d0de886caa2482f3555d548f85d53e83a68f417b41b12e0e9af",
+      "truth_sha256": "1342223c57307450a2201f2e494f98a6a74c577b9c4359350236df99e3c21bb0",
+      "template": "C",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0008": {
+      "image_sha256": "12d23723b9382fe06754b07e09291a6e56db76aadf827ac1843231c8f3a2b097",
+      "truth_sha256": "4df97d22622c634be522dc709cea0f65c118d1d2973e080d6080e7003fa59d0d",
+      "template": "D",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0009": {
+      "image_sha256": "6e9cf573ebded96f70887415891c3c7a67c5b589582c0429ffe31adff2247fcb",
+      "truth_sha256": "907017bf968d53892b1cc2087a7e0baadc94a4b7fa5694ee50a11bdbd2304cbd",
+      "template": "E",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0010": {
+      "image_sha256": "b0a7ab83534f2d0d18715a1da9f37a6777424da810bb99a677dffbb210f59331",
+      "truth_sha256": "e5a589038e1cca75ca944a2a3c01f7ba0a59b643dc6adffc6f774dd384ce567b",
+      "template": "C",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0011": {
+      "image_sha256": "5b67493911392df22f49d75e762a8974e4eb80ce061f878cc88f66a61c752b08",
+      "truth_sha256": "360dca480f9736d149d4394b36703c3b0840c1479cfefd9b04368a63025994d4",
+      "template": "D",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0012": {
+      "image_sha256": "2596419a43308d174dc1dd71f92cb5993f591b4e3a149f31ef8e65d6561a5af1",
+      "truth_sha256": "239322b2cdde0cb4a440ca6eabed3dfde9ddb753c09aad3bd60541deaa259b10",
+      "template": "E",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0013": {
+      "image_sha256": "6e4152a9ac436ccca435ba80b3eaef32ee9d97de571b11d9ffa68ac154bb34aa",
+      "truth_sha256": "1aca15b3b1378b95cf23c410187e61b8d6065793ad89e656cab1e988c2eb627b",
+      "template": "C",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0014": {
+      "image_sha256": "12c22bd6a9d7aac1dc901680f28c1344776b29907941679702d3f1c183acbf18",
+      "truth_sha256": "0cf5bff477d12cf135662a9236491c0a0dd1ffd5f1e9f058376c4947bd1e217a",
+      "template": "D",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0015": {
+      "image_sha256": "069d66bcff40b7a286297ca885b30b9a2ff44acde5d50c0494c39f6134299ba3",
+      "truth_sha256": "d48542449760c1e49060184c81c0458c90e0b07526d546bca16ba3c64644cc11",
+      "template": "E",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0016": {
+      "image_sha256": "fc22d64e3c2b968e6b48969d9103efad988df194fa958a439b3ca3555ae16f9b",
+      "truth_sha256": "5549f1519956f14c63b6f34a5ec609e26c1b931bd38e7f26bb5c208d6f50aa4b",
+      "template": "C",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0017": {
+      "image_sha256": "50c1cfb8a5c296970a6778ea2a0ec9825e7f485799588780fb270f37732a9719",
+      "truth_sha256": "63ec2d1e8de8de3319b9ff98a4a1f2d73721cdef7cb22f8bcce90963defd1a2e",
+      "template": "D",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0018": {
+      "image_sha256": "b43bd1418fdcd164fd576d3e9369d5409273027a44255d26671edcb3c6309fd1",
+      "truth_sha256": "49d5df73ea1c3847a14b9d669c1c961decad968fb9910007505b65c86b8d0c01",
+      "template": "E",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0019": {
+      "image_sha256": "6513c3646fc0368586c987db13862ae93d1a1ff261c80ba57ef3df86a988e334",
+      "truth_sha256": "7ceb168f00800f4796b1c7081b8c00e98921a467ddbf463de7721bf5fb706195",
+      "template": "C",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0020": {
+      "image_sha256": "96021d72e09185e3604ffe73cd40f6ae8836547f04457dfc83c62dbb614ce120",
+      "truth_sha256": "c2dbf7ad796bf2e67a2be6195b321e55b9046111941ff267058f655e87087a43",
+      "template": "D",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0021": {
+      "image_sha256": "b72fda493995449dbd23db874ff2e21980fed29c7f004d3e902b435a32d54ac8",
+      "truth_sha256": "7a4b21dce22aa089d0cf6319010905d4efcebd427f7b91c347794ea95080769c",
+      "template": "E",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0022": {
+      "image_sha256": "25cef199ebe1c254e53ec0d65b37b70b9c3b74e43e6348b613431c8d14935a79",
+      "truth_sha256": "0aee89a6be963d55e4de783f33515eb6bc39d39e600c33aa779955fe5ceff652",
+      "template": "C",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0023": {
+      "image_sha256": "dd605bce60bf9105bdef45cb02987f63acd3e529ad5a13cc32bda9281f25445e",
+      "truth_sha256": "7df7862e6b4b06ac116939bc95e73e553568189be2f8824e39f5550f92d383d8",
+      "template": "D",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0024": {
+      "image_sha256": "62130d7634d801c9222c7becb6f2d41d2aa8af84bcce03fabaa3da9e0a604e5c",
+      "truth_sha256": "fcbaf44a096a96e9108ed8a31a9afd0f64371d3b7d31852228ce4fd1bcff9c9a",
+      "template": "E",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0025": {
+      "image_sha256": "d3e881824f504dab9baba98b2613cbb671e8cd5598ccf8cbba592101b7c3dfd5",
+      "truth_sha256": "b102efe4e59b14a9ae1c4a6913629aac15d9aa77e54fc5d1ee26c1d3c38f1b01",
+      "template": "C",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0026": {
+      "image_sha256": "8d260262d5554c0180fbc29786962e402cbd873719af2fb8aad7d60081d432d5",
+      "truth_sha256": "3a8610f2c59ec8e7f8e892948755159303f8ac8a6f4d1a9dd3d16167f6ec8fc6",
+      "template": "D",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0027": {
+      "image_sha256": "947a870fb038d5f656c4e367e7572c21c9df0ff3d15101615cb35b4c7c9f1b18",
+      "truth_sha256": "ffc2f25c33f9d907a2ee84521b8ffa00920deccb7053a0445bda2556ee67bacd",
+      "template": "E",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0028": {
+      "image_sha256": "f177f40efd63a97218075a1a1d7d080cbf5d7c4642c08f3a130be1fc93b4da49",
+      "truth_sha256": "baead75ed83a1a6d0c0d63508d722c5c0b5795bb16bbf8b77e065e95e40fc7de",
+      "template": "C",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0029": {
+      "image_sha256": "21d084ffc1a307e10a65758d52d315a4ca520350dc8388b91652ee481d88b518",
+      "truth_sha256": "78729bc475608572993785cc449848db3ecd6b1b582beda1bb82cebc0827a2b6",
+      "template": "D",
+      "tamper_type": "words_mismatch"
+    },
+    "words_mismatch_0030": {
+      "image_sha256": "99bdbfe6be83ed692b0d778025688fd83f4a11a44fbe0b8f36a1396c8f4bd993",
+      "truth_sha256": "5bfcdb72b2fcdcf335f3c9151c72e918018754d5a6e76e7eb7a09ca0b9a1b532",
+      "template": "E",
+      "tamper_type": "words_mismatch"
+    }
+  }
+}

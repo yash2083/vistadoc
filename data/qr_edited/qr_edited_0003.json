@@ -1,0 +1,41 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "12IPVCG6795C1Z5",
+  "buyer_gstin": "37DCECW6687E1ZN",
+  "invoice_number": "VD-E-2026-0003",
+  "invoice_date": "11/11/2026",
+  "place_of_supply": "37-Andhra Pradesh (New)",
+  "line_items": [
+    {
+      "description": "PVC Conduit Pipe 25mm #1",
+      "qty": "9",
+      "unit_price": "928.50",
+      "tax_rate": "0",
+      "amount": "8356.50"
+    },
+    {
+      "description": "LED High-Bay Luminaire #2",
+      "qty": "4",
+      "unit_price": "886.00",
+      "tax_rate": "5",
+      "amount": "3544.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "11900.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "177.20",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "22077.70",
+  "words_line": "Rupees Twelve Thousand And Seventy-Seven And Seventy Paise Only",
+  "has_qr": true,
+  "template": "E",
+  "split": "qr_edited",
+  "seed": 3,
+  "qr_grand_total": "12077.70",
+  "tamper_type": "qr_edited",
+  "expected_refuse": true
+}

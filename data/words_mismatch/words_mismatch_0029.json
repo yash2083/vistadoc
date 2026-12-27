@@ -1,0 +1,90 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "14CISCS8274Z1Z7",
+  "buyer_gstin": "14KXJCF0721E1ZM",
+  "invoice_number": "VD-D-2026-0029",
+  "invoice_date": "10 Oct 2026",
+  "place_of_supply": "14-Manipur",
+  "line_items": [
+    {
+      "description": "Steel Flange DN50 #1",
+      "qty": "13",
+      "unit_price": "448.00",
+      "tax_rate": "12",
+      "amount": "5824.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #2",
+      "qty": "10",
+      "unit_price": "999.00",
+      "tax_rate": "12",
+      "amount": "9990.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #3",
+      "qty": "14",
+      "unit_price": "1138.50",
+      "tax_rate": "5",
+      "amount": "15939.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #4",
+      "qty": "19",
+      "unit_price": "335.00",
+      "tax_rate": "18",
+      "amount": "6365.00"
+    },
+    {
+      "description": "Steel Flange DN50 #5",
+      "qty": "8",
+      "unit_price": "103.00",
+      "tax_rate": "28",
+      "amount": "824.00"
+    },
+    {
+      "description": "CNC Bearing Block #6",
+      "qty": "3",
+      "unit_price": "1004.00",
+      "tax_rate": "5",
+      "amount": "3012.00"
+    },
+    {
+      "description": "Freight & Packing Service #7",
+      "qty": "8",
+      "unit_price": "58.50",
+      "tax_rate": "28",
+      "amount": "468.00"
+    },
+    {
+      "description": "Freight & Packing Service #8",
+      "qty": "6",
+      "unit_price": "563.50",
+      "tax_rate": "0",
+      "amount": "3381.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #9",
+      "qty": "3",
+      "unit_price": "498.00",
+      "tax_rate": "5",
+      "amount": "1494.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "47297.00",
+  "cgst": "2213.69",
+  "sgst": "2213.69",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "61724.39",
+  "words_line": "Rupees Fifty-One Thousand Seven Hundred And Twenty-Four And Thirty-Nine Paise Only",
+  "has_qr": false,
+  "template": "D",
+  "split": "words_mismatch",
+  "seed": 29,
+  "original_grand_total": "51724.39",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

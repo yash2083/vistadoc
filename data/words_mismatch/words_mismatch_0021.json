@@ -1,0 +1,90 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "10ELQCL3199Y1ZK",
+  "buyer_gstin": "10MUTCK4917E1Z5",
+  "invoice_number": "VD-E-2026-0021",
+  "invoice_date": "10/08/2026",
+  "place_of_supply": "10-Bihar",
+  "line_items": [
+    {
+      "description": "Hydraulic Pump Seal #1",
+      "qty": "13",
+      "unit_price": "529.50",
+      "tax_rate": "0",
+      "amount": "6883.50"
+    },
+    {
+      "description": "Annual Support Retainer #2",
+      "qty": "17",
+      "unit_price": "1489.00",
+      "tax_rate": "5",
+      "amount": "25313.00"
+    },
+    {
+      "description": "Steel Flange DN50 #3",
+      "qty": "15",
+      "unit_price": "979.00",
+      "tax_rate": "5",
+      "amount": "14685.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #4",
+      "qty": "15",
+      "unit_price": "463.00",
+      "tax_rate": "12",
+      "amount": "6945.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #5",
+      "qty": "4",
+      "unit_price": "1187.00",
+      "tax_rate": "12",
+      "amount": "4748.00"
+    },
+    {
+      "description": "CNC Bearing Block #6",
+      "qty": "3",
+      "unit_price": "1014.50",
+      "tax_rate": "28",
+      "amount": "3043.50"
+    },
+    {
+      "description": "CNC Bearing Block #7",
+      "qty": "10",
+      "unit_price": "225.50",
+      "tax_rate": "5",
+      "amount": "2255.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #8",
+      "qty": "14",
+      "unit_price": "820.00",
+      "tax_rate": "18",
+      "amount": "11480.00"
+    },
+    {
+      "description": "Control Relay 24VDC #9",
+      "qty": "15",
+      "unit_price": "1052.50",
+      "tax_rate": "5",
+      "amount": "15787.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "91140.50",
+  "cgst": "3611.88",
+  "sgst": "3611.88",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "18364.27",
+  "words_line": "Rupees Ninety-Eight Thousand Three Hundred And Sixty-Four And Twenty-Seven Paise Only",
+  "has_qr": false,
+  "template": "E",
+  "split": "words_mismatch",
+  "seed": 21,
+  "original_grand_total": "98364.27",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

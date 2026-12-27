@@ -1,0 +1,48 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "21NMACQ5089Z1ZE",
+  "buyer_gstin": "21NBCCI5717U1ZQ",
+  "invoice_number": "VD-E-2026-0027",
+  "invoice_date": "24/08/2026",
+  "place_of_supply": "21-Orissa",
+  "line_items": [
+    {
+      "description": "Ethernet Cat6 Patch 5m #1",
+      "qty": "7",
+      "unit_price": "1304.00",
+      "tax_rate": "0",
+      "amount": "9128.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #2",
+      "qty": "10",
+      "unit_price": "754.50",
+      "tax_rate": "5",
+      "amount": "7545.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #3",
+      "qty": "4",
+      "unit_price": "784.00",
+      "tax_rate": "18",
+      "amount": "3136.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "19809.00",
+  "cgst": "470.86",
+  "sgst": "470.86",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "30750.73",
+  "words_line": "Rupees Twenty Thousand Seven Hundred And Fifty And Seventy-Three Paise Only",
+  "has_qr": false,
+  "template": "E",
+  "split": "words_mismatch",
+  "seed": 27,
+  "original_grand_total": "20750.73",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

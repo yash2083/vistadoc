@@ -1,0 +1,34 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "11TCQCA7154D1Z9",
+  "buyer_gstin": "35NFDCY3935H1ZJ",
+  "invoice_number": "VD-C-2026-0022",
+  "invoice_date": "10-08-2026",
+  "place_of_supply": "35-Anadaman and Nicobar Islands",
+  "line_items": [
+    {
+      "description": "CNC Bearing Block #1",
+      "qty": "19",
+      "unit_price": "805.50",
+      "tax_rate": "5",
+      "amount": "15304.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "15304.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "765.23",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "26069.73",
+  "words_line": "Rupees Sixteen Thousand And Sixty-Nine And Seventy-Three Paise Only",
+  "has_qr": false,
+  "template": "C",
+  "split": "words_mismatch",
+  "seed": 22,
+  "original_grand_total": "16069.73",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

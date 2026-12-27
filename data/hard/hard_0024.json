@@ -1,0 +1,31 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "06GQUCR5275G1ZR",
+  "buyer_gstin": "06VSHCF3644K1ZV",
+  "invoice_number": "VD-E-2026-0024",
+  "invoice_date": "20/10/2026",
+  "place_of_supply": "06-Haryana",
+  "line_items": [
+    {
+      "description": "Circuit Breaker MCB 32A #1",
+      "qty": "17",
+      "unit_price": "513.00",
+      "tax_rate": "28",
+      "amount": "8721.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "8721.00",
+  "cgst": "1220.94",
+  "sgst": "1220.94",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "11162.88",
+  "words_line": null,
+  "has_qr": false,
+  "template": "E",
+  "split": "hard",
+  "seed": 24
+}

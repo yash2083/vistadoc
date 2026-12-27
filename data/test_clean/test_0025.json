@@ -1,0 +1,80 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "22PAJCL6215Z1Z9",
+  "buyer_gstin": "22QQSCT6975O1ZX",
+  "invoice_number": "VD-C-2026-0025",
+  "invoice_date": "31-08-2026",
+  "place_of_supply": "22-Chattisgarh",
+  "line_items": [
+    {
+      "description": "Circuit Breaker MCB 32A #1",
+      "qty": "20",
+      "unit_price": "1228.50",
+      "tax_rate": "5",
+      "amount": "24570.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #2",
+      "qty": "19",
+      "unit_price": "190.50",
+      "tax_rate": "12",
+      "amount": "3619.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #3",
+      "qty": "12",
+      "unit_price": "1028.00",
+      "tax_rate": "5",
+      "amount": "12336.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #4",
+      "qty": "20",
+      "unit_price": "378.00",
+      "tax_rate": "5",
+      "amount": "7560.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #5",
+      "qty": "2",
+      "unit_price": "795.50",
+      "tax_rate": "0",
+      "amount": "1591.00"
+    },
+    {
+      "description": "Freight & Packing Service #6",
+      "qty": "12",
+      "unit_price": "720.50",
+      "tax_rate": "12",
+      "amount": "8646.00"
+    },
+    {
+      "description": "Steel Flange DN50 #7",
+      "qty": "4",
+      "unit_price": "247.00",
+      "tax_rate": "5",
+      "amount": "988.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #8",
+      "qty": "19",
+      "unit_price": "313.00",
+      "tax_rate": "5",
+      "amount": "5947.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "65257.50",
+  "cgst": "2020.95",
+  "sgst": "2020.95",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "69299.41",
+  "words_line": "Rupees Sixty-Nine Thousand Two Hundred And Ninety-Nine And Forty-One Paise Only",
+  "has_qr": false,
+  "template": "C",
+  "split": "test",
+  "seed": 25
+}

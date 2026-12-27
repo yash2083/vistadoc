@@ -1,0 +1,87 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "26WPQCQ5849I1Z7",
+  "buyer_gstin": "37HOWCD2787N1ZJ",
+  "invoice_number": "VD-D-2026-0017",
+  "invoice_date": "17 Sep 2026",
+  "place_of_supply": "37-Andhra Pradesh (New)",
+  "line_items": [
+    {
+      "description": "Circuit Breaker MCB 32A #1",
+      "qty": "7",
+      "unit_price": "184.50",
+      "tax_rate": "28",
+      "amount": "1291.50"
+    },
+    {
+      "description": "SS Fastener Kit M8 #2",
+      "qty": "8",
+      "unit_price": "1037.50",
+      "tax_rate": "0",
+      "amount": "8300.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #3",
+      "qty": "8",
+      "unit_price": "188.00",
+      "tax_rate": "0",
+      "amount": "1504.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #4",
+      "qty": "9",
+      "unit_price": "156.00",
+      "tax_rate": "0",
+      "amount": "1404.00"
+    },
+    {
+      "description": "CNC Bearing Block #5",
+      "qty": "13",
+      "unit_price": "1070.50",
+      "tax_rate": "0",
+      "amount": "13916.50"
+    },
+    {
+      "description": "Steel Flange DN50 #6",
+      "qty": "20",
+      "unit_price": "489.50",
+      "tax_rate": "0",
+      "amount": "9790.00"
+    },
+    {
+      "description": "Control Relay 24VDC #7",
+      "qty": "6",
+      "unit_price": "1064.00",
+      "tax_rate": "5",
+      "amount": "6384.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #8",
+      "qty": "14",
+      "unit_price": "643.00",
+      "tax_rate": "5",
+      "amount": "9002.00"
+    },
+    {
+      "description": "Control Relay 24VDC #9",
+      "qty": "8",
+      "unit_price": "718.00",
+      "tax_rate": "18",
+      "amount": "5744.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "57336.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2164.84",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "59500.84",
+  "words_line": null,
+  "has_qr": true,
+  "template": "D",
+  "split": "hard",
+  "seed": 17
+}

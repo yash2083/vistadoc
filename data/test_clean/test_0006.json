@@ -1,0 +1,101 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "29TUDCW1411T1Z5",
+  "buyer_gstin": "13ZOKCQ1189E1ZZ",
+  "invoice_number": "VD-E-2026-0006",
+  "invoice_date": "20/08/2026",
+  "place_of_supply": "13-Nagaland",
+  "line_items": [
+    {
+      "description": "LED High-Bay Luminaire #1",
+      "qty": "12",
+      "unit_price": "1100.50",
+      "tax_rate": "28",
+      "amount": "13206.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #2",
+      "qty": "5",
+      "unit_price": "988.50",
+      "tax_rate": "28",
+      "amount": "4942.50"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #3",
+      "qty": "11",
+      "unit_price": "664.50",
+      "tax_rate": "12",
+      "amount": "7309.50"
+    },
+    {
+      "description": "LED High-Bay Luminaire #4",
+      "qty": "9",
+      "unit_price": "542.50",
+      "tax_rate": "18",
+      "amount": "4882.50"
+    },
+    {
+      "description": "LED High-Bay Luminaire #5",
+      "qty": "15",
+      "unit_price": "658.00",
+      "tax_rate": "0",
+      "amount": "9870.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #6",
+      "qty": "2",
+      "unit_price": "1234.00",
+      "tax_rate": "12",
+      "amount": "2468.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #7",
+      "qty": "15",
+      "unit_price": "948.00",
+      "tax_rate": "0",
+      "amount": "14220.00"
+    },
+    {
+      "description": "Annual Support Retainer #8",
+      "qty": "18",
+      "unit_price": "468.50",
+      "tax_rate": "0",
+      "amount": "8433.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #9",
+      "qty": "15",
+      "unit_price": "1316.50",
+      "tax_rate": "0",
+      "amount": "19747.50"
+    },
+    {
+      "description": "Annual Support Retainer #10",
+      "qty": "14",
+      "unit_price": "975.50",
+      "tax_rate": "12",
+      "amount": "13657.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #11",
+      "qty": "20",
+      "unit_price": "343.50",
+      "tax_rate": "18",
+      "amount": "6870.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "105606.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "10009.17",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "115615.17",
+  "words_line": null,
+  "has_qr": true,
+  "template": "E",
+  "split": "test",
+  "seed": 6
+}

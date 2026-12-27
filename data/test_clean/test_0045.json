@@ -1,0 +1,59 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "16UVKCV8028Y1ZA",
+  "buyer_gstin": "16QKPCY0978X1ZR",
+  "invoice_number": "VD-E-2026-0045",
+  "invoice_date": "22/10/2026",
+  "place_of_supply": "16-Tripura",
+  "line_items": [
+    {
+      "description": "CNC Bearing Block #1",
+      "qty": "1",
+      "unit_price": "531.00",
+      "tax_rate": "5",
+      "amount": "531.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #2",
+      "qty": "18",
+      "unit_price": "497.00",
+      "tax_rate": "0",
+      "amount": "8946.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #3",
+      "qty": "7",
+      "unit_price": "1065.00",
+      "tax_rate": "0",
+      "amount": "7455.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #4",
+      "qty": "13",
+      "unit_price": "841.00",
+      "tax_rate": "28",
+      "amount": "10933.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #5",
+      "qty": "8",
+      "unit_price": "318.00",
+      "tax_rate": "5",
+      "amount": "2544.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "30409.00",
+  "cgst": "1607.49",
+  "sgst": "1607.49",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "33623.99",
+  "words_line": "Rupees Thirty-Three Thousand Six Hundred And Twenty-Three And Ninety-Nine Paise Only",
+  "has_qr": false,
+  "template": "E",
+  "split": "test",
+  "seed": 45
+}

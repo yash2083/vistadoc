@@ -1,0 +1,90 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "06YNTCF8965M1Z4",
+  "buyer_gstin": "01DQYCG4850A1ZS",
+  "invoice_number": "VD-C-2026-0001",
+  "invoice_date": "19-11-2026",
+  "place_of_supply": "01-Jammu and Kashmir",
+  "line_items": [
+    {
+      "description": "Copper Cable 2.5mm (Coil) #1",
+      "qty": "3",
+      "unit_price": "1446.00",
+      "tax_rate": "28",
+      "amount": "4338.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #2",
+      "qty": "11",
+      "unit_price": "324.00",
+      "tax_rate": "18",
+      "amount": "3564.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #3",
+      "qty": "1",
+      "unit_price": "1393.50",
+      "tax_rate": "18",
+      "amount": "1393.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #4",
+      "qty": "18",
+      "unit_price": "65.50",
+      "tax_rate": "5",
+      "amount": "1179.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #5",
+      "qty": "19",
+      "unit_price": "1406.50",
+      "tax_rate": "5",
+      "amount": "26723.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #6",
+      "qty": "5",
+      "unit_price": "1086.00",
+      "tax_rate": "5",
+      "amount": "5430.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #7",
+      "qty": "14",
+      "unit_price": "596.50",
+      "tax_rate": "28",
+      "amount": "8351.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #8",
+      "qty": "9",
+      "unit_price": "745.50",
+      "tax_rate": "28",
+      "amount": "6709.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #9",
+      "qty": "7",
+      "unit_price": "202.50",
+      "tax_rate": "0",
+      "amount": "1417.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "59106.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "7990.56",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "77096.56",
+  "words_line": "Rupees Sixty-Seven Thousand And Ninety-Six And Fifty-Six Paise Only",
+  "has_qr": true,
+  "template": "C",
+  "split": "qr_edited",
+  "seed": 1,
+  "qr_grand_total": "67096.56",
+  "tamper_type": "qr_edited",
+  "expected_refuse": true
+}

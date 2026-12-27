@@ -1,0 +1,111 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "15VWNCI8353F1ZI",
+  "buyer_gstin": "04EUQCS7286F1ZN",
+  "invoice_number": "VD-E-2026-0015",
+  "invoice_date": "01/11/2026",
+  "place_of_supply": "04-Chandigarh",
+  "line_items": [
+    {
+      "description": "Steel Flange DN50 #1",
+      "qty": "6",
+      "unit_price": "109.00",
+      "tax_rate": "18",
+      "amount": "654.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #2",
+      "qty": "3",
+      "unit_price": "952.50",
+      "tax_rate": "0",
+      "amount": "2857.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #3",
+      "qty": "7",
+      "unit_price": "525.50",
+      "tax_rate": "18",
+      "amount": "3678.50"
+    },
+    {
+      "description": "CNC Bearing Block #4",
+      "qty": "3",
+      "unit_price": "713.00",
+      "tax_rate": "5",
+      "amount": "2139.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #5",
+      "qty": "7",
+      "unit_price": "192.50",
+      "tax_rate": "28",
+      "amount": "1347.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #6",
+      "qty": "6",
+      "unit_price": "817.00",
+      "tax_rate": "28",
+      "amount": "4902.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #7",
+      "qty": "19",
+      "unit_price": "217.50",
+      "tax_rate": "18",
+      "amount": "4132.50"
+    },
+    {
+      "description": "Control Relay 24VDC #8",
+      "qty": "10",
+      "unit_price": "760.00",
+      "tax_rate": "28",
+      "amount": "7600.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #9",
+      "qty": "19",
+      "unit_price": "408.00",
+      "tax_rate": "12",
+      "amount": "7752.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #10",
+      "qty": "14",
+      "unit_price": "55.50",
+      "tax_rate": "5",
+      "amount": "777.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #11",
+      "qty": "16",
+      "unit_price": "821.00",
+      "tax_rate": "28",
+      "amount": "13136.00"
+    },
+    {
+      "description": "Annual Support Retainer #12",
+      "qty": "11",
+      "unit_price": "1025.00",
+      "tax_rate": "28",
+      "amount": "11275.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "60251.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "13312.68",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "83563.68",
+  "words_line": "Rupees Seventy-Three Thousand Five Hundred And Sixty-Three And Sixty-Eight Paise Only",
+  "has_qr": true,
+  "template": "E",
+  "split": "qr_edited",
+  "seed": 15,
+  "qr_grand_total": "73563.68",
+  "tamper_type": "qr_edited",
+  "expected_refuse": true
+}

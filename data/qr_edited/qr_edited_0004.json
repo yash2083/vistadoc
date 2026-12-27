@@ -1,0 +1,90 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "28ACQCS0565E1Z0",
+  "buyer_gstin": "31AHDCU3915K1Z1",
+  "invoice_number": "VD-C-2026-0004",
+  "invoice_date": "03-08-2026",
+  "place_of_supply": "31-Lakshadweep",
+  "line_items": [
+    {
+      "description": "Pressure Gauge 0-10 bar #1",
+      "qty": "4",
+      "unit_price": "1207.00",
+      "tax_rate": "18",
+      "amount": "4828.00"
+    },
+    {
+      "description": "CNC Bearing Block #2",
+      "qty": "16",
+      "unit_price": "1027.00",
+      "tax_rate": "28",
+      "amount": "16432.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #3",
+      "qty": "13",
+      "unit_price": "475.00",
+      "tax_rate": "28",
+      "amount": "6175.00"
+    },
+    {
+      "description": "Steel Flange DN50 #4",
+      "qty": "16",
+      "unit_price": "917.50",
+      "tax_rate": "12",
+      "amount": "14680.00"
+    },
+    {
+      "description": "Steel Flange DN50 #5",
+      "qty": "3",
+      "unit_price": "964.00",
+      "tax_rate": "12",
+      "amount": "2892.00"
+    },
+    {
+      "description": "Control Relay 24VDC #6",
+      "qty": "17",
+      "unit_price": "272.00",
+      "tax_rate": "0",
+      "amount": "4624.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #7",
+      "qty": "19",
+      "unit_price": "792.50",
+      "tax_rate": "28",
+      "amount": "15057.50"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #8",
+      "qty": "5",
+      "unit_price": "1247.50",
+      "tax_rate": "0",
+      "amount": "6237.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #9",
+      "qty": "16",
+      "unit_price": "79.50",
+      "tax_rate": "5",
+      "amount": "1272.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "72198.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "13587.34",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "95785.34",
+  "words_line": null,
+  "has_qr": true,
+  "template": "C",
+  "split": "qr_edited",
+  "seed": 4,
+  "qr_grand_total": "85785.34",
+  "tamper_type": "qr_edited",
+  "expected_refuse": true
+}

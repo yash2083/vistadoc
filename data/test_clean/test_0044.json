@@ -1,0 +1,94 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "21OGLCL9042W1ZX",
+  "buyer_gstin": "26FDCCN5515E1ZG",
+  "invoice_number": "VD-D-2026-0044",
+  "invoice_date": "17 Oct 2026",
+  "place_of_supply": "26-Dadar and Nagar Haveli",
+  "line_items": [
+    {
+      "description": "Steel Flange DN50 #1",
+      "qty": "13",
+      "unit_price": "533.00",
+      "tax_rate": "0",
+      "amount": "6929.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #2",
+      "qty": "1",
+      "unit_price": "1440.50",
+      "tax_rate": "0",
+      "amount": "1440.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #3",
+      "qty": "10",
+      "unit_price": "339.00",
+      "tax_rate": "28",
+      "amount": "3390.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #4",
+      "qty": "18",
+      "unit_price": "1253.00",
+      "tax_rate": "28",
+      "amount": "22554.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #5",
+      "qty": "8",
+      "unit_price": "580.00",
+      "tax_rate": "28",
+      "amount": "4640.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #6",
+      "qty": "4",
+      "unit_price": "101.00",
+      "tax_rate": "5",
+      "amount": "404.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #7",
+      "qty": "8",
+      "unit_price": "1415.50",
+      "tax_rate": "0",
+      "amount": "11324.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #8",
+      "qty": "16",
+      "unit_price": "296.00",
+      "tax_rate": "5",
+      "amount": "4736.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #9",
+      "qty": "13",
+      "unit_price": "926.50",
+      "tax_rate": "28",
+      "amount": "12044.50"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #10",
+      "qty": "16",
+      "unit_price": "478.50",
+      "tax_rate": "0",
+      "amount": "7656.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "75118.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "12192.98",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "87310.98",
+  "words_line": "Rupees Eighty-Seven Thousand Three Hundred And Ten And Ninety-Eight Paise Only",
+  "has_qr": false,
+  "template": "D",
+  "split": "test",
+  "seed": 44
+}

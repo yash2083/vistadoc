@@ -1,0 +1,92 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "12ZOMCJ3655I1ZY",
+  "buyer_gstin": "12ZGFCR3320E1Z1",
+  "invoice_number": "VD-D-2026-0014",
+  "invoice_date": "19 Sep 2026",
+  "place_of_supply": "12-Arunachal Pradesh",
+  "line_items": [
+    {
+      "description": "CNC Bearing Block #1",
+      "qty": "10",
+      "unit_price": "50.50",
+      "tax_rate": "5",
+      "amount": "505.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #2",
+      "qty": "2",
+      "unit_price": "840.00",
+      "tax_rate": "12",
+      "amount": "1680.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #3",
+      "qty": "17",
+      "unit_price": "461.00",
+      "tax_rate": "28",
+      "amount": "7837.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #4",
+      "qty": "5",
+      "unit_price": "523.50",
+      "tax_rate": "12",
+      "amount": "2617.50"
+    },
+    {
+      "description": "Annual Support Retainer #5",
+      "qty": "1",
+      "unit_price": "1065.50",
+      "tax_rate": "18",
+      "amount": "1065.50"
+    },
+    {
+      "description": "Steel Flange DN50 #6",
+      "qty": "8",
+      "unit_price": "683.50",
+      "tax_rate": "18",
+      "amount": "5468.00"
+    },
+    {
+      "description": "Steel Flange DN50 #7",
+      "qty": "3",
+      "unit_price": "910.50",
+      "tax_rate": "18",
+      "amount": "2731.50"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #8",
+      "qty": "2",
+      "unit_price": "1474.50",
+      "tax_rate": "12",
+      "amount": "2949.00"
+    },
+    {
+      "description": "Steel Flange DN50 #9",
+      "qty": "2",
+      "unit_price": "198.00",
+      "tax_rate": "12",
+      "amount": "396.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "25249.50",
+  "cgst": "2402.20",
+  "sgst": "2402.20",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "30053.91",
+  "words_line": "Rupees Thirty Thousand And Fifty-Three And Ninety-One Paise Only",
+  "has_qr": true,
+  "template": "D",
+  "split": "test",
+  "seed": 14,
+  "degradation": {
+    "kind": "rotate",
+    "param": 3,
+    "edge": null
+  }
+}

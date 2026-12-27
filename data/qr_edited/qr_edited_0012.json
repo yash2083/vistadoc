@@ -1,0 +1,48 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "30TXGCR8005H1ZV",
+  "buyer_gstin": "12PXWCX8287J1ZM",
+  "invoice_number": "VD-E-2026-0012",
+  "invoice_date": "12/09/2026",
+  "place_of_supply": "12-Arunachal Pradesh",
+  "line_items": [
+    {
+      "description": "Thermal Paste Tube 50g #1",
+      "qty": "16",
+      "unit_price": "679.50",
+      "tax_rate": "28",
+      "amount": "10872.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #2",
+      "qty": "10",
+      "unit_price": "421.50",
+      "tax_rate": "0",
+      "amount": "4215.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #3",
+      "qty": "19",
+      "unit_price": "1313.50",
+      "tax_rate": "5",
+      "amount": "24956.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "40043.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "4291.99",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "54335.49",
+  "words_line": null,
+  "has_qr": true,
+  "template": "E",
+  "split": "qr_edited",
+  "seed": 12,
+  "qr_grand_total": "44335.49",
+  "tamper_type": "qr_edited",
+  "expected_refuse": true
+}

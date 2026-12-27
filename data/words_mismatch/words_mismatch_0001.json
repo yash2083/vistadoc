@@ -1,0 +1,76 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "04XYXCE6983S1ZA",
+  "buyer_gstin": "04ACFCR7145D1ZI",
+  "invoice_number": "VD-C-2026-0001",
+  "invoice_date": "14-09-2026",
+  "place_of_supply": "04-Chandigarh",
+  "line_items": [
+    {
+      "description": "Thermal Paste Tube 50g #1",
+      "qty": "12",
+      "unit_price": "323.00",
+      "tax_rate": "18",
+      "amount": "3876.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #2",
+      "qty": "15",
+      "unit_price": "385.00",
+      "tax_rate": "5",
+      "amount": "5775.00"
+    },
+    {
+      "description": "Control Relay 24VDC #3",
+      "qty": "10",
+      "unit_price": "88.50",
+      "tax_rate": "12",
+      "amount": "885.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #4",
+      "qty": "11",
+      "unit_price": "249.00",
+      "tax_rate": "18",
+      "amount": "2739.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #5",
+      "qty": "14",
+      "unit_price": "1152.50",
+      "tax_rate": "0",
+      "amount": "16135.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #6",
+      "qty": "7",
+      "unit_price": "1084.50",
+      "tax_rate": "0",
+      "amount": "7591.50"
+    },
+    {
+      "description": "Control Relay 24VDC #7",
+      "qty": "7",
+      "unit_price": "344.00",
+      "tax_rate": "18",
+      "amount": "2408.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "39409.50",
+  "cgst": "1009.54",
+  "sgst": "1009.54",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "51428.59",
+  "words_line": "Rupees Forty-One Thousand Four Hundred And Twenty-Eight And Fifty-Nine Paise Only",
+  "has_qr": false,
+  "template": "C",
+  "split": "words_mismatch",
+  "seed": 1,
+  "original_grand_total": "41428.59",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

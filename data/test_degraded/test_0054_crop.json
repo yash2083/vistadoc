@@ -1,0 +1,100 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "08KIICP0544J1ZK",
+  "buyer_gstin": "08BKNCH5900Q1ZC",
+  "invoice_number": "VD-E-2026-0054",
+  "invoice_date": "13/09/2026",
+  "place_of_supply": "08-Rajasthan",
+  "line_items": [
+    {
+      "description": "Freight & Packing Service #1",
+      "qty": "8",
+      "unit_price": "303.50",
+      "tax_rate": "0",
+      "amount": "2428.00"
+    },
+    {
+      "description": "Annual Support Retainer #2",
+      "qty": "12",
+      "unit_price": "1032.00",
+      "tax_rate": "0",
+      "amount": "12384.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #3",
+      "qty": "3",
+      "unit_price": "86.50",
+      "tax_rate": "5",
+      "amount": "259.50"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #4",
+      "qty": "9",
+      "unit_price": "185.50",
+      "tax_rate": "5",
+      "amount": "1669.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #5",
+      "qty": "13",
+      "unit_price": "1365.50",
+      "tax_rate": "0",
+      "amount": "17751.50"
+    },
+    {
+      "description": "Industrial Valve Assembly #6",
+      "qty": "6",
+      "unit_price": "1388.00",
+      "tax_rate": "18",
+      "amount": "8328.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #7",
+      "qty": "5",
+      "unit_price": "203.00",
+      "tax_rate": "5",
+      "amount": "1015.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #8",
+      "qty": "2",
+      "unit_price": "417.00",
+      "tax_rate": "28",
+      "amount": "834.00"
+    },
+    {
+      "description": "CNC Bearing Block #9",
+      "qty": "20",
+      "unit_price": "655.50",
+      "tax_rate": "12",
+      "amount": "13110.00"
+    },
+    {
+      "description": "CNC Bearing Block #10",
+      "qty": "9",
+      "unit_price": "328.50",
+      "tax_rate": "12",
+      "amount": "2956.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "60736.00",
+  "cgst": "1903.87",
+  "sgst": "1903.87",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "64543.75",
+  "words_line": "Rupees Sixty-Four Thousand Five Hundred And Forty-Three And Seventy-Five Paise Only",
+  "has_qr": false,
+  "template": "E",
+  "split": "test",
+  "seed": 54,
+  "degradation": {
+    "kind": "crop",
+    "param": 0.1,
+    "edge": "right"
+  },
+  "expected_abstain": true
+}

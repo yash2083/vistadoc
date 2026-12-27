@@ -1,0 +1,111 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "15QVDCC8239N1ZN",
+  "buyer_gstin": "15ADXCR7970B1ZQ",
+  "invoice_number": "VD-E-2026-0003",
+  "invoice_date": "03/10/2026",
+  "place_of_supply": "15-Mizoram",
+  "line_items": [
+    {
+      "description": "SS Fastener Kit M8 #1",
+      "qty": "5",
+      "unit_price": "58.00",
+      "tax_rate": "12",
+      "amount": "290.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #2",
+      "qty": "11",
+      "unit_price": "1008.50",
+      "tax_rate": "18",
+      "amount": "11093.50"
+    },
+    {
+      "description": "Control Relay 24VDC #3",
+      "qty": "15",
+      "unit_price": "819.00",
+      "tax_rate": "5",
+      "amount": "12285.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #4",
+      "qty": "3",
+      "unit_price": "1129.00",
+      "tax_rate": "28",
+      "amount": "3387.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #5",
+      "qty": "14",
+      "unit_price": "1129.00",
+      "tax_rate": "18",
+      "amount": "15806.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #6",
+      "qty": "12",
+      "unit_price": "1317.00",
+      "tax_rate": "0",
+      "amount": "15804.00"
+    },
+    {
+      "description": "Control Relay 24VDC #7",
+      "qty": "12",
+      "unit_price": "1378.00",
+      "tax_rate": "28",
+      "amount": "16536.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #8",
+      "qty": "5",
+      "unit_price": "1460.00",
+      "tax_rate": "12",
+      "amount": "7300.00"
+    },
+    {
+      "description": "CNC Bearing Block #9",
+      "qty": "11",
+      "unit_price": "1409.50",
+      "tax_rate": "0",
+      "amount": "15504.50"
+    },
+    {
+      "description": "Industrial Valve Assembly #10",
+      "qty": "2",
+      "unit_price": "71.50",
+      "tax_rate": "5",
+      "amount": "143.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #11",
+      "qty": "17",
+      "unit_price": "1260.50",
+      "tax_rate": "28",
+      "amount": "21428.50"
+    },
+    {
+      "description": "Industrial Valve Assembly #12",
+      "qty": "19",
+      "unit_price": "454.00",
+      "tax_rate": "18",
+      "amount": "8626.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "128203.50",
+  "cgst": "9752.60",
+  "sgst": "9752.60",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "247708.71",
+  "words_line": "Rupees One Lakh Forty-Seven Thousand Seven Hundred And Eight And Seventy-One Paise Only",
+  "has_qr": false,
+  "template": "E",
+  "split": "words_mismatch",
+  "seed": 3,
+  "original_grand_total": "147708.71",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

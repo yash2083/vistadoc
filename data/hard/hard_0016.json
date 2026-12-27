@@ -1,0 +1,94 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "21SPZCL7100R1ZJ",
+  "buyer_gstin": null,
+  "invoice_number": "VD-C-2026-0016",
+  "invoice_date": "31-08-2026",
+  "place_of_supply": "21-Orissa",
+  "line_items": [
+    {
+      "description": "Pressure Gauge 0-10 bar #1",
+      "qty": "12",
+      "unit_price": "67.50",
+      "tax_rate": "12",
+      "amount": "810.00"
+    },
+    {
+      "description": "Annual Support Retainer #2",
+      "qty": "9",
+      "unit_price": "428.00",
+      "tax_rate": "28",
+      "amount": "3852.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #3",
+      "qty": "14",
+      "unit_price": "1142.00",
+      "tax_rate": "28",
+      "amount": "15988.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #4",
+      "qty": "16",
+      "unit_price": "310.00",
+      "tax_rate": "0",
+      "amount": "4960.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #5",
+      "qty": "14",
+      "unit_price": "788.50",
+      "tax_rate": "0",
+      "amount": "11039.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #6",
+      "qty": "6",
+      "unit_price": "726.00",
+      "tax_rate": "0",
+      "amount": "4356.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #7",
+      "qty": "6",
+      "unit_price": "591.50",
+      "tax_rate": "28",
+      "amount": "3549.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #8",
+      "qty": "20",
+      "unit_price": "706.00",
+      "tax_rate": "5",
+      "amount": "14120.00"
+    },
+    {
+      "description": "Annual Support Retainer #9",
+      "qty": "13",
+      "unit_price": "1074.50",
+      "tax_rate": "0",
+      "amount": "13968.50"
+    },
+    {
+      "description": "SS Fastener Kit M8 #10",
+      "qty": "13",
+      "unit_price": "615.50",
+      "tax_rate": "28",
+      "amount": "8001.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "80644.00",
+  "cgst": "4796.27",
+  "sgst": "4796.27",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "90236.54",
+  "words_line": null,
+  "has_qr": false,
+  "template": "C",
+  "split": "hard",
+  "seed": 16
+}

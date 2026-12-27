@@ -1,0 +1,111 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "24BHGCX0651T1ZC",
+  "buyer_gstin": "14WPZCJ5322H1ZT",
+  "invoice_number": "VD-C-2026-0007",
+  "invoice_date": "26-11-2026",
+  "place_of_supply": "14-Manipur",
+  "line_items": [
+    {
+      "description": "Steel Flange DN50 #1",
+      "qty": "13",
+      "unit_price": "1404.50",
+      "tax_rate": "12",
+      "amount": "18258.50"
+    },
+    {
+      "description": "Hydraulic Pump Seal #2",
+      "qty": "7",
+      "unit_price": "212.50",
+      "tax_rate": "5",
+      "amount": "1487.50"
+    },
+    {
+      "description": "CNC Bearing Block #3",
+      "qty": "13",
+      "unit_price": "999.00",
+      "tax_rate": "12",
+      "amount": "12987.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #4",
+      "qty": "15",
+      "unit_price": "186.50",
+      "tax_rate": "5",
+      "amount": "2797.50"
+    },
+    {
+      "description": "Annual Support Retainer #5",
+      "qty": "15",
+      "unit_price": "87.50",
+      "tax_rate": "0",
+      "amount": "1312.50"
+    },
+    {
+      "description": "Freight & Packing Service #6",
+      "qty": "18",
+      "unit_price": "1041.50",
+      "tax_rate": "28",
+      "amount": "18747.00"
+    },
+    {
+      "description": "Control Relay 24VDC #7",
+      "qty": "15",
+      "unit_price": "327.00",
+      "tax_rate": "18",
+      "amount": "4905.00"
+    },
+    {
+      "description": "Annual Support Retainer #8",
+      "qty": "10",
+      "unit_price": "1013.00",
+      "tax_rate": "5",
+      "amount": "10130.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #9",
+      "qty": "10",
+      "unit_price": "1372.00",
+      "tax_rate": "0",
+      "amount": "13720.00"
+    },
+    {
+      "description": "Annual Support Retainer #10",
+      "qty": "5",
+      "unit_price": "489.00",
+      "tax_rate": "0",
+      "amount": "2445.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #11",
+      "qty": "10",
+      "unit_price": "1437.00",
+      "tax_rate": "18",
+      "amount": "14370.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #12",
+      "qty": "1",
+      "unit_price": "1407.00",
+      "tax_rate": "12",
+      "amount": "1407.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "102567.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "13357.72",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "215924.72",
+  "words_line": "Rupees One Lakh Fifteen Thousand Nine Hundred And Twenty-Four And Seventy-Two Paise Only",
+  "has_qr": false,
+  "template": "C",
+  "split": "words_mismatch",
+  "seed": 7,
+  "original_grand_total": "115924.72",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

@@ -1,0 +1,108 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "03UKWCF6725P1ZP",
+  "buyer_gstin": "03VDHCL6188Q1Z1",
+  "invoice_number": "VD-D-2026-0020",
+  "invoice_date": "10 Oct 2026",
+  "place_of_supply": "03-Punjab",
+  "line_items": [
+    {
+      "description": "Circuit Breaker MCB 32A #1",
+      "qty": "12",
+      "unit_price": "496.00",
+      "tax_rate": "18",
+      "amount": "5952.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #2",
+      "qty": "4",
+      "unit_price": "563.00",
+      "tax_rate": "5",
+      "amount": "2252.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #3",
+      "qty": "1",
+      "unit_price": "623.50",
+      "tax_rate": "5",
+      "amount": "623.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #4",
+      "qty": "18",
+      "unit_price": "858.50",
+      "tax_rate": "28",
+      "amount": "15453.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #5",
+      "qty": "10",
+      "unit_price": "1146.00",
+      "tax_rate": "0",
+      "amount": "11460.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #6",
+      "qty": "4",
+      "unit_price": "640.50",
+      "tax_rate": "5",
+      "amount": "2562.00"
+    },
+    {
+      "description": "CNC Bearing Block #7",
+      "qty": "18",
+      "unit_price": "58.00",
+      "tax_rate": "5",
+      "amount": "1044.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #8",
+      "qty": "16",
+      "unit_price": "212.00",
+      "tax_rate": "5",
+      "amount": "3392.00"
+    },
+    {
+      "description": "Annual Support Retainer #9",
+      "qty": "12",
+      "unit_price": "592.50",
+      "tax_rate": "12",
+      "amount": "7110.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #10",
+      "qty": "16",
+      "unit_price": "188.00",
+      "tax_rate": "5",
+      "amount": "3008.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #11",
+      "qty": "15",
+      "unit_price": "1335.50",
+      "tax_rate": "18",
+      "amount": "20032.50"
+    },
+    {
+      "description": "SS Fastener Kit M8 #12",
+      "qty": "7",
+      "unit_price": "614.00",
+      "tax_rate": "28",
+      "amount": "4298.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "77187.00",
+  "cgst": "5852.38",
+  "sgst": "5852.38",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "88891.77",
+  "words_line": null,
+  "has_qr": false,
+  "template": "D",
+  "split": "test",
+  "seed": 20
+}

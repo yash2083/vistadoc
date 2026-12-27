@@ -1,0 +1,59 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "15BLBCH0043M1Z7",
+  "buyer_gstin": "15EPMCD3053N1ZF",
+  "invoice_number": "VD-C-2026-0010",
+  "invoice_date": "01-10-2026",
+  "place_of_supply": "15-Mizoram",
+  "line_items": [
+    {
+      "description": "PVC Conduit Pipe 25mm #1",
+      "qty": "2",
+      "unit_price": "818.00",
+      "tax_rate": "5",
+      "amount": "1636.00"
+    },
+    {
+      "description": "Steel Flange DN50 #2",
+      "qty": "19",
+      "unit_price": "1406.00",
+      "tax_rate": "28",
+      "amount": "26714.00"
+    },
+    {
+      "description": "Freight & Packing Service #3",
+      "qty": "15",
+      "unit_price": "1313.50",
+      "tax_rate": "12",
+      "amount": "19702.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #4",
+      "qty": "2",
+      "unit_price": "978.00",
+      "tax_rate": "12",
+      "amount": "1956.00"
+    },
+    {
+      "description": "Steel Flange DN50 #5",
+      "qty": "6",
+      "unit_price": "1404.00",
+      "tax_rate": "0",
+      "amount": "8424.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "58432.50",
+  "cgst": "5080.37",
+  "sgst": "5080.37",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "68593.24",
+  "words_line": null,
+  "has_qr": true,
+  "template": "C",
+  "split": "test",
+  "seed": 10
+}

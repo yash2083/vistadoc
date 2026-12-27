@@ -1,0 +1,48 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "32PHDCM2656U1Z4",
+  "buyer_gstin": "28MDVCE1545W1ZW",
+  "invoice_number": "VD-C-2026-0007",
+  "invoice_date": "23-10-2026",
+  "place_of_supply": "28-Andhra Pradesh",
+  "line_items": [
+    {
+      "description": "Freight & Packing Service #1",
+      "qty": "11",
+      "unit_price": "1228.00",
+      "tax_rate": "12",
+      "amount": "13508.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #2",
+      "qty": "13",
+      "unit_price": "908.50",
+      "tax_rate": "28",
+      "amount": "11810.50"
+    },
+    {
+      "description": "SS Fastener Kit M8 #3",
+      "qty": "3",
+      "unit_price": "339.50",
+      "tax_rate": "28",
+      "amount": "1018.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "26337.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "5213.08",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "41550.08",
+  "words_line": null,
+  "has_qr": true,
+  "template": "C",
+  "split": "qr_edited",
+  "seed": 7,
+  "qr_grand_total": "31550.08",
+  "tamper_type": "qr_edited",
+  "expected_refuse": true
+}

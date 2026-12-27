@@ -1,0 +1,43 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "17PMWCY2210T1ZA",
+  "buyer_gstin": "30QBXCG2788D1ZV",
+  "invoice_number": "VD-D-2026-0023",
+  "invoice_date": "17 Aug 2026",
+  "place_of_supply": "30-Goa",
+  "line_items": [
+    {
+      "description": "SS Fastener Kit M8 #1",
+      "qty": "12",
+      "unit_price": "121.00",
+      "tax_rate": "5",
+      "amount": "1452.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #2",
+      "qty": "18",
+      "unit_price": "145.00",
+      "tax_rate": "18",
+      "amount": "2610.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "4062.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "542.40",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "4604.40",
+  "words_line": null,
+  "has_qr": true,
+  "template": "D",
+  "split": "test",
+  "seed": 23,
+  "degradation": {
+    "kind": "photocopy",
+    "param": 180,
+    "edge": null
+  }
+}

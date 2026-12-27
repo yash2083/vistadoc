@@ -1,0 +1,73 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "35NXUCM0003R1ZF",
+  "buyer_gstin": "31OIBCE2100N1ZD",
+  "invoice_number": "VD-E-2026-0042",
+  "invoice_date": "11/08/2026",
+  "place_of_supply": "31-Lakshadweep",
+  "line_items": [
+    {
+      "description": "Pressure Gauge 0-10 bar #1",
+      "qty": "12",
+      "unit_price": "1498.00",
+      "tax_rate": "18",
+      "amount": "17976.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #2",
+      "qty": "3",
+      "unit_price": "73.00",
+      "tax_rate": "5",
+      "amount": "219.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #3",
+      "qty": "8",
+      "unit_price": "1082.00",
+      "tax_rate": "18",
+      "amount": "8656.00"
+    },
+    {
+      "description": "CNC Bearing Block #4",
+      "qty": "14",
+      "unit_price": "780.50",
+      "tax_rate": "0",
+      "amount": "10927.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #5",
+      "qty": "4",
+      "unit_price": "57.50",
+      "tax_rate": "0",
+      "amount": "230.00"
+    },
+    {
+      "description": "CNC Bearing Block #6",
+      "qty": "18",
+      "unit_price": "1054.50",
+      "tax_rate": "12",
+      "amount": "18981.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #7",
+      "qty": "19",
+      "unit_price": "361.00",
+      "tax_rate": "0",
+      "amount": "6859.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "63848.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "7082.43",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "70930.43",
+  "words_line": "Rupees Seventy Thousand Nine Hundred And Thirty And Forty-Three Paise Only",
+  "has_qr": false,
+  "template": "E",
+  "split": "test",
+  "seed": 42
+}

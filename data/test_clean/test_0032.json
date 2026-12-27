@@ -1,0 +1,87 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "29WLBCN5106E1ZI",
+  "buyer_gstin": "13HIPCX1631K1ZH",
+  "invoice_number": "VD-D-2026-0032",
+  "invoice_date": "18 Oct 2026",
+  "place_of_supply": "13-Nagaland",
+  "line_items": [
+    {
+      "description": "Thermal Paste Tube 50g #1",
+      "qty": "20",
+      "unit_price": "61.00",
+      "tax_rate": "5",
+      "amount": "1220.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #2",
+      "qty": "19",
+      "unit_price": "1000.00",
+      "tax_rate": "12",
+      "amount": "19000.00"
+    },
+    {
+      "description": "Control Relay 24VDC #3",
+      "qty": "2",
+      "unit_price": "548.50",
+      "tax_rate": "28",
+      "amount": "1097.00"
+    },
+    {
+      "description": "Annual Support Retainer #4",
+      "qty": "11",
+      "unit_price": "80.50",
+      "tax_rate": "18",
+      "amount": "885.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #5",
+      "qty": "17",
+      "unit_price": "238.00",
+      "tax_rate": "12",
+      "amount": "4046.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #6",
+      "qty": "14",
+      "unit_price": "807.50",
+      "tax_rate": "12",
+      "amount": "11305.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #7",
+      "qty": "5",
+      "unit_price": "375.00",
+      "tax_rate": "28",
+      "amount": "1875.00"
+    },
+    {
+      "description": "CNC Bearing Block #8",
+      "qty": "13",
+      "unit_price": "1174.00",
+      "tax_rate": "28",
+      "amount": "15262.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #9",
+      "qty": "10",
+      "unit_price": "738.50",
+      "tax_rate": "18",
+      "amount": "7385.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "62075.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "10777.33",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "72852.83",
+  "words_line": null,
+  "has_qr": false,
+  "template": "D",
+  "split": "test",
+  "seed": 32
+}

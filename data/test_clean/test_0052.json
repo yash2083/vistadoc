@@ -1,0 +1,52 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "12UJSCC1233B1Z7",
+  "buyer_gstin": "06XATCM2337W1ZR",
+  "invoice_number": "VD-C-2026-0052",
+  "invoice_date": "31-08-2026",
+  "place_of_supply": "06-Haryana",
+  "line_items": [
+    {
+      "description": "CNC Bearing Block #1",
+      "qty": "20",
+      "unit_price": "1052.50",
+      "tax_rate": "18",
+      "amount": "21050.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #2",
+      "qty": "12",
+      "unit_price": "670.50",
+      "tax_rate": "18",
+      "amount": "8046.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #3",
+      "qty": "19",
+      "unit_price": "1251.00",
+      "tax_rate": "5",
+      "amount": "23769.00"
+    },
+    {
+      "description": "Annual Support Retainer #4",
+      "qty": "18",
+      "unit_price": "539.50",
+      "tax_rate": "5",
+      "amount": "9711.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "62576.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "6911.28",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "69487.28",
+  "words_line": "Rupees Sixty-Nine Thousand Four Hundred And Eighty-Seven And Twenty-Eight Paise Only",
+  "has_qr": false,
+  "template": "C",
+  "split": "test",
+  "seed": 52
+}

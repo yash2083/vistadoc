@@ -1,0 +1,50 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "20ETFCP7194P1ZP",
+  "buyer_gstin": "20GIYCA3128K1ZX",
+  "invoice_number": "VD-E-2026-0009",
+  "invoice_date": "09/08/2026",
+  "place_of_supply": "20-Jharkhand",
+  "line_items": [
+    {
+      "description": "Control Relay 24VDC #1",
+      "qty": "13",
+      "unit_price": "1393.00",
+      "tax_rate": "28",
+      "amount": "18109.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #2",
+      "qty": "5",
+      "unit_price": "1347.50",
+      "tax_rate": "12",
+      "amount": "6737.50"
+    },
+    {
+      "description": "Control Relay 24VDC #3",
+      "qty": "2",
+      "unit_price": "541.50",
+      "tax_rate": "12",
+      "amount": "1083.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "25929.50",
+  "cgst": "3004.49",
+  "sgst": "3004.49",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "31938.48",
+  "words_line": "Rupees Thirty-One Thousand Nine Hundred And Thirty-Eight And Forty-Eight Paise Only",
+  "has_qr": true,
+  "template": "E",
+  "split": "test",
+  "seed": 9,
+  "degradation": {
+    "kind": "jpeg",
+    "param": 15,
+    "edge": null
+  }
+}

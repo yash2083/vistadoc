@@ -1,0 +1,94 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "02RJNCT6347C1ZG",
+  "buyer_gstin": "23MAZCH7731B1Z4",
+  "invoice_number": "VD-E-2026-0048",
+  "invoice_date": "24/10/2026",
+  "place_of_supply": "23-Madhya Pradesh",
+  "line_items": [
+    {
+      "description": "Control Relay 24VDC #1",
+      "qty": "10",
+      "unit_price": "598.00",
+      "tax_rate": "5",
+      "amount": "5980.00"
+    },
+    {
+      "description": "Freight & Packing Service #2",
+      "qty": "5",
+      "unit_price": "612.50",
+      "tax_rate": "12",
+      "amount": "3062.50"
+    },
+    {
+      "description": "Steel Flange DN50 #3",
+      "qty": "16",
+      "unit_price": "675.00",
+      "tax_rate": "18",
+      "amount": "10800.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #4",
+      "qty": "8",
+      "unit_price": "1023.50",
+      "tax_rate": "18",
+      "amount": "8188.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #5",
+      "qty": "18",
+      "unit_price": "136.50",
+      "tax_rate": "18",
+      "amount": "2457.00"
+    },
+    {
+      "description": "CNC Bearing Block #6",
+      "qty": "18",
+      "unit_price": "70.50",
+      "tax_rate": "5",
+      "amount": "1269.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #7",
+      "qty": "8",
+      "unit_price": "797.50",
+      "tax_rate": "12",
+      "amount": "6380.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #8",
+      "qty": "8",
+      "unit_price": "570.50",
+      "tax_rate": "0",
+      "amount": "4564.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #9",
+      "qty": "20",
+      "unit_price": "409.50",
+      "tax_rate": "0",
+      "amount": "8190.00"
+    },
+    {
+      "description": "Control Relay 24VDC #10",
+      "qty": "6",
+      "unit_price": "1351.50",
+      "tax_rate": "18",
+      "amount": "8109.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "58999.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "6815.27",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "65814.77",
+  "words_line": null,
+  "has_qr": false,
+  "template": "E",
+  "split": "test",
+  "seed": 48
+}

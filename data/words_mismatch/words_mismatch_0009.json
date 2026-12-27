@@ -1,0 +1,48 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "30ZAUCM9186U1ZG",
+  "buyer_gstin": "30AFDCX8561W1Z4",
+  "invoice_number": "VD-E-2026-0009",
+  "invoice_date": "10/09/2026",
+  "place_of_supply": "30-Goa",
+  "line_items": [
+    {
+      "description": "Control Relay 24VDC #1",
+      "qty": "7",
+      "unit_price": "651.00",
+      "tax_rate": "12",
+      "amount": "4557.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #2",
+      "qty": "2",
+      "unit_price": "547.00",
+      "tax_rate": "0",
+      "amount": "1094.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #3",
+      "qty": "15",
+      "unit_price": "1154.50",
+      "tax_rate": "12",
+      "amount": "17317.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "22968.50",
+  "cgst": "1312.47",
+  "sgst": "1312.47",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "35593.44",
+  "words_line": "Rupees Twenty-Five Thousand Five Hundred And Ninety-Three And Forty-Four Paise Only",
+  "has_qr": false,
+  "template": "E",
+  "split": "words_mismatch",
+  "seed": 9,
+  "original_grand_total": "25593.44",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

@@ -1,0 +1,108 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "30HLBCH0976W1Z7",
+  "buyer_gstin": "30DXMCQ6835R1ZB",
+  "invoice_number": "VD-C-2026-0049",
+  "invoice_date": "05-11-2026",
+  "place_of_supply": "30-Goa",
+  "line_items": [
+    {
+      "description": "LED High-Bay Luminaire #1",
+      "qty": "7",
+      "unit_price": "166.00",
+      "tax_rate": "5",
+      "amount": "1162.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #2",
+      "qty": "16",
+      "unit_price": "885.00",
+      "tax_rate": "18",
+      "amount": "14160.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #3",
+      "qty": "17",
+      "unit_price": "582.00",
+      "tax_rate": "28",
+      "amount": "9894.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #4",
+      "qty": "4",
+      "unit_price": "517.00",
+      "tax_rate": "12",
+      "amount": "2068.00"
+    },
+    {
+      "description": "CNC Bearing Block #5",
+      "qty": "12",
+      "unit_price": "735.50",
+      "tax_rate": "28",
+      "amount": "8826.00"
+    },
+    {
+      "description": "CNC Bearing Block #6",
+      "qty": "12",
+      "unit_price": "1230.50",
+      "tax_rate": "5",
+      "amount": "14766.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #7",
+      "qty": "18",
+      "unit_price": "1023.50",
+      "tax_rate": "12",
+      "amount": "18423.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #8",
+      "qty": "16",
+      "unit_price": "1192.50",
+      "tax_rate": "18",
+      "amount": "19080.00"
+    },
+    {
+      "description": "Steel Flange DN50 #9",
+      "qty": "10",
+      "unit_price": "931.00",
+      "tax_rate": "28",
+      "amount": "9310.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #10",
+      "qty": "3",
+      "unit_price": "151.00",
+      "tax_rate": "0",
+      "amount": "453.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #11",
+      "qty": "4",
+      "unit_price": "1024.00",
+      "tax_rate": "0",
+      "amount": "4096.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #12",
+      "qty": "14",
+      "unit_price": "1211.00",
+      "tax_rate": "18",
+      "amount": "16954.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "119192.00",
+  "cgst": "10069.32",
+  "sgst": "10069.32",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "139330.64",
+  "words_line": "Rupees One Lakh Thirty-Nine Thousand Three Hundred And Thirty And Sixty-Four Paise Only",
+  "has_qr": false,
+  "template": "C",
+  "split": "test",
+  "seed": 49
+}

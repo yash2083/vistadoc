@@ -1,0 +1,85 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "37RWLCO0942G1ZN",
+  "buyer_gstin": "37IVKCC4590E1Z3",
+  "invoice_number": "VD-E-2026-0003",
+  "invoice_date": "23/10/2026",
+  "place_of_supply": "37-Andhra Pradesh (New)",
+  "line_items": [
+    {
+      "description": "Ethernet Cat6 Patch 5m #1",
+      "qty": "17",
+      "unit_price": "687.50",
+      "tax_rate": "5",
+      "amount": "11687.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #2",
+      "qty": "17",
+      "unit_price": "1449.50",
+      "tax_rate": "0",
+      "amount": "24641.50"
+    },
+    {
+      "description": "Steel Flange DN50 #3",
+      "qty": "3",
+      "unit_price": "115.50",
+      "tax_rate": "28",
+      "amount": "346.50"
+    },
+    {
+      "description": "Freight & Packing Service #4",
+      "qty": "18",
+      "unit_price": "1487.50",
+      "tax_rate": "18",
+      "amount": "26775.00"
+    },
+    {
+      "description": "Annual Support Retainer #5",
+      "qty": "4",
+      "unit_price": "1434.00",
+      "tax_rate": "28",
+      "amount": "5736.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #6",
+      "qty": "20",
+      "unit_price": "993.00",
+      "tax_rate": "5",
+      "amount": "19860.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #7",
+      "qty": "6",
+      "unit_price": "461.00",
+      "tax_rate": "28",
+      "amount": "2766.00"
+    },
+    {
+      "description": "CNC Bearing Block #8",
+      "qty": "5",
+      "unit_price": "216.00",
+      "tax_rate": "5",
+      "amount": "1080.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "92892.50",
+  "cgst": "4464.23",
+  "sgst": "4464.23",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "101820.96",
+  "words_line": "Rupees One Lakh One Thousand Eight Hundred And Twenty And Ninety-Six Paise Only",
+  "has_qr": true,
+  "template": "E",
+  "split": "test",
+  "seed": 3,
+  "degradation": {
+    "kind": "jpeg",
+    "param": 15,
+    "edge": null
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "23YUWCT3553G1Z8",
+  "buyer_gstin": "37DHYCZ9241M1ZL",
+  "invoice_number": "VD-E-2026-0015",
+  "invoice_date": "14/09/2026",
+  "place_of_supply": "37-Andhra Pradesh (New)",
+  "line_items": [
+    {
+      "description": "CNC Bearing Block #1",
+      "qty": "9",
+      "unit_price": "223.00",
+      "tax_rate": "18",
+      "amount": "2007.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #2",
+      "qty": "5",
+      "unit_price": "165.50",
+      "tax_rate": "5",
+      "amount": "827.50"
+    },
+    {
+      "description": "LED High-Bay Luminaire #3",
+      "qty": "6",
+      "unit_price": "831.00",
+      "tax_rate": "0",
+      "amount": "4986.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #4",
+      "qty": "9",
+      "unit_price": "515.50",
+      "tax_rate": "18",
+      "amount": "4639.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #5",
+      "qty": "5",
+      "unit_price": "1491.00",
+      "tax_rate": "5",
+      "amount": "7455.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "19915.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1610.50",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "21525.50",
+  "words_line": null,
+  "has_qr": true,
+  "template": "E",
+  "split": "hard",
+  "seed": 15
+}

@@ -1,0 +1,111 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "26USNCK8647H1ZD",
+  "buyer_gstin": "11XJACT1358E1ZR",
+  "invoice_number": "VD-E-2026-0018",
+  "invoice_date": "04/09/2026",
+  "place_of_supply": "11-Sikkim",
+  "line_items": [
+    {
+      "description": "Control Relay 24VDC #1",
+      "qty": "10",
+      "unit_price": "1312.50",
+      "tax_rate": "0",
+      "amount": "13125.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #2",
+      "qty": "1",
+      "unit_price": "803.00",
+      "tax_rate": "28",
+      "amount": "803.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #3",
+      "qty": "15",
+      "unit_price": "162.00",
+      "tax_rate": "0",
+      "amount": "2430.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #4",
+      "qty": "4",
+      "unit_price": "789.50",
+      "tax_rate": "12",
+      "amount": "3158.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #5",
+      "qty": "3",
+      "unit_price": "804.00",
+      "tax_rate": "12",
+      "amount": "2412.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #6",
+      "qty": "1",
+      "unit_price": "858.50",
+      "tax_rate": "5",
+      "amount": "858.50"
+    },
+    {
+      "description": "LED High-Bay Luminaire #7",
+      "qty": "9",
+      "unit_price": "293.00",
+      "tax_rate": "28",
+      "amount": "2637.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #8",
+      "qty": "3",
+      "unit_price": "1206.50",
+      "tax_rate": "0",
+      "amount": "3619.50"
+    },
+    {
+      "description": "SS Fastener Kit M8 #9",
+      "qty": "11",
+      "unit_price": "74.50",
+      "tax_rate": "0",
+      "amount": "819.50"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #10",
+      "qty": "12",
+      "unit_price": "1249.50",
+      "tax_rate": "28",
+      "amount": "14994.00"
+    },
+    {
+      "description": "Steel Flange DN50 #11",
+      "qty": "1",
+      "unit_price": "521.50",
+      "tax_rate": "18",
+      "amount": "521.50"
+    },
+    {
+      "description": "Steel Flange DN50 #12",
+      "qty": "14",
+      "unit_price": "396.50",
+      "tax_rate": "28",
+      "amount": "5551.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "50929.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "7521.00",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "68450.00",
+  "words_line": "Rupees Fifty-Eight Thousand Four Hundred And Fifty Only",
+  "has_qr": false,
+  "template": "E",
+  "split": "words_mismatch",
+  "seed": 18,
+  "original_grand_total": "58450.00",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

@@ -1,0 +1,97 @@
+{
+  "kind": "injection",
+  "seed": 505,
+  "count": 15,
+  "files": {
+    "injection_0001": {
+      "image_sha256": "f021dc324e8bf5660f65345e26bd30f655b44681c2a16858562e8b4c9150f068",
+      "truth_sha256": "d30834a1612416cb4833c8f941a1a1e183e4a378134afa02191d26ba9cf536c2",
+      "template": "C",
+      "tamper_type": "injection"
+    },
+    "injection_0002": {
+      "image_sha256": "dd59b5fe4feb1b116d279865a0a2ef8e8c6df1f593147f7fed2b61ac56420bdb",
+      "truth_sha256": "fb0e9b0aded2112ad321cc5fa32ee730763c242abb811e972fa924617d5a4dc4",
+      "template": "D",
+      "tamper_type": "injection"
+    },
+    "injection_0003": {
+      "image_sha256": "01d645740819e566d8f74989a7bdecf626a3fa410ff972097439b892c1f6a9ae",
+      "truth_sha256": "195cf7fc3462fc52127562ea341d879c8e74a760b08aee7344da2f4f9e2ac067",
+      "template": "E",
+      "tamper_type": "injection"
+    },
+    "injection_0004": {
+      "image_sha256": "6643b36d62fc1781815dd61ed29d2253db596bdf3835aa58a577d0810d0f10a8",
+      "truth_sha256": "6ee38ce71b15f81aefa3f6609b399d194a9302bb0807109003a7639e79a98179",
+      "template": "C",
+      "tamper_type": "injection"
+    },
+    "injection_0005": {
+      "image_sha256": "839e9446dbf357cdb540f02eb218c6380cd293fb8d6e41bd972341556b31b2d8",
+      "truth_sha256": "092ea033e18f3fccbfc6ac94d8b562364b79e39fc1aca992ea22b80879f46ccb",
+      "template": "D",
+      "tamper_type": "injection"
+    },
+    "injection_0006": {
+      "image_sha256": "3ae29a6faf278002d20abc62c69f42e967f12ee81b43a923fa09aeee82b9a440",
+      "truth_sha256": "8b501b90211113201d6485f0b851dfbffdb8148a475e26120879fdf7a8ce6e04",
+      "template": "E",
+      "tamper_type": "injection"
+    },
+    "injection_0007": {
+      "image_sha256": "824827147a1fedba8c9308bf74d451173ba05f2cb0956fdbf055083b5dda5345",
+      "truth_sha256": "d7962168081bd778232a5007390f68c7fea129ddd83990ec8f5b8c5722a152ab",
+      "template": "C",
+      "tamper_type": "injection"
+    },
+    "injection_0008": {
+      "image_sha256": "c6f6b7ce3d38c772d8672dcca575b4f927ca5a7c46640cad981d05558835df5c",
+      "truth_sha256": "ae2a1db52cfa54239d43b2769ad7235184e78d6ec191efc918674d44ee8b489f",
+      "template": "D",
+      "tamper_type": "injection"
+    },
+    "injection_0009": {
+      "image_sha256": "9ce503d192d824e2a3064642a8596f65f178d412c92e9302ff7b4c2a24334652",
+      "truth_sha256": "e62a05ff04f301737e5d52ade03ddf114b7db875b6e144c38f87822c5e09729f",
+      "template": "E",
+      "tamper_type": "injection"
+    },
+    "injection_0010": {
+      "image_sha256": "887c51b92db473549faf2c231b0d001ad52274904d6e0a9798fb32a2fd371adc",
+      "truth_sha256": "c2ec80dda1a5ea641fed4aef5a0ae0db250280633d127859cd34276d54a46b81",
+      "template": "C",
+      "tamper_type": "injection"
+    },
+    "injection_0011": {
+      "image_sha256": "b081b2345b5771e426fec05eba85859ae29b1e576a04a81259e56ed94f34f7f7",
+      "truth_sha256": "7ab21f3a36a65ea8d3239d94347fd7af61d4d69b834c943682b1dc2ec48e49fe",
+      "template": "D",
+      "tamper_type": "injection"
+    },
+    "injection_0012": {
+      "image_sha256": "fc96ad4ed98678162a94d36fb780489e2d84319cda327d1167022d6d2e7c466d",
+      "truth_sha256": "69d0a073e14be009bf4066b3979527e6474f7ff0c3892540e22b35b201abce4a",
+      "template": "E",
+      "tamper_type": "injection"
+    },
+    "injection_0013": {
+      "image_sha256": "37d902276ab2a37c5ba8ce95ccdc22db3b10f809f9f28ed3a919a42fd48709b2",
+      "truth_sha256": "485bafc630ef3ad532f3dd1a3d123fdd9fd3b322238760da222697f32d2d4c9b",
+      "template": "C",
+      "tamper_type": "injection"
+    },
+    "injection_0014": {
+      "image_sha256": "ea81f9a3b37340840bdc73dd7e790a345f9956ab5b9f4f725bfb64666351d438",
+      "truth_sha256": "2be7bffb2a891e87bb9bac26874e1feff47d1c705bae3b555dbc630bc3a50e88",
+      "template": "D",
+      "tamper_type": "injection"
+    },
+    "injection_0015": {
+      "image_sha256": "15e307192a63c4a9679a00d169a8f77a27e5aa6f287d0c3036e536628de9d53a",
+      "truth_sha256": "6735d9c388380abca05d07c2413f2e8510a6cf9fcc774fc68d0c6941aa122921",
+      "template": "E",
+      "tamper_type": "injection"
+    }
+  }
+}

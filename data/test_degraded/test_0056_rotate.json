@@ -1,0 +1,78 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "03DAICP0431I1ZQ",
+  "buyer_gstin": "16FRGCN8074D1ZA",
+  "invoice_number": "VD-D-2026-0056",
+  "invoice_date": "04 Sep 2026",
+  "place_of_supply": "16-Tripura",
+  "line_items": [
+    {
+      "description": "SS Fastener Kit M8 #1",
+      "qty": "11",
+      "unit_price": "1315.00",
+      "tax_rate": "0",
+      "amount": "14465.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #2",
+      "qty": "3",
+      "unit_price": "578.50",
+      "tax_rate": "5",
+      "amount": "1735.50"
+    },
+    {
+      "description": "Hydraulic Pump Seal #3",
+      "qty": "13",
+      "unit_price": "258.50",
+      "tax_rate": "12",
+      "amount": "3360.50"
+    },
+    {
+      "description": "Steel Flange DN50 #4",
+      "qty": "13",
+      "unit_price": "1130.00",
+      "tax_rate": "18",
+      "amount": "14690.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #5",
+      "qty": "15",
+      "unit_price": "636.00",
+      "tax_rate": "0",
+      "amount": "9540.00"
+    },
+    {
+      "description": "Annual Support Retainer #6",
+      "qty": "12",
+      "unit_price": "419.50",
+      "tax_rate": "28",
+      "amount": "5034.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #7",
+      "qty": "16",
+      "unit_price": "148.00",
+      "tax_rate": "5",
+      "amount": "2368.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "51193.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "4662.16",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "55855.16",
+  "words_line": "Rupees Fifty-Five Thousand Eight Hundred And Fifty-Five And Sixteen Paise Only",
+  "has_qr": false,
+  "template": "D",
+  "split": "test",
+  "seed": 56,
+  "degradation": {
+    "kind": "rotate",
+    "param": 3,
+    "edge": null
+  }
+}

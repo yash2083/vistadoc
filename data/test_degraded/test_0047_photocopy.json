@@ -1,0 +1,43 @@
+{
+  "seller_name": "Deccan Precision Tools LLP",
+  "seller_gstin": "02MOMCN8442Z1Z7",
+  "buyer_gstin": "02HEXCT2858R1ZW",
+  "invoice_number": "VD-D-2026-0047",
+  "invoice_date": "08 Aug 2026",
+  "place_of_supply": "02-Himachal Pradesh",
+  "line_items": [
+    {
+      "description": "Annual Support Retainer #1",
+      "qty": "6",
+      "unit_price": "1006.50",
+      "tax_rate": "28",
+      "amount": "6039.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #2",
+      "qty": "15",
+      "unit_price": "743.00",
+      "tax_rate": "12",
+      "amount": "11145.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "17184.00",
+  "cgst": "1514.16",
+  "sgst": "1514.16",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "20212.32",
+  "words_line": null,
+  "has_qr": true,
+  "template": "D",
+  "split": "test",
+  "seed": 47,
+  "degradation": {
+    "kind": "photocopy",
+    "param": 180,
+    "edge": null
+  }
+}

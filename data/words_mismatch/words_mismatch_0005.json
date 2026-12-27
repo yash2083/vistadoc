@@ -1,0 +1,55 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "32KYLCZ7739W1ZB",
+  "buyer_gstin": "15PBKCD7882N1ZE",
+  "invoice_number": "VD-D-2026-0005",
+  "invoice_date": "23 Nov 2026",
+  "place_of_supply": "15-Mizoram",
+  "line_items": [
+    {
+      "description": "LED High-Bay Luminaire #1",
+      "qty": "11",
+      "unit_price": "1378.50",
+      "tax_rate": "5",
+      "amount": "15163.50"
+    },
+    {
+      "description": "Freight & Packing Service #2",
+      "qty": "10",
+      "unit_price": "242.00",
+      "tax_rate": "28",
+      "amount": "2420.00"
+    },
+    {
+      "description": "Steel Flange DN50 #3",
+      "qty": "15",
+      "unit_price": "128.00",
+      "tax_rate": "18",
+      "amount": "1920.00"
+    },
+    {
+      "description": "Annual Support Retainer #4",
+      "qty": "19",
+      "unit_price": "876.50",
+      "tax_rate": "5",
+      "amount": "16653.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "36157.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2614.06",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "48771.06",
+  "words_line": "Rupees Thirty-Eight Thousand Seven Hundred And Seventy-One And Six Paise Only",
+  "has_qr": false,
+  "template": "D",
+  "split": "words_mismatch",
+  "seed": 5,
+  "original_grand_total": "38771.06",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

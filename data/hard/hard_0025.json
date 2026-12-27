@@ -1,0 +1,38 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "12IEXCZ8109F1ZH",
+  "buyer_gstin": "04ZQSCV2937R1ZS",
+  "invoice_number": "VD-C-2026-0025",
+  "invoice_date": "26-10-2026",
+  "place_of_supply": "04-Chandigarh",
+  "line_items": [
+    {
+      "description": "CNC Bearing Block #1",
+      "qty": "3",
+      "unit_price": "848.00",
+      "tax_rate": "5",
+      "amount": "2544.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #2",
+      "qty": "17",
+      "unit_price": "786.50",
+      "tax_rate": "5",
+      "amount": "13370.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "15914.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "795.73",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "16710.23",
+  "words_line": null,
+  "has_qr": false,
+  "template": "C",
+  "split": "hard",
+  "seed": 25
+}

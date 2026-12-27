@@ -1,0 +1,45 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "09YGHCS2543Z1Z8",
+  "buyer_gstin": "09JUPCK6799O1ZQ",
+  "invoice_number": "VD-C-2026-0013",
+  "invoice_date": "20-10-2026",
+  "place_of_supply": "09-Uttar Pradesh",
+  "line_items": [
+    {
+      "description": "Pressure Gauge 0-10 bar #1",
+      "qty": "10",
+      "unit_price": "752.50",
+      "tax_rate": "18",
+      "amount": "7525.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #2",
+      "qty": "19",
+      "unit_price": "1065.00",
+      "tax_rate": "5",
+      "amount": "20235.00"
+    },
+    {
+      "description": "CNC Bearing Block #3",
+      "qty": "8",
+      "unit_price": "1397.50",
+      "tax_rate": "5",
+      "amount": "11180.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "38940.00",
+  "cgst": "1462.62",
+  "sgst": "1462.62",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "41865.25",
+  "words_line": "Rupees Forty-One Thousand Eight Hundred And Sixty-Five And Twenty-Five Paise Only",
+  "has_qr": true,
+  "template": "C",
+  "split": "hard",
+  "seed": 13
+}

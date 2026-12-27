@@ -1,0 +1,114 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "11HUGCK2406Y1ZS",
+  "buyer_gstin": "11SKLCW6301K1ZA",
+  "invoice_number": "VD-E-2026-0012",
+  "invoice_date": "10/08/2026",
+  "place_of_supply": "11-Sikkim",
+  "line_items": [
+    {
+      "description": "Circuit Breaker MCB 32A #1",
+      "qty": "6",
+      "unit_price": "1133.50",
+      "tax_rate": "5",
+      "amount": "6801.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #2",
+      "qty": "10",
+      "unit_price": "1133.50",
+      "tax_rate": "28",
+      "amount": "11335.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #3",
+      "qty": "8",
+      "unit_price": "1181.00",
+      "tax_rate": "28",
+      "amount": "9448.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #4",
+      "qty": "3",
+      "unit_price": "445.00",
+      "tax_rate": "5",
+      "amount": "1335.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #5",
+      "qty": "18",
+      "unit_price": "434.00",
+      "tax_rate": "18",
+      "amount": "7812.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #6",
+      "qty": "20",
+      "unit_price": "351.50",
+      "tax_rate": "18",
+      "amount": "7030.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #7",
+      "qty": "10",
+      "unit_price": "426.50",
+      "tax_rate": "5",
+      "amount": "4265.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #8",
+      "qty": "6",
+      "unit_price": "1072.00",
+      "tax_rate": "18",
+      "amount": "6432.00"
+    },
+    {
+      "description": "Annual Support Retainer #9",
+      "qty": "2",
+      "unit_price": "400.50",
+      "tax_rate": "12",
+      "amount": "801.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #10",
+      "qty": "3",
+      "unit_price": "1216.00",
+      "tax_rate": "12",
+      "amount": "3648.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #11",
+      "qty": "1",
+      "unit_price": "64.50",
+      "tax_rate": "12",
+      "amount": "64.50"
+    },
+    {
+      "description": "CNC Bearing Block #12",
+      "qty": "5",
+      "unit_price": "596.50",
+      "tax_rate": "5",
+      "amount": "2982.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "61954.00",
+  "cgst": "5479.68",
+  "sgst": "5479.68",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "72913.36",
+  "words_line": null,
+  "has_qr": false,
+  "template": "E",
+  "split": "test",
+  "seed": 12,
+  "degradation": {
+    "kind": "crop",
+    "param": 0.1,
+    "edge": "right"
+  },
+  "expected_abstain": true
+}

@@ -1,0 +1,99 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "12SLUCV2542X1Z5",
+  "buyer_gstin": "05LJCCH8552L1ZH",
+  "invoice_number": "VD-E-2026-0039",
+  "invoice_date": "01/11/2026",
+  "place_of_supply": "05-Uttarakhand",
+  "line_items": [
+    {
+      "description": "Control Relay 24VDC #1",
+      "qty": "4",
+      "unit_price": "278.50",
+      "tax_rate": "12",
+      "amount": "1114.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #2",
+      "qty": "18",
+      "unit_price": "878.00",
+      "tax_rate": "5",
+      "amount": "15804.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #3",
+      "qty": "17",
+      "unit_price": "1415.00",
+      "tax_rate": "28",
+      "amount": "24055.00"
+    },
+    {
+      "description": "Steel Flange DN50 #4",
+      "qty": "9",
+      "unit_price": "321.00",
+      "tax_rate": "18",
+      "amount": "2889.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #5",
+      "qty": "19",
+      "unit_price": "541.00",
+      "tax_rate": "18",
+      "amount": "10279.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #6",
+      "qty": "13",
+      "unit_price": "1414.50",
+      "tax_rate": "12",
+      "amount": "18388.50"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #7",
+      "qty": "13",
+      "unit_price": "657.50",
+      "tax_rate": "5",
+      "amount": "8547.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #8",
+      "qty": "5",
+      "unit_price": "920.00",
+      "tax_rate": "18",
+      "amount": "4600.00"
+    },
+    {
+      "description": "Annual Support Retainer #9",
+      "qty": "3",
+      "unit_price": "161.50",
+      "tax_rate": "5",
+      "amount": "484.50"
+    },
+    {
+      "description": "CNC Bearing Block #10",
+      "qty": "17",
+      "unit_price": "1065.00",
+      "tax_rate": "28",
+      "amount": "18105.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "104266.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "18585.15",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "122851.65",
+  "words_line": null,
+  "has_qr": false,
+  "template": "E",
+  "split": "test",
+  "seed": 39,
+  "degradation": {
+    "kind": "jpeg",
+    "param": 15,
+    "edge": null
+  }
+}

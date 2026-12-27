@@ -1,0 +1,78 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "02ZPECV3966I1ZN",
+  "buyer_gstin": "02ZZOCJ5034O1Z6",
+  "invoice_number": "VD-C-2026-0046",
+  "invoice_date": "15-09-2026",
+  "place_of_supply": "02-Himachal Pradesh",
+  "line_items": [
+    {
+      "description": "SS Fastener Kit M8 #1",
+      "qty": "5",
+      "unit_price": "941.00",
+      "tax_rate": "0",
+      "amount": "4705.00"
+    },
+    {
+      "description": "Steel Flange DN50 #2",
+      "qty": "3",
+      "unit_price": "878.00",
+      "tax_rate": "18",
+      "amount": "2634.00"
+    },
+    {
+      "description": "Freight & Packing Service #3",
+      "qty": "10",
+      "unit_price": "898.00",
+      "tax_rate": "12",
+      "amount": "8980.00"
+    },
+    {
+      "description": "Control Relay 24VDC #4",
+      "qty": "2",
+      "unit_price": "1471.50",
+      "tax_rate": "0",
+      "amount": "2943.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #5",
+      "qty": "11",
+      "unit_price": "727.00",
+      "tax_rate": "0",
+      "amount": "7997.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #6",
+      "qty": "10",
+      "unit_price": "344.50",
+      "tax_rate": "5",
+      "amount": "3445.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #7",
+      "qty": "7",
+      "unit_price": "338.50",
+      "tax_rate": "18",
+      "amount": "2369.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "33073.50",
+  "cgst": "1075.24",
+  "sgst": "1075.24",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "35223.98",
+  "words_line": null,
+  "has_qr": true,
+  "template": "C",
+  "split": "test",
+  "seed": 46,
+  "degradation": {
+    "kind": "contrast",
+    "param": 0.7,
+    "edge": null
+  }
+}

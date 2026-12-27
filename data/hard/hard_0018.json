@@ -1,0 +1,52 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "25EOZCH5842L1ZU",
+  "buyer_gstin": "04QZRCW2076O1ZR",
+  "invoice_number": "VD-E-2026-0018",
+  "invoice_date": "18/11/2026",
+  "place_of_supply": "04-Chandigarh",
+  "line_items": [
+    {
+      "description": "Freight & Packing Service #1",
+      "qty": "3",
+      "unit_price": "463.00",
+      "tax_rate": "12",
+      "amount": "1389.00"
+    },
+    {
+      "description": "Annual Support Retainer #2",
+      "qty": "3",
+      "unit_price": "732.50",
+      "tax_rate": "12",
+      "amount": "2197.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #3",
+      "qty": "3",
+      "unit_price": "748.50",
+      "tax_rate": "12",
+      "amount": "2245.50"
+    },
+    {
+      "description": "Hydraulic Pump Seal #4",
+      "qty": "2",
+      "unit_price": "731.00",
+      "tax_rate": "5",
+      "amount": "1462.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "7294.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "772.94",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "8066.94",
+  "words_line": null,
+  "has_qr": false,
+  "template": "E",
+  "split": "hard",
+  "seed": 18
+}

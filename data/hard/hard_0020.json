@@ -1,0 +1,108 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "18EMECW8885L1ZI",
+  "buyer_gstin": null,
+  "invoice_number": "VD-D-2026-0020",
+  "invoice_date": "28 Oct 2026",
+  "place_of_supply": "18-Assam",
+  "line_items": [
+    {
+      "description": "Circuit Breaker MCB 32A #1",
+      "qty": "18",
+      "unit_price": "1457.00",
+      "tax_rate": "5",
+      "amount": "26226.00"
+    },
+    {
+      "description": "Freight & Packing Service #2",
+      "qty": "17",
+      "unit_price": "140.00",
+      "tax_rate": "5",
+      "amount": "2380.00"
+    },
+    {
+      "description": "Control Relay 24VDC #3",
+      "qty": "9",
+      "unit_price": "350.00",
+      "tax_rate": "0",
+      "amount": "3150.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #4",
+      "qty": "5",
+      "unit_price": "773.00",
+      "tax_rate": "5",
+      "amount": "3865.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #5",
+      "qty": "5",
+      "unit_price": "710.50",
+      "tax_rate": "12",
+      "amount": "3552.50"
+    },
+    {
+      "description": "Hydraulic Pump Seal #6",
+      "qty": "9",
+      "unit_price": "1476.50",
+      "tax_rate": "18",
+      "amount": "13288.50"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #7",
+      "qty": "2",
+      "unit_price": "1420.00",
+      "tax_rate": "0",
+      "amount": "2840.00"
+    },
+    {
+      "description": "Freight & Packing Service #8",
+      "qty": "7",
+      "unit_price": "1345.50",
+      "tax_rate": "18",
+      "amount": "9418.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #9",
+      "qty": "2",
+      "unit_price": "1404.50",
+      "tax_rate": "18",
+      "amount": "2809.00"
+    },
+    {
+      "description": "Freight & Packing Service #10",
+      "qty": "10",
+      "unit_price": "137.50",
+      "tax_rate": "5",
+      "amount": "1375.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #11",
+      "qty": "4",
+      "unit_price": "830.50",
+      "tax_rate": "0",
+      "amount": "3322.00"
+    },
+    {
+      "description": "Freight & Packing Service #12",
+      "qty": "19",
+      "unit_price": "1462.50",
+      "tax_rate": "0",
+      "amount": "27787.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "100014.00",
+  "cgst": "3355.74",
+  "sgst": "3355.74",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "106725.48",
+  "words_line": null,
+  "has_qr": true,
+  "template": "D",
+  "split": "hard",
+  "seed": 20
+}

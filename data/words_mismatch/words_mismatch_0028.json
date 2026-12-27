@@ -1,0 +1,90 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "08SFZCY5619F1ZS",
+  "buyer_gstin": "21VYMCJ0927D1Z1",
+  "invoice_number": "VD-C-2026-0028",
+  "invoice_date": "08-11-2026",
+  "place_of_supply": "21-Orissa",
+  "line_items": [
+    {
+      "description": "LED High-Bay Luminaire #1",
+      "qty": "14",
+      "unit_price": "615.50",
+      "tax_rate": "5",
+      "amount": "8617.00"
+    },
+    {
+      "description": "Steel Flange DN50 #2",
+      "qty": "18",
+      "unit_price": "1206.50",
+      "tax_rate": "5",
+      "amount": "21717.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #3",
+      "qty": "11",
+      "unit_price": "965.00",
+      "tax_rate": "28",
+      "amount": "10615.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #4",
+      "qty": "11",
+      "unit_price": "317.00",
+      "tax_rate": "0",
+      "amount": "3487.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #5",
+      "qty": "7",
+      "unit_price": "220.00",
+      "tax_rate": "12",
+      "amount": "1540.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #6",
+      "qty": "1",
+      "unit_price": "1413.50",
+      "tax_rate": "12",
+      "amount": "1413.50"
+    },
+    {
+      "description": "SS Fastener Kit M8 #7",
+      "qty": "14",
+      "unit_price": "614.00",
+      "tax_rate": "5",
+      "amount": "8596.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #8",
+      "qty": "6",
+      "unit_price": "1228.00",
+      "tax_rate": "28",
+      "amount": "7368.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #9",
+      "qty": "12",
+      "unit_price": "322.00",
+      "tax_rate": "18",
+      "amount": "3864.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "67217.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "8031.68",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "85249.18",
+  "words_line": "Rupees Seventy-Five Thousand Two Hundred And Forty-Nine And Eighteen Paise Only",
+  "has_qr": false,
+  "template": "C",
+  "split": "words_mismatch",
+  "seed": 28,
+  "original_grand_total": "75249.18",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

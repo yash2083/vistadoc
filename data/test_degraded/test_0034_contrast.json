@@ -1,0 +1,36 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "24AMVCG3909D1ZU",
+  "buyer_gstin": "34YWJCO5413H1ZM",
+  "invoice_number": "VD-C-2026-0034",
+  "invoice_date": "13-09-2026",
+  "place_of_supply": "34-Puducherry",
+  "line_items": [
+    {
+      "description": "Control Relay 24VDC #1",
+      "qty": "6",
+      "unit_price": "1440.50",
+      "tax_rate": "0",
+      "amount": "8643.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "8643.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "0.00",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "8643.00",
+  "words_line": "Rupees Eight Thousand Six Hundred And Forty-Three Only",
+  "has_qr": false,
+  "template": "C",
+  "split": "test",
+  "seed": 34,
+  "degradation": {
+    "kind": "contrast",
+    "param": 0.7,
+    "edge": null
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "07BHLCK3712Y1Z6",
+  "buyer_gstin": "07OIICK7412L1ZE",
+  "invoice_number": "VD-E-2026-0021",
+  "invoice_date": "26/09/2026",
+  "place_of_supply": "07-Delhi",
+  "line_items": [
+    {
+      "description": "Ethernet Cat6 Patch 5m #1",
+      "qty": "16",
+      "unit_price": "701.00",
+      "tax_rate": "12",
+      "amount": "11216.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #2",
+      "qty": "20",
+      "unit_price": "1237.50",
+      "tax_rate": "18",
+      "amount": "24750.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #3",
+      "qty": "6",
+      "unit_price": "706.50",
+      "tax_rate": "5",
+      "amount": "4239.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #4",
+      "qty": "19",
+      "unit_price": "300.00",
+      "tax_rate": "12",
+      "amount": "5700.00"
+    },
+    {
+      "description": "CNC Bearing Block #5",
+      "qty": "20",
+      "unit_price": "1200.00",
+      "tax_rate": "28",
+      "amount": "24000.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #6",
+      "qty": "18",
+      "unit_price": "1167.50",
+      "tax_rate": "18",
+      "amount": "21015.00"
+    },
+    {
+      "description": "CNC Bearing Block #7",
+      "qty": "16",
+      "unit_price": "567.00",
+      "tax_rate": "12",
+      "amount": "9072.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "99992.00",
+  "cgst": "9144.10",
+  "sgst": "9144.10",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "118280.21",
+  "words_line": null,
+  "has_qr": false,
+  "template": "E",
+  "split": "test",
+  "seed": 21
+}

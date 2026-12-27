@@ -1,0 +1,57 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "36MOLCY2557W1ZW",
+  "buyer_gstin": "05VNKCR3084T1Z8",
+  "invoice_number": "VD-D-2026-0041",
+  "invoice_date": "17 Aug 2026",
+  "place_of_supply": "05-Uttarakhand",
+  "line_items": [
+    {
+      "description": "Circuit Breaker MCB 32A #1",
+      "qty": "2",
+      "unit_price": "86.00",
+      "tax_rate": "5",
+      "amount": "172.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #2",
+      "qty": "4",
+      "unit_price": "1381.50",
+      "tax_rate": "18",
+      "amount": "5526.00"
+    },
+    {
+      "description": "CNC Bearing Block #3",
+      "qty": "4",
+      "unit_price": "327.00",
+      "tax_rate": "12",
+      "amount": "1308.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #4",
+      "qty": "15",
+      "unit_price": "534.50",
+      "tax_rate": "0",
+      "amount": "8017.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "15023.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1160.24",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "16183.74",
+  "words_line": null,
+  "has_qr": true,
+  "template": "D",
+  "split": "test",
+  "seed": 41,
+  "degradation": {
+    "kind": "photocopy",
+    "param": 180,
+    "edge": null
+  }
+}

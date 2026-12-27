@@ -1,0 +1,80 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "25UVUCG0590K1ZD",
+  "buyer_gstin": "09PZDCY6933E1Z9",
+  "invoice_number": "VD-C-2026-0007",
+  "invoice_date": "11-08-2026",
+  "place_of_supply": "09-Uttar Pradesh",
+  "line_items": [
+    {
+      "description": "Steel Flange DN50 #1",
+      "qty": "13",
+      "unit_price": "794.50",
+      "tax_rate": "28",
+      "amount": "10328.50"
+    },
+    {
+      "description": "Steel Flange DN50 #2",
+      "qty": "7",
+      "unit_price": "713.00",
+      "tax_rate": "12",
+      "amount": "4991.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #3",
+      "qty": "15",
+      "unit_price": "371.00",
+      "tax_rate": "5",
+      "amount": "5565.00"
+    },
+    {
+      "description": "CNC Bearing Block #4",
+      "qty": "12",
+      "unit_price": "1431.50",
+      "tax_rate": "12",
+      "amount": "17178.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #5",
+      "qty": "13",
+      "unit_price": "1228.00",
+      "tax_rate": "12",
+      "amount": "15964.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #6",
+      "qty": "12",
+      "unit_price": "601.50",
+      "tax_rate": "28",
+      "amount": "7218.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #7",
+      "qty": "13",
+      "unit_price": "1345.50",
+      "tax_rate": "5",
+      "amount": "17491.50"
+    },
+    {
+      "description": "CNC Bearing Block #8",
+      "qty": "14",
+      "unit_price": "97.50",
+      "tax_rate": "18",
+      "amount": "1365.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "80101.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "10887.51",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "90988.51",
+  "words_line": null,
+  "has_qr": false,
+  "template": "C",
+  "split": "hard",
+  "seed": 7
+}

@@ -1,0 +1,71 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "13OJGCD5383V1ZY",
+  "buyer_gstin": "36IMZCM3754N1ZJ",
+  "invoice_number": "VD-C-2026-0001",
+  "invoice_date": "22-08-2026",
+  "place_of_supply": "36-Telangana",
+  "line_items": [
+    {
+      "description": "LED High-Bay Luminaire #1",
+      "qty": "15",
+      "unit_price": "149.00",
+      "tax_rate": "28",
+      "amount": "2235.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #2",
+      "qty": "20",
+      "unit_price": "504.00",
+      "tax_rate": "12",
+      "amount": "10080.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #3",
+      "qty": "7",
+      "unit_price": "723.50",
+      "tax_rate": "18",
+      "amount": "5064.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #4",
+      "qty": "9",
+      "unit_price": "445.50",
+      "tax_rate": "5",
+      "amount": "4009.50"
+    },
+    {
+      "description": "LED High-Bay Luminaire #5",
+      "qty": "15",
+      "unit_price": "1150.00",
+      "tax_rate": "12",
+      "amount": "17250.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #6",
+      "qty": "16",
+      "unit_price": "717.50",
+      "tax_rate": "5",
+      "amount": "11480.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "50119.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "5591.49",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "55710.49",
+  "words_line": "Rupees Fifty-Five Thousand Seven Hundred And Ten And Forty-Nine Paise Only",
+  "has_qr": true,
+  "template": "C",
+  "split": "test",
+  "seed": 1,
+  "degradation": {
+    "kind": "blur",
+    "param": 0.8,
+    "edge": null
+  }
+}

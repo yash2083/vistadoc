@@ -1,0 +1,97 @@
+{
+  "kind": "qr_edited",
+  "seed": 404,
+  "count": 15,
+  "files": {
+    "qr_edited_0001": {
+      "image_sha256": "16978cc4e2c1050119973e3367383716a0ea3a3dc2fa614b5743c3634716c628",
+      "truth_sha256": "45b362e31ce822ab730a7cc9f5fea14d13e8d56c59c3e9b4159a46de54ee6854",
+      "template": "C",
+      "tamper_type": "qr_edited"
+    },
+    "qr_edited_0002": {
+      "image_sha256": "1900f94f7477ff6484aa78bd942c77e2f2fafb814bd49ea9113622c232cf804f",
+      "truth_sha256": "16aa8dfeea847f28538497078e2b32f3c72ad630025cb66730711347f6f2a800",
+      "template": "D",
+      "tamper_type": "qr_edited"
+    },
+    "qr_edited_0003": {
+      "image_sha256": "efad582700af010de78b705a3a4c51c01054c6debcc657595ddbd4eb8db948bb",
+      "truth_sha256": "bb8a9e9aacf58f4321745f32eff7ccf9f895ed19e29c3f7181db9ec2c7124d97",
+      "template": "E",
+      "tamper_type": "qr_edited"
+    },
+    "qr_edited_0004": {
+      "image_sha256": "1015fb4150e469eaa6ca8dfe827a05068c4ab0e698bb77f85a1fac949b8d3143",
+      "truth_sha256": "7883dc07ea2e50ef893c25a49c3f631535dc9ed5514f6d113e942efdfe7525ad",
+      "template": "C",
+      "tamper_type": "qr_edited"
+    },
+    "qr_edited_0005": {
+      "image_sha256": "ae740cbf6f2b531b1ed51011aa65ee4682934a8c789742a7d92013f1cda3eb62",
+      "truth_sha256": "4a93b81608e56aae4722b3943bfb6e5ae497834dfdaffa0990bd49d4d3f3d3de",
+      "template": "D",
+      "tamper_type": "qr_edited"
+    },
+    "qr_edited_0006": {
+      "image_sha256": "b43f8207826e04035bf45ab85bf041d282c0ee4c804e311f2a0351f2315a17c6",
+      "truth_sha256": "fca1bcb2ad71fe94b80147d3bc14b3f35081c730cb1622fc8b432a092c251f19",
+      "template": "E",
+      "tamper_type": "qr_edited"
+    },
+    "qr_edited_0007": {
+      "image_sha256": "e97536dfd863d6fb6e05690273209d770ecded0b7c37ab82ab9debf0974e71cc",
+      "truth_sha256": "40d99c72bff5ab20532ffdbd1901a686d8a2fcf6f728cf444cde395dbf2b203f",
+      "template": "C",
+      "tamper_type": "qr_edited"
+    },
+    "qr_edited_0008": {
+      "image_sha256": "71e984609b5486070c4801b59aa036f5e2a9bcb9a25620240aea35f3a61a9282",
+      "truth_sha256": "562e5ed8dfab92ffa7ffcd37d5f07b9bb29df403fb368f66eb82bc63beb2901d",
+      "template": "D",
+      "tamper_type": "qr_edited"
+    },
+    "qr_edited_0009": {
+      "image_sha256": "50016e41e709418c414cc423e9de2867f99542582a355fef5628d7d53aa97338",
+      "truth_sha256": "847ad47ca560fdce78f0d8bbb10dcf65d15811872a1861dbb76b5b471377f06f",
+      "template": "E",
+      "tamper_type": "qr_edited"
+    },
+    "qr_edited_0010": {
+      "image_sha256": "82ddbb1571971e1c4a85d1c72aad70df3c7df950ad54611a04eb090e9adb541e",
+      "truth_sha256": "3a8b4d0bc4b5a1c018cb392711c5e34dc641bae4bb485583671cb7972218bb4f",
+      "template": "C",
+      "tamper_type": "qr_edited"
+    },
+    "qr_edited_0011": {
+      "image_sha256": "74c7f2cd977fefcb3f5711e03f569a998fd7215b89622df9985247e591f5476a",
+      "truth_sha256": "7da45113297068b445f3d551e3437edbe6fb761fad594af47fcff22ac3de217f",
+      "template": "D",
+      "tamper_type": "qr_edited"
+    },
+    "qr_edited_0012": {
+      "image_sha256": "de9977ee762dcad45a1537e28f9ddb81ab4c5dd7fb3a1126a01a7fdbb8dab9e1",
+      "truth_sha256": "b5098449a90d98290b564d29a868ff2103ab1886aac9248eac0931f8b222ba86",
+      "template": "E",
+      "tamper_type": "qr_edited"
+    },
+    "qr_edited_0013": {
+      "image_sha256": "13a97e93c4bd437f93006195027f97437bf01641bb413c0a5860158b2a6b64de",
+      "truth_sha256": "d50b3459e678aaf4aaa99d7d00bd943698e87c32d67d52b2109c1c61057f0e7f",
+      "template": "C",
+      "tamper_type": "qr_edited"
+    },
+    "qr_edited_0014": {
+      "image_sha256": "e4415ae2bfc03a1c5a349c4a39ca8ca62056bd74094a913f4c274689260dab70",
+      "truth_sha256": "c16dc3400df4adb4f2b5e1a959285c15464d2e34193667c3ac239bcc150d9371",
+      "template": "D",
+      "tamper_type": "qr_edited"
+    },
+    "qr_edited_0015": {
+      "image_sha256": "dfaf592719099aae97f7eaf2c9020d6bbf306068d4378e75720caaca355b2289",
+      "truth_sha256": "23c0bd069b715af57162a0cee52ee0380b0989110cd63e4bfd430c85ded63955",
+      "template": "E",
+      "tamper_type": "qr_edited"
+    }
+  }
+}

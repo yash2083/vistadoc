@@ -1,0 +1,62 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "31GGLCK9183T1Z1",
+  "buyer_gstin": "31PZACP4533K1ZT",
+  "invoice_number": "VD-D-2026-0014",
+  "invoice_date": "28 Nov 2026",
+  "place_of_supply": "31-Lakshadweep",
+  "line_items": [
+    {
+      "description": "Copper Cable 2.5mm (Coil) #1",
+      "qty": "20",
+      "unit_price": "1103.50",
+      "tax_rate": "0",
+      "amount": "22070.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #2",
+      "qty": "1",
+      "unit_price": "870.00",
+      "tax_rate": "28",
+      "amount": "870.00"
+    },
+    {
+      "description": "Annual Support Retainer #3",
+      "qty": "1",
+      "unit_price": "337.50",
+      "tax_rate": "18",
+      "amount": "337.50"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #4",
+      "qty": "19",
+      "unit_price": "295.50",
+      "tax_rate": "5",
+      "amount": "5614.50"
+    },
+    {
+      "description": "Industrial Valve Assembly #5",
+      "qty": "4",
+      "unit_price": "277.50",
+      "tax_rate": "5",
+      "amount": "1110.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "30002.00",
+  "cgst": "320.29",
+  "sgst": "320.29",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "40642.58",
+  "words_line": "Rupees Thirty Thousand Six Hundred And Forty-Two And Fifty-Eight Paise Only",
+  "has_qr": false,
+  "template": "D",
+  "split": "words_mismatch",
+  "seed": 14,
+  "original_grand_total": "30642.58",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

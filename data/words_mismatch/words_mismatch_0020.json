@@ -1,0 +1,90 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "32WAUCM7067N1Z1",
+  "buyer_gstin": "02MHWCN4821J1ZH",
+  "invoice_number": "VD-D-2026-0020",
+  "invoice_date": "15 Nov 2026",
+  "place_of_supply": "02-Himachal Pradesh",
+  "line_items": [
+    {
+      "description": "Freight & Packing Service #1",
+      "qty": "14",
+      "unit_price": "859.50",
+      "tax_rate": "18",
+      "amount": "12033.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #2",
+      "qty": "20",
+      "unit_price": "555.50",
+      "tax_rate": "18",
+      "amount": "11110.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #3",
+      "qty": "2",
+      "unit_price": "774.50",
+      "tax_rate": "18",
+      "amount": "1549.00"
+    },
+    {
+      "description": "SS Fastener Kit M8 #4",
+      "qty": "17",
+      "unit_price": "738.00",
+      "tax_rate": "18",
+      "amount": "12546.00"
+    },
+    {
+      "description": "Freight & Packing Service #5",
+      "qty": "13",
+      "unit_price": "233.00",
+      "tax_rate": "18",
+      "amount": "3029.00"
+    },
+    {
+      "description": "Control Relay 24VDC #6",
+      "qty": "18",
+      "unit_price": "1392.00",
+      "tax_rate": "0",
+      "amount": "25056.00"
+    },
+    {
+      "description": "Control Relay 24VDC #7",
+      "qty": "11",
+      "unit_price": "857.50",
+      "tax_rate": "18",
+      "amount": "9432.50"
+    },
+    {
+      "description": "Steel Flange DN50 #8",
+      "qty": "11",
+      "unit_price": "402.00",
+      "tax_rate": "5",
+      "amount": "4422.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #9",
+      "qty": "15",
+      "unit_price": "1150.50",
+      "tax_rate": "12",
+      "amount": "17257.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "96435.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "11237.91",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "207672.91",
+  "words_line": "Rupees One Lakh Seven Thousand Six Hundred And Seventy-Two And Ninety-One Paise Only",
+  "has_qr": false,
+  "template": "D",
+  "split": "words_mismatch",
+  "seed": 20,
+  "original_grand_total": "107672.91",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

@@ -1,0 +1,45 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "35EXRCO8712V1ZT",
+  "buyer_gstin": "35QTHCU6560G1ZM",
+  "invoice_number": "VD-C-2026-0028",
+  "invoice_date": "28-09-2026",
+  "place_of_supply": "35-Anadaman and Nicobar Islands",
+  "line_items": [
+    {
+      "description": "SS Fastener Kit M8 #1",
+      "qty": "17",
+      "unit_price": "707.50",
+      "tax_rate": "28",
+      "amount": "12027.50"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #2",
+      "qty": "15",
+      "unit_price": "1089.00",
+      "tax_rate": "5",
+      "amount": "16335.00"
+    },
+    {
+      "description": "Freight & Packing Service #3",
+      "qty": "15",
+      "unit_price": "273.50",
+      "tax_rate": "18",
+      "amount": "4102.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "32465.00",
+  "cgst": "2461.45",
+  "sgst": "2461.45",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "37387.90",
+  "words_line": null,
+  "has_qr": false,
+  "template": "C",
+  "split": "hard",
+  "seed": 28
+}

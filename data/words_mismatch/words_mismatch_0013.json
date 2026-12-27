@@ -1,0 +1,90 @@
+{
+  "seller_name": "Vindhya Tech Traders",
+  "seller_gstin": "36YHOCA6034N1Z6",
+  "buyer_gstin": "21RUPCF1178C1ZB",
+  "invoice_number": "VD-C-2026-0013",
+  "invoice_date": "23-09-2026",
+  "place_of_supply": "21-Orissa",
+  "line_items": [
+    {
+      "description": "Control Relay 24VDC #1",
+      "qty": "19",
+      "unit_price": "692.00",
+      "tax_rate": "0",
+      "amount": "13148.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #2",
+      "qty": "11",
+      "unit_price": "760.00",
+      "tax_rate": "5",
+      "amount": "8360.00"
+    },
+    {
+      "description": "Pressure Gauge 0-10 bar #3",
+      "qty": "10",
+      "unit_price": "1216.00",
+      "tax_rate": "0",
+      "amount": "12160.00"
+    },
+    {
+      "description": "Control Relay 24VDC #4",
+      "qty": "20",
+      "unit_price": "73.50",
+      "tax_rate": "5",
+      "amount": "1470.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #5",
+      "qty": "5",
+      "unit_price": "1304.50",
+      "tax_rate": "28",
+      "amount": "6522.50"
+    },
+    {
+      "description": "Annual Support Retainer #6",
+      "qty": "1",
+      "unit_price": "127.50",
+      "tax_rate": "5",
+      "amount": "127.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #7",
+      "qty": "15",
+      "unit_price": "188.00",
+      "tax_rate": "5",
+      "amount": "2820.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #8",
+      "qty": "4",
+      "unit_price": "971.00",
+      "tax_rate": "12",
+      "amount": "3884.00"
+    },
+    {
+      "description": "Annual Support Retainer #9",
+      "qty": "20",
+      "unit_price": "1138.00",
+      "tax_rate": "0",
+      "amount": "22760.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "71252.00",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2931.26",
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "84183.26",
+  "words_line": "Rupees Seventy-Four Thousand One Hundred And Eighty-Three And Twenty-Six Paise Only",
+  "has_qr": false,
+  "template": "C",
+  "split": "words_mismatch",
+  "seed": 13,
+  "original_grand_total": "74183.26",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

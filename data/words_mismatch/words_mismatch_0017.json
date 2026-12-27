@@ -1,0 +1,55 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "22HTLCT1616Y1ZB",
+  "buyer_gstin": "22GTJCH2361Y1ZM",
+  "invoice_number": "VD-D-2026-0017",
+  "invoice_date": "23 Sep 2026",
+  "place_of_supply": "22-Chattisgarh",
+  "line_items": [
+    {
+      "description": "Hydraulic Pump Seal #1",
+      "qty": "20",
+      "unit_price": "776.50",
+      "tax_rate": "0",
+      "amount": "15530.00"
+    },
+    {
+      "description": "LED High-Bay Luminaire #2",
+      "qty": "12",
+      "unit_price": "106.00",
+      "tax_rate": "0",
+      "amount": "1272.00"
+    },
+    {
+      "description": "CNC Bearing Block #3",
+      "qty": "9",
+      "unit_price": "715.50",
+      "tax_rate": "0",
+      "amount": "6439.50"
+    },
+    {
+      "description": "Annual Support Retainer #4",
+      "qty": "8",
+      "unit_price": "423.00",
+      "tax_rate": "18",
+      "amount": "3384.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "26625.50",
+  "cgst": "304.56",
+  "sgst": "304.56",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "37234.62",
+  "words_line": "Rupees Twenty-Seven Thousand Two Hundred And Thirty-Four And Sixty-Two Paise Only",
+  "has_qr": false,
+  "template": "D",
+  "split": "words_mismatch",
+  "seed": 17,
+  "original_grand_total": "27234.62",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

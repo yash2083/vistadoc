@@ -1,0 +1,111 @@
+{
+  "seller_name": "Kaveri Components Pvt Ltd",
+  "seller_gstin": "21CEOCK8600M1Z1",
+  "buyer_gstin": "21QQECQ0633G1ZM",
+  "invoice_number": "VD-C-2026-0004",
+  "invoice_date": "01-11-2026",
+  "place_of_supply": "21-Orissa",
+  "line_items": [
+    {
+      "description": "SS Fastener Kit M8 #1",
+      "qty": "16",
+      "unit_price": "874.00",
+      "tax_rate": "5",
+      "amount": "13984.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #2",
+      "qty": "17",
+      "unit_price": "837.50",
+      "tax_rate": "5",
+      "amount": "14237.50"
+    },
+    {
+      "description": "SS Fastener Kit M8 #3",
+      "qty": "5",
+      "unit_price": "1429.00",
+      "tax_rate": "5",
+      "amount": "7145.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #4",
+      "qty": "7",
+      "unit_price": "663.00",
+      "tax_rate": "0",
+      "amount": "4641.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #5",
+      "qty": "13",
+      "unit_price": "607.00",
+      "tax_rate": "28",
+      "amount": "7891.00"
+    },
+    {
+      "description": "CNC Bearing Block #6",
+      "qty": "1",
+      "unit_price": "195.50",
+      "tax_rate": "0",
+      "amount": "195.50"
+    },
+    {
+      "description": "Control Relay 24VDC #7",
+      "qty": "19",
+      "unit_price": "1460.00",
+      "tax_rate": "12",
+      "amount": "27740.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #8",
+      "qty": "15",
+      "unit_price": "1216.00",
+      "tax_rate": "12",
+      "amount": "18240.00"
+    },
+    {
+      "description": "Control Relay 24VDC #9",
+      "qty": "12",
+      "unit_price": "629.50",
+      "tax_rate": "28",
+      "amount": "7554.00"
+    },
+    {
+      "description": "Ethernet Cat6 Patch 5m #10",
+      "qty": "17",
+      "unit_price": "526.00",
+      "tax_rate": "0",
+      "amount": "8942.00"
+    },
+    {
+      "description": "CNC Bearing Block #11",
+      "qty": "12",
+      "unit_price": "1409.00",
+      "tax_rate": "0",
+      "amount": "16908.00"
+    },
+    {
+      "description": "Industrial Valve Assembly #12",
+      "qty": "16",
+      "unit_price": "202.50",
+      "tax_rate": "18",
+      "amount": "3240.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "130718.00",
+  "cgst": "6096.86",
+  "sgst": "6096.86",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "242911.73",
+  "words_line": "Rupees One Lakh Forty-Two Thousand Nine Hundred And Eleven And Seventy-Three Paise Only",
+  "has_qr": false,
+  "template": "C",
+  "split": "words_mismatch",
+  "seed": 4,
+  "original_grand_total": "142911.73",
+  "tamper_type": "words_mismatch",
+  "expected_refuse": true
+}

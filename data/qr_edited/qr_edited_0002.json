@@ -1,0 +1,62 @@
+{
+  "seller_name": "Sahyadri Electricals",
+  "seller_gstin": "21SZBCV4453R1Z3",
+  "buyer_gstin": "21JSNCJ3286O1ZR",
+  "invoice_number": "VD-D-2026-0002",
+  "invoice_date": "17 Nov 2026",
+  "place_of_supply": "21-Orissa",
+  "line_items": [
+    {
+      "description": "Thermal Paste Tube 50g #1",
+      "qty": "7",
+      "unit_price": "907.00",
+      "tax_rate": "5",
+      "amount": "6349.00"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #2",
+      "qty": "8",
+      "unit_price": "944.50",
+      "tax_rate": "12",
+      "amount": "7556.00"
+    },
+    {
+      "description": "Circuit Breaker MCB 32A #3",
+      "qty": "17",
+      "unit_price": "679.50",
+      "tax_rate": "5",
+      "amount": "11551.50"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #4",
+      "qty": "2",
+      "unit_price": "342.00",
+      "tax_rate": "12",
+      "amount": "684.00"
+    },
+    {
+      "description": "Control Relay 24VDC #5",
+      "qty": "15",
+      "unit_price": "72.50",
+      "tax_rate": "18",
+      "amount": "1087.50"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "27228.00",
+  "cgst": "1039.79",
+  "sgst": "1039.79",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": null,
+  "grand_total": "39307.58",
+  "words_line": "Rupees Twenty-Nine Thousand Three Hundred And Seven And Fifty-Eight Paise Only",
+  "has_qr": true,
+  "template": "D",
+  "split": "qr_edited",
+  "seed": 2,
+  "qr_grand_total": "29307.58",
+  "tamper_type": "qr_edited",
+  "expected_refuse": true
+}

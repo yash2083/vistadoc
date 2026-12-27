@@ -1,0 +1,106 @@
+{
+  "seller_name": "Narmada Industrial Supply",
+  "seller_gstin": "31CMLCA8503P1ZO",
+  "buyer_gstin": "31PWYCJ6146F1ZN",
+  "invoice_number": "VD-C-2026-0040",
+  "invoice_date": "19-09-2026",
+  "place_of_supply": "31-Lakshadweep",
+  "line_items": [
+    {
+      "description": "Steel Flange DN50 #1",
+      "qty": "2",
+      "unit_price": "1238.00",
+      "tax_rate": "12",
+      "amount": "2476.00"
+    },
+    {
+      "description": "Control Relay 24VDC #2",
+      "qty": "16",
+      "unit_price": "438.00",
+      "tax_rate": "12",
+      "amount": "7008.00"
+    },
+    {
+      "description": "Freight & Packing Service #3",
+      "qty": "11",
+      "unit_price": "1391.50",
+      "tax_rate": "5",
+      "amount": "15306.50"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #4",
+      "qty": "8",
+      "unit_price": "949.50",
+      "tax_rate": "5",
+      "amount": "7596.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #5",
+      "qty": "1",
+      "unit_price": "556.50",
+      "tax_rate": "12",
+      "amount": "556.50"
+    },
+    {
+      "description": "Annual Support Retainer #6",
+      "qty": "12",
+      "unit_price": "933.50",
+      "tax_rate": "5",
+      "amount": "11202.00"
+    },
+    {
+      "description": "Hydraulic Pump Seal #7",
+      "qty": "13",
+      "unit_price": "950.50",
+      "tax_rate": "5",
+      "amount": "12356.50"
+    },
+    {
+      "description": "Freight & Packing Service #8",
+      "qty": "13",
+      "unit_price": "212.50",
+      "tax_rate": "18",
+      "amount": "2762.50"
+    },
+    {
+      "description": "PVC Conduit Pipe 25mm #9",
+      "qty": "9",
+      "unit_price": "509.00",
+      "tax_rate": "5",
+      "amount": "4581.00"
+    },
+    {
+      "description": "Copper Cable 2.5mm (Coil) #10",
+      "qty": "8",
+      "unit_price": "118.50",
+      "tax_rate": "5",
+      "amount": "948.00"
+    },
+    {
+      "description": "Thermal Paste Tube 50g #11",
+      "qty": "13",
+      "unit_price": "319.00",
+      "tax_rate": "5",
+      "amount": "4147.00"
+    }
+  ],
+  "discount": null,
+  "taxable_value": "68940.00",
+  "cgst": "2254.48",
+  "sgst": "2254.48",
+  "igst": null,
+  "cess": null,
+  "other_charges": null,
+  "round_off": "0.01",
+  "grand_total": "73448.97",
+  "words_line": null,
+  "has_qr": true,
+  "template": "C",
+  "split": "test",
+  "seed": 40,
+  "degradation": {
+    "kind": "contrast",
+    "param": 0.7,
+    "edge": null
+  }
+}
