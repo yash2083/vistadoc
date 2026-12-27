@@ -195,13 +195,66 @@ CSS = f"""
   letter-spacing: -0.015em;
   margin-top: 1.4em;
 }}
-.gradio-container .prose code {{
+.gradio-container .prose pre,
+.gradio-container .md pre,
+.gradio-container .markdown-text pre,
+.gradio-container pre {{
   background: #f5f5f4 !important;
+  color: #1c1917 !important;
+  border: 1px solid #e7e5e4 !important;
+  border-radius: 4px !important;
+  padding: 12px 14px !important;
+  overflow-x: auto !important;
+}}
+.gradio-container pre code,
+.gradio-container pre code span,
+.gradio-container .prose code,
+.gradio-container .md code,
+.gradio-container .markdown-text code,
+.vd-masthead code {{
+  background: #f0efed !important;
   color: #1c1917 !important;
   font-family: {FONT_MONO} !important;
   font-size: 0.88em;
   padding: 1px 5px;
   border-radius: 3px;
+}}
+.gradio-container ul.options,
+.gradio-container [role="listbox"],
+.gradio-container .dropdown-options {{
+  background: #ffffff !important;
+  color: #1c1917 !important;
+  border: 1px solid #d6d3d1 !important;
+}}
+.gradio-container ul.options li,
+.gradio-container [role="option"] {{
+  background: #ffffff !important;
+  color: #1c1917 !important;
+}}
+.gradio-container ul.options li:hover,
+.gradio-container ul.options li.selected,
+.gradio-container [role="option"]:hover,
+.gradio-container [role="option"][aria-selected="true"] {{
+  background: #f5f5f4 !important;
+  color: #1c1917 !important;
+}}
+.gradio-container .label-wrap,
+.gradio-container .label-wrap span,
+.gradio-container button.label-wrap,
+.gradio-container [data-testid="block-label"],
+.gradio-container [data-testid="block-info"],
+.gradio-container fieldset legend,
+.gradio-container fieldset label,
+.gradio-container fieldset label span,
+.gradio-container .prose a,
+.gradio-container footer,
+.gradio-container footer * {{
+  color: #292524 !important;
+  background-color: transparent !important;
+}}
+.gradio-container .prose a {{
+  color: #166534 !important;
+  text-decoration: underline;
 }}
 .gradio-container .prose table {{
   width: 100%;
@@ -266,8 +319,8 @@ CSS = f"""
   margin-top: 3px;
 }}
 .vd-stat .note {{
-  font-size: 0.8rem;
-  color: #78716c !important;
+  font-size: 0.82rem;
+  color: #57534e !important;
   margin-top: 2px;
   line-height: 1.4;
 }}
@@ -318,8 +371,8 @@ CSS = f"""
 .vd-tbl tr.flagged td {{ background: #fdf6f3 !important; }}
 .vd-tbl .sub {{
   display: block;
-  font-size: 0.8rem;
-  color: #78716c !important;
+  font-size: 0.82rem;
+  color: #57534e !important;
   font-weight: 400;
   margin-top: 2px;
 }}
@@ -328,7 +381,7 @@ CSS = f"""
 .vd-tag.ok {{ color: #166534 !important; }}
 .vd-tag.hold {{ color: #92400e !important; }}
 .vd-tag.flag {{ color: #991b1b !important; }}
-.vd-tag.na {{ color: #78716c !important; }}
+.vd-tag.na {{ color: #57534e !important; }}
 .vd-summary-rules {{
   font-size: 0.84rem;
   color: #57534e !important;
@@ -437,6 +490,7 @@ def _base_layout(title: str, y_title: str, height: int = 360):
         xaxis=dict(tickfont=dict(size=12, color="#292524"), linecolor="#d6d3d1"),
         plot_bgcolor="#fafaf9",
         paper_bgcolor="#fafaf9",
+        hoverlabel=dict(bgcolor="#ffffff", bordercolor="#d6d3d1", font=dict(color="#1c1917", size=12.5, family=FONT_SANS)),
         font=dict(family=FONT_SANS, color="#1c1917"),
         height=height,
         margin=dict(l=58, r=24, t=54, b=52),
@@ -869,17 +923,128 @@ def build_app():
     return demo
 
 
+FORCE_LIGHT_HEAD = """
+<meta name="color-scheme" content="light">
+<script>
+(function () {
+  function stripDark() {
+    if (document.documentElement) document.documentElement.classList.remove("dark");
+    if (document.body) document.body.classList.remove("dark");
+  }
+  stripDark();
+  document.addEventListener("DOMContentLoaded", stripDark);
+  new MutationObserver(stripDark).observe(document.documentElement, {
+    attributes: true, attributeFilter: ["class"], subtree: false
+  });
+})();
+</script>
+"""
+
+
+def _build_light_theme():
+    """Lock both light and *_dark Gradio theme tokens to the same crisp light palette."""
+    base = gr.themes.Base(
+        neutral_hue="stone",
+        primary_hue="green",
+        font=gr.themes.GoogleFont("IBM Plex Sans"),
+        font_mono=gr.themes.GoogleFont("IBM Plex Mono"),
+    )
+    pairs = {
+        "body_background_fill": "#fafaf9",
+        "body_text_color": "#1c1917",
+        "body_text_color_subdued": "#57534e",
+        "background_fill_primary": "#ffffff",
+        "background_fill_secondary": "#f5f5f4",
+        "border_color_primary": "#d6d3d1",
+        "border_color_accent": "#166534",
+        "border_color_accent_subdued": "#bbf7d0",
+        "color_accent_soft": "#f0f5f1",
+        "link_text_color": "#166534",
+        "link_text_color_active": "#14532d",
+        "link_text_color_hover": "#14532d",
+        "link_text_color_visited": "#166534",
+        "code_background_fill": "#f0efed",
+        "block_background_fill": "#fafaf9",
+        "block_border_color": "#e7e5e4",
+        "block_info_text_color": "#57534e",
+        "block_label_background_fill": "#fafaf9",
+        "block_label_border_color": "#e7e5e4",
+        "block_label_text_color": "#292524",
+        "block_title_background_fill": "#fafaf9",
+        "block_title_border_color": "#e7e5e4",
+        "block_title_text_color": "#1c1917",
+        "panel_background_fill": "#ffffff",
+        "panel_border_color": "#e7e5e4",
+        "accordion_text_color": "#1c1917",
+        "table_text_color": "#1c1917",
+        "table_border_color": "#e7e5e4",
+        "table_odd_background_fill": "#ffffff",
+        "table_even_background_fill": "#fafaf9",
+        "input_background_fill": "#ffffff",
+        "input_background_fill_focus": "#ffffff",
+        "input_background_fill_hover": "#ffffff",
+        "input_border_color": "#d6d3d1",
+        "input_border_color_focus": "#1c1917",
+        "input_border_color_hover": "#a8a29e",
+        "input_placeholder_color": "#57534e",
+        "checkbox_background_color": "#ffffff",
+        "checkbox_background_color_focus": "#ffffff",
+        "checkbox_background_color_hover": "#f5f5f4",
+        "checkbox_background_color_selected": "#166534",
+        "checkbox_border_color": "#a8a29e",
+        "checkbox_border_color_focus": "#1c1917",
+        "checkbox_border_color_hover": "#57534e",
+        "checkbox_border_color_selected": "#166534",
+        "checkbox_label_background_fill": "#ffffff",
+        "checkbox_label_background_fill_hover": "#f5f5f4",
+        "checkbox_label_background_fill_selected": "#f0f5f1",
+        "checkbox_label_border_color": "#d6d3d1",
+        "checkbox_label_border_color_hover": "#a8a29e",
+        "checkbox_label_border_color_selected": "#166534",
+        "checkbox_label_text_color": "#1c1917",
+        "checkbox_label_text_color_selected": "#14532d",
+        "button_primary_background_fill": "#166534",
+        "button_primary_background_fill_hover": "#14532d",
+        "button_primary_border_color": "#166534",
+        "button_primary_border_color_hover": "#14532d",
+        "button_primary_text_color": "#ffffff",
+        "button_primary_text_color_hover": "#ffffff",
+        "button_secondary_background_fill": "#ffffff",
+        "button_secondary_background_fill_hover": "#f5f5f4",
+        "button_secondary_border_color": "#d6d3d1",
+        "button_secondary_border_color_hover": "#a8a29e",
+        "button_secondary_text_color": "#1c1917",
+        "button_secondary_text_color_hover": "#1c1917",
+        "button_cancel_background_fill": "#ffffff",
+        "button_cancel_background_fill_hover": "#fef2f2",
+        "button_cancel_border_color": "#d6d3d1",
+        "button_cancel_border_color_hover": "#991b1b",
+        "button_cancel_text_color": "#991b1b",
+        "button_cancel_text_color_hover": "#7f1d1d",
+        "error_background_fill": "#fef2f2",
+        "error_border_color": "#fca5a5",
+        "error_text_color": "#7f1d1d",
+        "error_icon_color": "#991b1b",
+        "stat_background_fill": "#f5f5f4",
+        "loader_color": "#166534",
+        "slider_color": "#166534",
+    }
+    kw = {}
+    for k, v in pairs.items():
+        kw[k] = v
+        kw[f"{k}_dark"] = v
+    kw["color_accent"] = "#166534"
+    return base.set(**kw)
+
+
 if __name__ == "__main__":
     demo = build_app()
     launch_kw = {"server_name": "127.0.0.1", "server_port": 7860, "inbrowser": False}
     sig = inspect.signature(demo.launch)
     if "css" in sig.parameters:
         launch_kw["css"] = CSS
+    if "head" in sig.parameters:
+        launch_kw["head"] = FORCE_LIGHT_HEAD
     if "theme" in sig.parameters:
-        launch_kw["theme"] = gr.themes.Base(
-            neutral_hue="stone",
-            primary_hue="green",
-            font=gr.themes.GoogleFont("IBM Plex Sans"),
-            font_mono=gr.themes.GoogleFont("IBM Plex Mono"),
-        )
+        launch_kw["theme"] = _build_light_theme()
     demo.launch(**launch_kw)
