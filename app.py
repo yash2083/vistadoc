@@ -111,7 +111,7 @@ CSS = f"""
   line-height: 1.55 !important;
 }}
 html, body, gradio-app {{
-  background: #111111 !important;
+  background: #fafaf9 !important;
   min-height: 100vh !important;
   margin: 0 !important;
 }}
@@ -130,9 +130,7 @@ html, body, gradio-app {{
   max-width: 1120px !important;
   min-height: 100vh !important;
   margin: 0 auto !important;
-  padding: 32px 36px 56px 36px !important;
-  border-left: 1px solid #262626 !important;
-  border-right: 1px solid #262626 !important;
+  padding: 28px 24px 64px 24px !important;
   box-sizing: border-box !important;
 }}
 .gradio-container .block,
