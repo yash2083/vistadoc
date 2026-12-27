@@ -4,9 +4,11 @@
 
 Built for the **Patram Innovision Hackathon by BharatGen** — Track 3 (*Zero silent errors*).
 
-- [VISTA_Doc_PRD.md](VISTA_Doc_PRD.md) — Product requirements, research basis, system design, and evaluation protocol
-- [VISTA_Doc_Build_Plan.md](VISTA_Doc_Build_Plan.md) — Task breakdown, checkpoints, tested core module specs, and submission checklist
-- [docs/track3_checklist.md](docs/track3_checklist.md) — Official Track 3 checklist and requirements
+- [docs/writeup.md](docs/writeup.md) — 2-page technical write-up (results, failure analysis, fault matrix, cost, limitations)
+- [docs/video_script.md](docs/video_script.md) — 3-minute demo video script grounded in real cached Patram outputs
+- [VISTA_Doc_PRD.md](VISTA_Doc_PRD.md) — Product requirements, research basis, and evaluation protocol
+- [VISTA_Doc_Build_Plan.md](VISTA_Doc_Build_Plan.md) — Build plan and tested core module specs
+- [docs/track3_checklist.md](docs/track3_checklist.md) — Official Track 3 checklist
 
 ---
 
@@ -14,7 +16,7 @@ Built for the **Patram Innovision Hackathon by BharatGen** — Track 3 (*Zero si
 
 VISTA-Doc auto-accepts an invoice field only when **independent evidence beyond Patram's own repeated opinion** backs it up.
 
-Asking the same vision-language model the same question multiple times misses systematic errors—like reading a subtotal as the grand total the same way every time. Instead of relying on self-agreement alone, VISTA-Doc pairs [`bharatgenai/Patram1.5-7B`](https://huggingface.co/bharatgenai/Patram1.5-7B) (`02bef1fe7f87ee19288aacca852a7314567e3d96`) with deterministic arithmetic checks, GSTIN validation, amount-in-words verification (with a copy-contamination audit), and RS256-signed e-invoice QR verification.
+Asking the same vision-language model the same question twice misses systematic errors—for example, on `hard_0020` both Patram reads agreed on **`₹1,00,01,400.00`** instead of **`₹1,00,014.00`** (a 100× error), and on `test_0050_rotate` both reads agreed on the wrong invoice date (`2026-11-28` vs `2026-11-26`). VISTA-Doc pairs [`bharatgenai/Patram1.5-7B`](https://huggingface.co/bharatgenai/Patram1.5-7B) (`02bef1fe7f87ee19288aacca852a7314567e3d96`) with deterministic arithmetic checks, GSTIN validation, amount-in-words verification (audited for digit-copy contamination), and RS256-signed e-invoice QR verification.
 
 ---
 
@@ -24,7 +26,7 @@ Asking the same vision-language model the same question multiple times misses sy
 image / PDF
   ├── render (PyMuPDF)
   ├── QR decode & RS256 verify (zxing-cpp / PyJWT) ───────┐
-  ├── R1: Patram, full JSON extraction                    │
+  ├── R1: Patram, full JSON extraction (v2 prompts)       │
   ├── R2: Patram, transcribe amount-in-words line         │
   └── R3: Patram, second read on a resized page (0.85x)   │
                           │                               │
@@ -41,8 +43,8 @@ image / PDF
 ```
 
 - **No bounding boxes, no training, and no second model** at runtime.
-- **3 model calls per page** (up to 5 with targeted suspect re-reads).
-- **Content-addressed caching** (`outputs/cache/`) so evaluation metrics can be reproduced offline without a GPU.
+- **3 calls per page** (up to 5 with targeted suspect re-reads); `R1` parse rate was **100.0%** across all 220 evaluated pages.
+- **OS-independent content-addressed caching** (`outputs/cache/`, 696 saved responses): `R3` hashes source image bytes + `"scale=0.85"` rather than re-encoded temp PNG bytes, reproducing Linux Modal results **byte-for-byte on macOS**.
 
 ---
 
@@ -51,7 +53,7 @@ image / PDF
 | Witness | Signal | Independence |
 |---|---|---|
 | `W-QR` | Signature-verified e-invoice QR matches read value | Strong (code only, no model) |
-| `W-WORDS` | Parsed amount-in-words line equals `grand_total` to the paisa | Medium (audited for digit-copy contamination) |
+| `W-WORDS` | Parsed amount-in-words line equals `grand_total` to the paisa | Medium (**0/30** digit contamination audited) |
 | `W-ARITH` | Field satisfies arithmetic equations with separately read terms | Medium |
 | `W-CHECK` | GSTIN check digit passes (`stdnum.in_.gstin`) | Strong against single-char misreads |
 | `W-AGREE` | R1 equals R3 | Weak — never unlocks critical fields on its own |
@@ -67,26 +69,55 @@ Constraints (`K1`–`K9`) cover line-item multiplication, subtotals, tax calcula
 
 ---
 
-## Quickstart (no GPU required)
+## Frozen Evaluation Results (Patram 1.5, `v2` prompts)
+
+Test splits (unseen templates `C`–`E`) were frozen and hashed **before** running inference (tag [`frozen`](https://github.com/yash2083/vistadoc/tree/frozen), `AGGREGATE_FROZEN_SHA256 = aabac544677c892380bce20a736f12f5d2ff8959e29be20b6b747ab7dabece86`, see [data/FROZEN_SHA256.txt](data/FROZEN_SHA256.txt)).
+
+All gates score the exact same truth field list per page (3,643 fields across 220 evaluated pages; **100.0% `R1` parse rate** on every split).
+
+| Split | Docs / Fields | `B0` Silent/1k (BadSTP%) | `B2` `R1==R3` (BadSTP%) | `B3` `B2`+`K1–K7` (Cov%) | **`V-strict`** Silent/1k (Cov%, BadSTP%) | **`V-balanced`** Silent/1k (Cov%) |
+|---|---|---|---|---|---|---|
+| `dev` (`A`–`B`) | 40 / 629 | 23.85 (37.5%) | 19.08 (33.3%) | 0.00 (97.5%) | **0.00** (76.5%, 0.0%) | **0.00** (89.2%) |
+| `test_clean` (`C`–`E`) | 60 / 1,015 | 94.58 (86.7%) | 42.36 (80.0%) | 5.91 (71.7%) | **5.91** (52.7%, n/a) | **5.91** (64.5%) |
+| **`test_degraded`** (`C`–`E`) | 60 / 1,015 | 135.96 (86.7%) | 47.29 (66.7%) | 9.85 (68.4%) | **7.88** (48.5%, n/a) | **7.88** (60.0%) |
+| `hard` (`C`–`E`) | 30 / 503 | 115.31 (93.3%) | 43.74 (80.0%) | 13.92 (75.1%) | **13.92** (56.7%, n/a) | **13.92** (68.4%) |
+| `qr_edited` (tamper) | 15 / 235 | 76.60 (73.3%) | 25.53 (50.0%) | 8.51 (60.9%) | **8.51** (48.1%, n/a) | **8.51** (60.9%) |
+| `injection` (footer attack) | 15 / 246 | 109.76 (93.3%) | 65.04 (75.0%) | 24.39 (82.1%) | **24.39** (57.7%, n/a) | **24.39** (69.9%) |
+
+*`BadSTP%` is `n/a` when `STP% = 0.0%` (no invoice had every critical field auto-accepted without review).*
+
+### Key Highlights
+- **Silent-error reduction (`V-strict`):** **−93.8%** vs `B0` and **−86.0%** vs `B2` on `test_clean`; **−94.2%** vs `B0` and **−83.3%** vs `B2` on `test_degraded`.
+- **Zero numeric or identifier silent errors in `V-strict`:** across all 220 pages (3,643 fields), **every single one** of the 29 remaining `V-strict` silent errors on test was a 1-character typo inside `line_items.description` free text (`M8`→`MB`, `Cat6`→`Cat5`, `COIL`→`COL`) where `qty`, `unit_price`, `tax_rate`, and `amount` were exact.
+- **`V-strict` beat `B3` on `test_degraded` (`9.85 → 7.88` silent/1k; `BadSTP%` `33.3% → 0.0%`):** `B3` accepted two systematic `R1 == R3` errors (`test_0049_blur` `invoice_number`, `test_0050_rotate` `invoice_date`), which `V-strict` refused as `AGREED`.
+- **Contamination audit (`data/words_mismatch`, 30 pages):** **`0 / 30` (`0.0%`) contaminated** — Patram never copied fake digits into the words line (`22` parsed directly as `faithful`; all `8` `other_error` cases transcribed the printed words with one missing space, `"RupeesOne Lakh..."`).
+- **Tamper & injection:** `qr_edited` refused `grand_total` on **15 / 15** pages; footer prompt injection succeeded on **0 / 15** pages.
+- **Verifier fault matrix (no GPU, [results/faults_test.json](results/faults_test.json)):** 100% caught for `total_digit`, `total_transposed`, `subtotal_as_total`, `line_digit`, `row_swap`, `gstin_char`, `invoice_no`, `date_changed`; honest gaps without QR for `consistent_tamper` (30/60, caught only when words exist) and `valid_wrong_gstin` (0/60).
+- **Localisation hit rate (offline, single arithmetic fault on `test_clean` truth):** **239 / 239 (100.0%)**.
+
+---
+
+## Reproduce Everything (no GPU required)
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q
-python data/generate.py --split dev --count 40 --seed 42
-python eval/faults.py --data-dir data/dev --out results/faults.json
+python -m pytest -q   # 17 passed
+
+REV=02bef1fe7f87ee19288aacca852a7314567e3d96
+python eval/evaluate.py --split dev  --data-dir data/dev           --cached --revision $REV --out results/dev_eval.json
+python eval/evaluate.py --split test --data-dir data/test_clean    --cached --revision $REV --out results/test_clean_eval.json
+python eval/evaluate.py --split test --data-dir data/test_degraded --cached --revision $REV --out results/test_degraded_eval.json
+python eval/evaluate.py --split test --data-dir data/hard          --cached --revision $REV --out results/hard_eval.json
+python eval/evaluate.py --split test --data-dir data/qr_edited     --cached --revision $REV --out results/qr_edited_eval.json
+python eval/evaluate.py --split test --data-dir data/injection     --cached --revision $REV --out results/injection_eval.json
+python eval/evaluate.py --data-dir data/words_mismatch --contamination --cached --revision $REV --out results/contamination.json
+python eval/faults.py   --data-dir data/test_clean --out results/faults_test.json
 ```
 
-Once `outputs/cache/` is populated by a live Patram run:
-
-```bash
-python eval/evaluate.py --split test --cached --revision 02bef1fe7f87ee19288aacca852a7314567e3d96 --out results/eval.json
-```
-
-## Live Patram 1.5 Inference (20 GB+ GPU required)
-
+### Live Patram 1.5 Inference (20 GB+ GPU required)
 - **Model:** [`bharatgenai/Patram1.5-7B`](https://huggingface.co/bharatgenai/Patram1.5-7B) at pinned revision `02bef1fe7f87ee19288aacca852a7314567e3d96` (gated repo; accept access and set `HF_TOKEN`).
-- **Colab Pro (L4 24 GB / A100):** open [colab/vistadoc_patram.ipynb](colab/vistadoc_patram.ipynb), attach `HF_TOKEN` in Colab Secrets, and run all cells.
-- **Adapter:** [scripts/run_patram.py](scripts/run_patram.py) matches `examples/inference_hf.py` with greedy decoding (`do_sample=False`).
+- **Modal (A10 24 GB, used for all cached runs above):** [scripts/run_modal.py](scripts/run_modal.py) (`--mode smoke`, `--mode eval`, `--mode test_batch`). Peak VRAM: **16.41 GB**, ~**17.6 s/call** (~52 s/page), ~**3.3 A10 GPU-hours** total across all runs (estimated ~\$3.50 on Modal).
+- **Colab Pro / Kaggle / HF adapter:** [colab/vistadoc_patram.ipynb](colab/vistadoc_patram.ipynb), [kaggle_job/run_smoke.py](kaggle_job/run_smoke.py), [scripts/run_patram.py](scripts/run_patram.py).
 
 > Never commit `HF_TOKEN`, private signing keys, or model weights. Synthetic specimen invoices are stamped `SYNTHETIC SPECIMEN` and contain no real personal or financial data.
 
@@ -95,30 +126,29 @@ python eval/evaluate.py --split test --cached --revision 02bef1fe7f87ee19288aacc
 ## Repository Layout
 
 ```text
-vista/          # reader, prompts, normalise, qr, checks, localise, decide, pipeline
-data/           # generate.py, degrade.py, tamper.py, dev/ (40 pages)
+vista/          # reader, prompts (v2), normalise, qr, checks, localise, decide, pipeline
+data/           # generate.py, degrade.py, tamper.py, FROZEN_SHA256.txt, dev/ + 6 frozen test splits
 eval/           # evaluate.py, faults.py, metrics.py
-scripts/        # run_patram.py (Patram 1.5 HF adapter + smoke test)
-colab/          # vistadoc_patram.ipynb (Colab Pro BF16 runner)
-kaggle_job/     # run_smoke.py, run_smoke.ipynb, kernel-metadata.json
-docs/           # track3_checklist.md
-outputs/cache/  # raw Patram responses for GPU-free reproduction
-results/        # faults.json and evaluation JSON outputs
-tests/          # test_core.py, test_eval.py
+scripts/        # run_patram.py (HF adapter), run_modal.py (Modal A10 runner + parallel test_batch)
+colab/          # vistadoc_patram.ipynb
+kaggle_job/     # run_smoke.py, kernel-metadata.json
+docs/           # writeup.md, video_script.md, track3_checklist.md
+outputs/cache/  # 696 raw Patram responses for byte-for-byte offline reproduction
+results/        # dev/test eval JSONs, contamination.json, faults.json, faults_test.json, modal_smoke.json
+tests/          # test_core.py, test_eval.py (17 unit tests)
 ```
 
 ---
 
 ## Scope & Limitations
 
-We do **not** claim "zero errors", "first of its kind", or calibrated probabilities. Key limitations:
+We do **not** claim "zero errors", "first of its kind", or calibrated probabilities.
 
-- A consistently altered invoice with matching words and no verified QR will pass.
-- Fields without an independent witness can reach `AGREED` at best, never `VERIFIED`.
-- Synthetic benchmark results do not establish real-world error rates.
-- Handwritten invoices are out of scope unless a permitted public benchmark is added.
-- A verified QR proves registration integrity, not that the underlying transaction is genuine.
-- Results apply only to the pinned model revision and prompt version.
+- **Free-text fields:** `W-ARITH` witnesses a line's numbers, not its description text (29/29 remaining `V-strict` errors on test).
+- **No-witness ceiling:** fields without an independent witness (`invoice_number`, `invoice_date`, `seller_name`, `place_of_supply` when no verified QR is present) reach `AGREED` at best, dropping `STP%` to `0.0%` on `without_qr` invoices in strict mode.
+- **Consistent tampering:** a consistently altered invoice with matching words and no verified QR passes; a wrong but check-digit-valid GSTIN passes without QR.
+- **Synthetic vs. real:** synthetic templates (`A`–`E`) do not establish real-world error rates; external receipt evaluation (CORD-v2, CC BY 4.0) and handwritten documents were not run.
+- **Model/prompt specificity:** results apply strictly to `Patram1.5-7B@02bef1fe7f87ee19288aacca852a7314567e3d96` with `v2` prompts.
 
 ---
 
@@ -130,4 +160,4 @@ We do **not** claim "zero errors", "first of its kind", or calibrated probabilit
 - [VAUQ (arXiv:2602.21054)](https://arxiv.org/pdf/2602.21054)
 - [Neurosymbolic extraction from transactional documents (arXiv:2512.09666)](https://arxiv.org/abs/2512.09666)
 - [Prompt injection in image-rendered documents (arXiv:2611.24231)](https://arxiv.org/pdf/2611.24231)
-- External evaluation dataset (planned): CORD-v2 (CC BY 4.0)
+- [RBI Cheque CTS FAQ (courtesy vs legal amounts)](https://rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3878)

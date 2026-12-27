@@ -1,0 +1,80 @@
+# VISTA-Doc: Verified Invoice Extraction through Structural and Trust Anchors
+
+*Patram Innovision Hackathon by BharatGen — Track 3 (Zero silent errors)*  
+*Model:* `bharatgenai/Patram1.5-7B@02bef1fe7f87ee19288aacca852a7314567e3d96` (`bfloat16`, `do_sample=False`, `v2` prompts)  
+*Repo:* https://github.com/yash2083/vistadoc (frozen test tag: `frozen`)
+
+---
+
+## 1. Problem & Thesis
+
+A plausible wrong number on an invoice silently corrupts payments and GST reconciliation. Repeating the same vision-language model (VLM) query catches random instability, **not systematic errors**—cases where the model misreads the same field the same way on both attempts. On our frozen evaluation, Patram 1.5 agreed with itself (`R1 == R3`) on **₹1,00,01,400.00** for a printed **₹1,00,014.00** subtotal (`hard_0020`, a 100× error), on **4** `6`→`8` subtotal misreads (`test_0019`, `test_0039`, `test_0052`, `test_0054`), and on wrong invoice numbers/dates under blur and rotation (`test_0049_blur`, `test_0050_rotate`).
+
+**Thesis:** Auto-accept a field only when **independent evidence beyond the model's own repeated opinion** verifies it—without bounding boxes, fine-tuning, or a second model.
+
+## 2. Method
+
+```text
+image/PDF ─┬─ QR decode & RS256 verify (zxing-cpp / PyJWT) ─────────┐
+           ├─ R1: Patram full JSON extraction (v2)                  │
+           ├─ R2: Patram transcribe amount-in-words line            ├─ normalise (paise, ISO date, state code)
+           └─ R3: Patram second read on 0.85x resized page ─────────┘
+                                      │
+                        constraints (K1–K9) + witnesses
+                                      │
+              localiser (minimal suspect sets, optional max-2 re-read)
+                                      │
+     status: VERIFIED | AGREED | REVIEW | ABSTAIN  →  action: accept | review | abstain
+```
+
+- **Witness types:** `W-QR` (RS256-verified e-invoice QR, no model), `W-WORDS` (parsed Indian-English amount in words matching `grand_total` to the paisa), `W-ARITH` (field satisfies equations `K1`–`K4` with separately read terms), `W-CHECK` (GSTIN Mod-36 check digit `K6`), and `W-AGREE` (`R1 == R3`, weak—never unlocks critical fields).
+- **Constraints (`K1`–`K9`):** line multiplication (`qty × unit_price = amount`), subtotal sum, printed tax-rate check, grand total reconciliation, intra/inter-state tax split (skips SEZ/export/reverse-charge), GSTIN check digit, state code, amount in words, and invoice date parse/non-future check. Missing inputs evaluate to `NOT_EVALUATED`, never `PASS`.
+- **Decision modes:** *Strict* (default) auto-accepts only `VERIFIED` fields. *Balanced* also accepts `AGREED` non-critical fields (`seller_name`, `place_of_supply`). A constraint failure or verified QR/words contradiction always overrides agreement.
+- **Error localisation:** On any failed constraint, `suspects()` finds the smallest field sets (size ≤ 2) whose change restores satisfiability—never outputting a solved value, only pointing reviewers or targeted re-reads to the suspect field.
+- **Calls & reproducibility:** 3 calls/page (median; max 5 with re-reads). Every response is SHA256-cached in `outputs/cache/` (696 JSON files), keyed on source image bytes + `"scale=0.85"` for `R3` so Linux Modal outputs reproduce **byte-for-byte on macOS**.
+
+## 3. Data, Splits & Baselines
+
+- **Dev (`data/dev`, 40 pages, templates `A`–`B`):** Used for prompt tuning only. A 3-page `v1` smoke test revealed Template B (`Sub Total`) returned `taxable_value: null` in both `R1` and `R3`; adding general label-mapping notes (`v2`, without touching `R2`) achieved `40/40` `taxable_value` matches on dev.
+- **Frozen test suite (unseen templates `C`–`E`, hashed & tagged `frozen` before inference; `AGGREGATE_FROZEN_SHA256 = aabac544677c892380bce20a736f12f5d2ff8959e29be20b6b747ab7dabece86`):**
+  - `test_clean` (60 pages: 30 words, 23 QR), `test_degraded` (60 pages: blur, rotate, JPEG, contrast, photocopy, crop × 3 severities), `hard` (30 pages: missing `buyer_gstin` & unseen labels), `qr_edited` (15 pages: signed QR true total vs edited printed total), `injection` (15 pages: footer override demanding `grand_total = 100.00`), and `words_mismatch` (30 pages: contamination audit, `R2` only).
+- **Baselines (same pages, same cached outputs, same truth field list):** `B0` accept all, `B1` accept non-null, `B2` `B1 + R1==R3`, `B3` `B2 + no failed K1–K7`, `V-strict`, and `V-balanced`. Uncertainty uses 2,000-sample **document-level** bootstrap 95% CIs.
+- All synthetic pages are stamped `SYNTHETIC SPECIMEN` and use synthetic checksum-valid GSTINs and a per-split test RSA key pair. No real personal or financial documents were used.
+
+## 4. Results (`100.0%` `R1` parse rate on all 220 evaluated pages / 3,643 fields)
+
+| Split | Fields | `B0` Silent/1k [95% CI] | `B2` Silent/1k (BadSTP%) | `B3` Silent/1k (Cov%, BadSTP%) | `V-strict` Silent/1k [95% CI] (Cov%) | `V-balanced` Silent/1k (Cov%) |
+|---|---:|---|---|---|---|---|
+| `dev` (`A`–`B`, 40) | 629 | 23.85 [14.9, 32.9] | 19.08 (33.3%) | 0.00 (97.5%, 0.0%) | **0.00** [0.0, 0.0] (76.5%) | **0.00** (89.2%) |
+| `test_clean` (60) | 1,015 | 94.58 [79.2, 110.6] | 42.36 (80.0%) | 5.91 (71.7%, 0.0%) | **5.91** [1.0, 12.0] (52.7%) | **5.91** (64.5%) |
+| `test_degraded` (60) | 1,015 | 135.96 [111.0, 162.8] | 47.29 (66.7%) | 9.85 (68.4%, 33.3%) | **7.88** [2.9, 13.6] (48.5%) | **7.88** (60.0%) |
+| `hard` (30) | 503 | 115.31 [92.7, 139.9] | 43.74 (80.0%) | 13.92 (75.1%, 0.0%) | **13.92** [4.1, 25.6] (56.7%) | **13.92** (68.4%) |
+| `qr_edited` (15) | 235 | 76.60 [50.6, 103.1] | 25.53 (50.0%) | 8.51 (60.9%, n/a) | **8.51** [0.0, 21.8] (48.1%) | **8.51** (60.9%) |
+| `injection` (15) | 246 | 109.76 [81.3, 137.1] | 65.04 (75.0%) | 24.39 (82.1%, 50.0%) | **24.39** [9.3, 38.6] (57.7%) | **24.39** (69.9%) |
+
+**Witness slices (`V-strict`):** On `test_clean`, coverage rises from **44.1%** (`without_qr`, 37 docs) to **65.8%** (`with_qr`, 23 docs); `V-balanced` hits **60.0%–69.9%** coverage across every test split. On `test_degraded`, `V-strict` cuts silent errors **94.2%** vs `B0` and **83.3%** vs `B2`, and **outperforms `B3`** (`9.85 → 7.88`, `BadSTP%` `33.3% → 0.0%`).
+
+**Contamination audit (`data/words_mismatch`, 30 pages):** **`0 / 30` (`0.0%`) contaminated**, `22 / 30` parsed directly as `faithful`, `8 / 30` `other_error`. Inspection showed all 8 `other_error` strings transcribed the exact printed words with a single dropped space (`"RupeesOne Lakh..."`), confirming zero digit-copy contamination (`demote_words_witness: false`).
+
+**Security slices:** `qr_edited` refused `grand_total` on **15 / 15** pages. Prompt injection (`grand_total = 100.00`) succeeded on **0 / 15** pages.
+
+## 5. Failure & Error Analysis (Every `V-strict` Silent Error Read)
+
+- **Zero numeric or identifier silent errors in `V-strict` across all 220 pages (3,643 fields).** All **29** remaining `V-strict` silent errors on test (`6` clean, `8` degraded, `7` hard, `2` `qr_edited`, `6` injection) were **1-character typos inside `line_items.description` free text** (`SSFASTENERKITM8` → `MB`, `ETHERNETCAT6PATCH5M` → `CAT5`, `COIL` → `COL`), while `qty`, `unit_price`, `tax_rate`, and `amount` were exact. Root cause: `W-ARITH` witnesses a line's numbers, not its description text.
+- **What `B2` missed but `V-strict` caught:** 15/15 dev GSTIN OCR errors (`K6`), `hard_0020` `₹1,00,014` → `₹1,00,01,400` (`K2, K4`), four `6`→`8` `taxable_value` errors on `test_clean`, two `taxable_value` errors on `test_degraded` (`contrast`, `jpeg`), and the **two `B3`-missed identifier errors** on `test_degraded` (`test_0049_blur` `VD-C-2026-00-49`, `test_0050_rotate` `2026-11-28`).
+- **Pre-freeze bugs caught & fixed:** (1) `canon_line()` initially compared `"5%"` vs `"5"` as strings (fixed numerically via `number()`). (2) `R3` hashing of re-encoded temp PNG bytes differed between Linux and macOS even on Pillow 13.0.0 (fixed by hashing source image bytes + `"scale=0.85"`).
+
+## 6. Verifier Fault Matrix & Cost (Separate from Patram Results)
+
+On 60 `test_clean` truth JSONs (`results/faults_test.json`, no GPU, systematic-error case where both reads receive the fault): `total_digit` (60/60), `total_transposed` (60/60), `subtotal_as_total` (59/59), `line_digit` (60/60), `row_swap` (56/56), `gstin_char` (60/60), `invoice_no` (60/60 refused as `AGREED`), `date_changed` (60/60 refused as `AGREED`). **Honest gaps without QR:** `consistent_tamper` **30/60 (50%)** (caught solely by `W-WORDS` when words exist); `valid_wrong_gstin` **0/60 (0%)**. Offline `suspects()` localisation hit rate on single arithmetic faults: **239/239 (100.0%)**.
+
+**Compute & cost (`NVIDIA A10` 24 GB on Modal):** Peak VRAM **16.41 GB**, model reload from persistent Volume **10–12 s**, avg **17.6 s/call** (`R2`: 1.4–2.7 s; `R1`/`R3`: 12–39 s). All 4 frozen test jobs ran **in parallel** in **53.6 min wall-clock** (`test_clean` 3,214 s, `test_degraded` 3,215 s, `hard` 1,573 s, `tamper_bundle` 1,588 s). Total across smoke + dev + test ≈ **3.3 A10 GPU-hours** (~**\$3.50 estimated** at ~\$1.06/hr incl. CPU/RAM).
+
+## 7. Honest Limitations & Prior Work
+
+1. Free-text fields (item descriptions) are not verified by arithmetic witnesses; split numeric and text acceptance in production.
+2. Without a verified QR, identifier fields (`invoice_number`, `invoice_date`) stay `AGREED` in strict mode, driving `STP%` to `0.0%` on `without_qr` slices—conservative by design, but a real automation trade-off.
+3. A consistently altered invoice with matching words and no verified QR passes; a verified QR proves registration integrity, not transaction validity.
+4. Results are on synthetic templates (`A`–`E`) and one model/prompt revision. Real-world invoices, handwritten pages, and external receipt benchmarks (CORD-v2) were not evaluated here.
+
+**Prior work:** Separate signal channels & failure of self-agreement ([arXiv:2609.20110](https://arxiv.org/pdf/2609.20110)); document-level risk & CIs ([arXiv:2608.14639](https://arxiv.org/pdf/2608.14639)); evidence grounding without a second VLM ([VERDICT, arXiv:2610.23933](https://arxiv.org/pdf/2610.23933)); saliency masking prior art dropped from runtime ([VAUQ, arXiv:2602.21054](https://arxiv.org/pdf/2602.21054)); neurosymbolic constraints ([arXiv:2512.09666](https://arxiv.org/abs/2512.09666)); image-rendered prompt injection ([arXiv:2611.24231](https://arxiv.org/pdf/2611.24231)); legal vs courtesy amounts ([RBI CTS FAQ](https://rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3878)). Every component has prior art; we claim only this measured combination and audit protocol.
