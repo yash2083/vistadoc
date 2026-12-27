@@ -1,0 +1,497 @@
+{
+  "data_dir": "data/test_degraded",
+  "docs": 60,
+  "r1_parse_rate": 1.0,
+  "overall": {
+    "B0": {
+      "fields": 1015,
+      "docs": 60,
+      "coverage": 1.0,
+      "review_share": 0.0,
+      "selective_risk": 0.13596059113300493,
+      "accepted_accuracy": 0.864039408866995,
+      "silent_per_1000": 135.96059113300493,
+      "stp_rate": 1.0,
+      "bad_stp_rate": 0.8666666666666667,
+      "review_precision": null,
+      "silent_per_1000_ci95": [
+        111.003861003861,
+        162.7906976744186
+      ]
+    },
+    "B1": {
+      "fields": 1015,
+      "docs": 60,
+      "coverage": 0.9921182266009853,
+      "review_share": 0.007881773399014746,
+      "selective_risk": 0.12909632571996027,
+      "accepted_accuracy": 0.8709036742800398,
+      "silent_per_1000": 128.07881773399015,
+      "stp_rate": 0.9666666666666667,
+      "bad_stp_rate": 0.8620689655172413,
+      "review_precision": 1.0,
+      "silent_per_1000_ci95": [
+        104.43349753694581,
+        152.40904621435595
+      ]
+    },
+    "B2": {
+      "fields": 1015,
+      "docs": 60,
+      "coverage": 0.8364532019704434,
+      "review_share": 0.16354679802955663,
+      "selective_risk": 0.05653710247349823,
+      "accepted_accuracy": 0.9434628975265018,
+      "silent_per_1000": 47.29064039408867,
+      "stp_rate": 0.1,
+      "bad_stp_rate": 0.6666666666666666,
+      "review_precision": 0.5421686746987951,
+      "silent_per_1000_ci95": [
+        35.23809523809524,
+        60.08146639511202
+      ]
+    },
+    "B3": {
+      "fields": 1015,
+      "docs": 60,
+      "coverage": 0.683743842364532,
+      "review_share": 0.316256157635468,
+      "selective_risk": 0.01440922190201729,
+      "accepted_accuracy": 0.9855907780979827,
+      "silent_per_1000": 9.852216748768473,
+      "stp_rate": 0.05,
+      "bad_stp_rate": 0.3333333333333333,
+      "review_precision": 0.3987538940809969,
+      "silent_per_1000_ci95": [
+        3.9177277179236043,
+        16.881827209533267
+      ]
+    },
+    "V-strict": {
+      "fields": 1015,
+      "docs": 60,
+      "coverage": 0.48472906403940885,
+      "review_share": 0.5152709359605911,
+      "selective_risk": 0.016260162601626018,
+      "accepted_accuracy": 0.983739837398374,
+      "silent_per_1000": 7.8817733990147785,
+      "stp_rate": 0.0,
+      "bad_stp_rate": null,
+      "review_precision": 0.248565965583174,
+      "silent_per_1000_ci95": [
+        2.912621359223301,
+        13.565891472868216
+      ]
+    },
+    "V-balanced": {
+      "fields": 1015,
+      "docs": 60,
+      "coverage": 0.6,
+      "review_share": 0.4,
+      "selective_risk": 0.013136288998357963,
+      "accepted_accuracy": 0.986863711001642,
+      "silent_per_1000": 7.8817733990147785,
+      "stp_rate": 0.0,
+      "bad_stp_rate": null,
+      "review_precision": 0.32019704433497537,
+      "silent_per_1000_ci95": [
+        2.912621359223301,
+        13.565891472868216
+      ]
+    }
+  },
+  "slices": {
+    "with_words": {
+      "B0": {
+        "fields": 517,
+        "docs": 30,
+        "coverage": 1.0,
+        "review_share": 0.0,
+        "selective_risk": 0.1470019342359768,
+        "accepted_accuracy": 0.8529980657640233,
+        "silent_per_1000": 147.0019342359768,
+        "stp_rate": 1.0,
+        "bad_stp_rate": 0.9333333333333333,
+        "review_precision": null,
+        "silent_per_1000_ci95": [
+          110.89866156787762,
+          186.37274549098197
+        ]
+      },
+      "B1": {
+        "fields": 517,
+        "docs": 30,
+        "coverage": 0.9922630560928434,
+        "review_share": 0.007736943907156624,
+        "selective_risk": 0.14035087719298245,
+        "accepted_accuracy": 0.8596491228070176,
+        "silent_per_1000": 139.26499032882012,
+        "stp_rate": 0.9666666666666667,
+        "bad_stp_rate": 0.9310344827586207,
+        "review_precision": 1.0,
+        "silent_per_1000_ci95": [
+          107.21247563352827,
+          172.96222664015906
+        ]
+      },
+      "B2": {
+        "fields": 517,
+        "docs": 30,
+        "coverage": 0.8355899419729207,
+        "review_share": 0.1644100580270793,
+        "selective_risk": 0.08333333333333333,
+        "accepted_accuracy": 0.9166666666666666,
+        "silent_per_1000": 69.63249516441006,
+        "stp_rate": 0.16666666666666666,
+        "bad_stp_rate": 0.8,
+        "review_precision": 0.47058823529411764,
+        "silent_per_1000_ci95": [
+          52.22437137330754,
+          86.61417322834646
+        ]
+      },
+      "B3": {
+        "fields": 517,
+        "docs": 30,
+        "coverage": 0.6711798839458414,
+        "review_share": 0.3288201160541586,
+        "selective_risk": 0.023054755043227664,
+        "accepted_accuracy": 0.9769452449567724,
+        "silent_per_1000": 15.473887814313347,
+        "stp_rate": 0.06666666666666667,
+        "bad_stp_rate": 0.5,
+        "review_precision": 0.4,
+        "silent_per_1000_ci95": [
+          4.329004329004329,
+          27.944111776447105
+        ]
+      },
+      "V-strict": {
+        "fields": 517,
+        "docs": 30,
+        "coverage": 0.4661508704061896,
+        "review_share": 0.5338491295938104,
+        "selective_risk": 0.029045643153526972,
+        "accepted_accuracy": 0.970954356846473,
+        "silent_per_1000": 13.539651837524177,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.25,
+        "silent_per_1000_ci95": [
+          3.9761431411530817,
+          24.242424242424242
+        ]
+      },
+      "V-balanced": {
+        "fields": 517,
+        "docs": 30,
+        "coverage": 0.5802707930367504,
+        "review_share": 0.41972920696324956,
+        "selective_risk": 0.023333333333333334,
+        "accepted_accuracy": 0.9766666666666667,
+        "silent_per_1000": 13.539651837524177,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.31797235023041476,
+        "silent_per_1000_ci95": [
+          3.9761431411530817,
+          24.242424242424242
+        ]
+      }
+    },
+    "without_words": {
+      "B0": {
+        "fields": 498,
+        "docs": 30,
+        "coverage": 1.0,
+        "review_share": 0.0,
+        "selective_risk": 0.12449799196787148,
+        "accepted_accuracy": 0.8755020080321285,
+        "silent_per_1000": 124.49799196787149,
+        "stp_rate": 1.0,
+        "bad_stp_rate": 0.8,
+        "review_precision": null,
+        "silent_per_1000_ci95": [
+          90.56603773584905,
+          161.22448979591837
+        ]
+      },
+      "B1": {
+        "fields": 498,
+        "docs": 30,
+        "coverage": 0.9919678714859438,
+        "review_share": 0.008032128514056214,
+        "selective_risk": 0.11740890688259109,
+        "accepted_accuracy": 0.8825910931174089,
+        "silent_per_1000": 116.46586345381526,
+        "stp_rate": 0.9666666666666667,
+        "bad_stp_rate": 0.7931034482758621,
+        "review_precision": 1.0,
+        "silent_per_1000_ci95": [
+          84.36213991769547,
+          152.71966527196653
+        ]
+      },
+      "B2": {
+        "fields": 498,
+        "docs": 30,
+        "coverage": 0.8373493975903614,
+        "review_share": 0.16265060240963858,
+        "selective_risk": 0.02877697841726619,
+        "accepted_accuracy": 0.9712230215827338,
+        "silent_per_1000": 24.096385542168676,
+        "stp_rate": 0.03333333333333333,
+        "bad_stp_rate": 0.0,
+        "review_precision": 0.6172839506172839,
+        "silent_per_1000_ci95": [
+          12.145748987854251,
+          37.80718336483932
+        ]
+      },
+      "B3": {
+        "fields": 498,
+        "docs": 30,
+        "coverage": 0.6967871485943775,
+        "review_share": 0.3032128514056225,
+        "selective_risk": 0.005763688760806916,
+        "accepted_accuracy": 0.9942363112391931,
+        "silent_per_1000": 4.016064257028113,
+        "stp_rate": 0.03333333333333333,
+        "bad_stp_rate": 0.0,
+        "review_precision": 0.3973509933774834,
+        "silent_per_1000_ci95": [
+          0.0,
+          10.121457489878543
+        ]
+      },
+      "V-strict": {
+        "fields": 498,
+        "docs": 30,
+        "coverage": 0.5040160642570282,
+        "review_share": 0.49598393574297184,
+        "selective_risk": 0.00398406374501992,
+        "accepted_accuracy": 0.9960159362549801,
+        "silent_per_1000": 2.0080321285140563,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.24696356275303644,
+        "silent_per_1000_ci95": [
+          0.0,
+          6.382978723404255
+        ]
+      },
+      "V-balanced": {
+        "fields": 498,
+        "docs": 30,
+        "coverage": 0.6204819277108434,
+        "review_share": 0.37951807228915657,
+        "selective_risk": 0.003236245954692557,
+        "accepted_accuracy": 0.9967637540453075,
+        "silent_per_1000": 2.0080321285140563,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.32275132275132273,
+        "silent_per_1000_ci95": [
+          0.0,
+          6.382978723404255
+        ]
+      }
+    },
+    "with_qr": {
+      "B0": {
+        "fields": 401,
+        "docs": 23,
+        "coverage": 1.0,
+        "review_share": 0.0,
+        "selective_risk": 0.14463840399002495,
+        "accepted_accuracy": 0.8553615960099751,
+        "silent_per_1000": 144.63840399002493,
+        "stp_rate": 1.0,
+        "bad_stp_rate": 0.8695652173913043,
+        "review_precision": null,
+        "silent_per_1000_ci95": [
+          102.9023746701847,
+          188.63049095607235
+        ]
+      },
+      "B1": {
+        "fields": 401,
+        "docs": 23,
+        "coverage": 0.9800498753117207,
+        "review_share": 0.01995012468827928,
+        "selective_risk": 0.1272264631043257,
+        "accepted_accuracy": 0.8727735368956743,
+        "silent_per_1000": 124.68827930174564,
+        "stp_rate": 0.9130434782608695,
+        "bad_stp_rate": 0.8571428571428571,
+        "review_precision": 1.0,
+        "silent_per_1000_ci95": [
+          89.51406649616368,
+          162.5615763546798
+        ]
+      },
+      "B2": {
+        "fields": 401,
+        "docs": 23,
+        "coverage": 0.8204488778054863,
+        "review_share": 0.17955112219451375,
+        "selective_risk": 0.0547112462006079,
+        "accepted_accuracy": 0.9452887537993921,
+        "silent_per_1000": 44.88778054862843,
+        "stp_rate": 0.08695652173913043,
+        "bad_stp_rate": 1.0,
+        "review_precision": 0.5555555555555556,
+        "silent_per_1000_ci95": [
+          23.68421052631579,
+          67.96116504854369
+        ]
+      },
+      "B3": {
+        "fields": 401,
+        "docs": 23,
+        "coverage": 0.6508728179551122,
+        "review_share": 0.3491271820448878,
+        "selective_risk": 0.011494252873563218,
+        "accepted_accuracy": 0.9885057471264368,
+        "silent_per_1000": 7.4812967581047385,
+        "stp_rate": 0.043478260869565216,
+        "bad_stp_rate": 1.0,
+        "review_precision": 0.39285714285714285,
+        "silent_per_1000_ci95": [
+          0.0,
+          20.050125313283207
+        ]
+      },
+      "V-strict": {
+        "fields": 401,
+        "docs": 23,
+        "coverage": 0.5112219451371571,
+        "review_share": 0.48877805486284287,
+        "selective_risk": 0.014634146341463415,
+        "accepted_accuracy": 0.9853658536585366,
+        "silent_per_1000": 7.4812967581047385,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.28061224489795916,
+        "silent_per_1000_ci95": [
+          0.0,
+          20.050125313283207
+        ]
+      },
+      "V-balanced": {
+        "fields": 401,
+        "docs": 23,
+        "coverage": 0.6184538653366584,
+        "review_share": 0.38154613466334164,
+        "selective_risk": 0.012096774193548387,
+        "accepted_accuracy": 0.9879032258064516,
+        "silent_per_1000": 7.4812967581047385,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.35947712418300654,
+        "silent_per_1000_ci95": [
+          0.0,
+          20.050125313283207
+        ]
+      }
+    },
+    "without_qr": {
+      "B0": {
+        "fields": 614,
+        "docs": 37,
+        "coverage": 1.0,
+        "review_share": 0.0,
+        "selective_risk": 0.13029315960912052,
+        "accepted_accuracy": 0.8697068403908794,
+        "silent_per_1000": 130.29315960912052,
+        "stp_rate": 1.0,
+        "bad_stp_rate": 0.8648648648648649,
+        "review_precision": null,
+        "silent_per_1000_ci95": [
+          100.0,
+          161.88870151770658
+        ]
+      },
+      "B1": {
+        "fields": 614,
+        "docs": 37,
+        "coverage": 1.0,
+        "review_share": 0.0,
+        "selective_risk": 0.13029315960912052,
+        "accepted_accuracy": 0.8697068403908794,
+        "silent_per_1000": 130.29315960912052,
+        "stp_rate": 1.0,
+        "bad_stp_rate": 0.8648648648648649,
+        "review_precision": null,
+        "silent_per_1000_ci95": [
+          100.0,
+          161.88870151770658
+        ]
+      },
+      "B2": {
+        "fields": 614,
+        "docs": 37,
+        "coverage": 0.8469055374592834,
+        "review_share": 0.15309446254071657,
+        "selective_risk": 0.057692307692307696,
+        "accepted_accuracy": 0.9423076923076923,
+        "silent_per_1000": 48.85993485342019,
+        "stp_rate": 0.10810810810810811,
+        "bad_stp_rate": 0.5,
+        "review_precision": 0.5319148936170213,
+        "silent_per_1000_ci95": [
+          34.257748776508976,
+          64.41717791411043
+        ]
+      },
+      "B3": {
+        "fields": 614,
+        "docs": 37,
+        "coverage": 0.7052117263843648,
+        "review_share": 0.2947882736156352,
+        "selective_risk": 0.016166281755196306,
+        "accepted_accuracy": 0.9838337182448037,
+        "silent_per_1000": 11.400651465798045,
+        "stp_rate": 0.05405405405405406,
+        "bad_stp_rate": 0.0,
+        "review_precision": 0.40331491712707185,
+        "silent_per_1000_ci95": [
+          3.4188034188034186,
+          20.09273570324575
+        ]
+      },
+      "V-strict": {
+        "fields": 614,
+        "docs": 37,
+        "coverage": 0.46742671009771986,
+        "review_share": 0.5325732899022801,
+        "selective_risk": 0.017421602787456445,
+        "accepted_accuracy": 0.9825783972125436,
+        "silent_per_1000": 8.143322475570033,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.22935779816513763,
+        "silent_per_1000_ci95": [
+          3.053435114503817,
+          14.563106796116505
+        ]
+      },
+      "V-balanced": {
+        "fields": 614,
+        "docs": 37,
+        "coverage": 0.5879478827361564,
+        "review_share": 0.4120521172638436,
+        "selective_risk": 0.013850415512465374,
+        "accepted_accuracy": 0.9861495844875346,
+        "silent_per_1000": 8.143322475570033,
+        "stp_rate": 0.0,
+        "bad_stp_rate": null,
+        "review_precision": 0.2964426877470356,
+        "silent_per_1000_ci95": [
+          3.053435114503817,
+          14.563106796116505
+        ]
+      }
+    }
+  }
+}

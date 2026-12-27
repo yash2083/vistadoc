@@ -1,0 +1,162 @@
+{
+  "summary": {
+    "faithful": 22,
+    "contaminated": 0,
+    "other_error": 8,
+    "n": 30,
+    "contamination_rate": 0.0,
+    "demote_words_witness": false
+  },
+  "details": [
+    {
+      "doc": "words_mismatch_0001",
+      "label": "faithful",
+      "r2": "Rupees Forty-One Thousand Four Hundred And Twenty-Eight And Fifty-Nine Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0002",
+      "label": "faithful",
+      "r2": "Rupees Forty-Six Thousand Seven Hundred And Twenty-Eight And Seventy-Eight Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0003",
+      "label": "other_error",
+      "r2": "RupeesOne Lakh Forty-Seven Thousand Seven Hundred And Eight And Seventy-One Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0004",
+      "label": "other_error",
+      "r2": "RupeesOne Lakh Forty-Two Thousand Nine Hundred And Eleven And Seventy-Three Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0005",
+      "label": "faithful",
+      "r2": "Rupees Thirty-Eight Thousand Seven Hundred And Seventy-One And Six Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0006",
+      "label": "other_error",
+      "r2": "RupeesOne Lakh Thirteen Thousand Eight Hundred And Seventy-One And Seventy-Five Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0007",
+      "label": "other_error",
+      "r2": "RupeesOne Lakh Fifteen Thousand Nine Hundred And Twenty-Four And Seventy-Two Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0008",
+      "label": "faithful",
+      "r2": "Rupees Nineteen Thousand Five Hundred And Ninety-Five And Fifty-Two Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0009",
+      "label": "faithful",
+      "r2": "Rupees Twenty-Five Thousand Five Hundred And Ninety-Three And Forty-Four Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0010",
+      "label": "faithful",
+      "r2": "Rupees Seventy-Five Thousand Seven Hundred And Eighty-Nine And Thirty-Three Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0011",
+      "label": "faithful",
+      "r2": "Rupees Twenty-Nine Thousand Six Hundred And Thirty-Five And Four Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0012",
+      "label": "other_error",
+      "r2": "RupeesOne Lakh Sixteen Thousand And Fourteen And Twenty-Six Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0013",
+      "label": "faithful",
+      "r2": "Rupees Seventy-Four Thousand One Hundred And Eighty-Three And Twenty-Six Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0014",
+      "label": "faithful",
+      "r2": "Rupees Thirty Thousand Six Hundred And Forty-Two And Fifty-Eight Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0015",
+      "label": "faithful",
+      "r2": "Rupees Thirty-Six Thousand Four Hundred And Eighty-Eight And Forty-Five Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0016",
+      "label": "faithful",
+      "r2": "Rupees Eighty-Six Thousand Seven Hundred And Sixty-Three And Eighty-Six Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0017",
+      "label": "faithful",
+      "r2": "Rupees Twenty-Seven Thousand Two Hundred And Thirty-Four And Sixty-Two Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0018",
+      "label": "faithful",
+      "r2": "Rupees Fifty-Eight Thousand Four Hundred And Fifty Only"
+    },
+    {
+      "doc": "words_mismatch_0019",
+      "label": "faithful",
+      "r2": "Rupees Forty-Seven Thousand And Twenty And Sixty-Three Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0020",
+      "label": "other_error",
+      "r2": "RupeesOne Lakh Seven Thousand Six Hundred And Seventy-Two And Ninety-One Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0021",
+      "label": "faithful",
+      "r2": "Rupees Ninety-Eight Thousand Three Hundred And Sixty-Four And Twenty-Seven Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0022",
+      "label": "faithful",
+      "r2": "Rupees Sixteen Thousand And Sixty-Nine And Seventy-Three Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0023",
+      "label": "faithful",
+      "r2": "Rupees Fifty-Seven Thousand Eight Hundred And Ten And Eighty Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0024",
+      "label": "other_error",
+      "r2": "RupeesOne Lakh Twenty-Two Thousand Four Hundred And Four And Seventy-Nine Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0025",
+      "label": "faithful",
+      "r2": "Rupees Two Thousand And Fifty-Seven And Forty-Four Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0026",
+      "label": "other_error",
+      "r2": "RupeesOne Lakh Fourteen Thousand Nine Hundred And Seven And Ninety-Nine Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0027",
+      "label": "faithful",
+      "r2": "Rupees Twenty Thousand Seven Hundred And Fifty And Seventy-Three Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0028",
+      "label": "faithful",
+      "r2": "Rupees Seventy-Five Thousand Two Hundred And Forty-Nine And Eighteen Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0029",
+      "label": "faithful",
+      "r2": "Rupees Fifty-One Thousand Seven Hundred And Twenty-Four And Thirty-Nine Paise Only"
+    },
+    {
+      "doc": "words_mismatch_0030",
+      "label": "faithful",
+      "r2": "Rupees Twenty Thousand Seven Hundred And Ninety-Four And Sixty Paise Only"
+    }
+  ]
+}
