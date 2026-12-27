@@ -104,18 +104,31 @@ FONT_SANS = '"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Hel
 FONT_MONO = '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace'
 
 CSS = f"""
-:root, html, body, .gradio-container {{
+:root {{
+  color-scheme: light !important;
+  font-family: {FONT_SANS} !important;
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+}}
+html, body, gradio-app, gradio-app > .gradio-container-parent, .main, .app {{
+  background: #111111 !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+}}
+.gradio-container {{
   color-scheme: light !important;
   background: #fafaf9 !important;
   color: #1c1917 !important;
   font-family: {FONT_SANS} !important;
   font-size: 15px !important;
   line-height: 1.55 !important;
-}}
-.gradio-container {{
   max-width: 1120px !important;
+  min-height: 100vh !important;
   margin: 0 auto !important;
-  padding: 28px 24px 64px 24px !important;
+  padding: 32px 36px 56px 36px !important;
+  border-left: 1px solid #262626 !important;
+  border-right: 1px solid #262626 !important;
+  box-sizing: border-box !important;
 }}
 .gradio-container .block,
 .gradio-container .form,
@@ -950,7 +963,7 @@ def _build_light_theme():
         font_mono=gr.themes.GoogleFont("IBM Plex Mono"),
     )
     pairs = {
-        "body_background_fill": "#fafaf9",
+        "body_background_fill": "#111111",
         "body_text_color": "#1c1917",
         "body_text_color_subdued": "#57534e",
         "background_fill_primary": "#ffffff",
