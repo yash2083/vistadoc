@@ -12,21 +12,28 @@ class CachedReader:
         self.dir.mkdir(parents=True, exist_ok=True)
         self.calls = 0
 
-    def ask(self, image_path, prompt):
+    def cache_key(self, image_path, prompt, key_path=None, key_tag=""):
         h = hashlib.sha256()
-        for part in (Path(image_path).read_bytes(), prompt.encode("utf-8"), self.rev.encode("utf-8")):
+        src = Path(key_path if key_path is not None else image_path).read_bytes()
+        parts = [src, prompt.encode("utf-8"), self.rev.encode("utf-8")]
+        if key_tag:
+            parts.append(key_tag.encode("utf-8"))
+        for part in parts:
             h.update(hashlib.sha256(part).digest())
-        f = self.dir / f"{h.hexdigest()}.json"
+        return h.hexdigest()
+
+    def ask(self, image_path, prompt, key_path=None, key_tag=""):
+        f = self.dir / f"{self.cache_key(image_path, prompt, key_path=key_path, key_tag=key_tag)}.json"
         if f.exists():
             return json.loads(f.read_text(encoding="utf-8"))["answer"]
         if self.live is None:
             raise KeyError(f"not cached: {image_path}")
         self.calls += 1
         answer = self.live(image_path, prompt)
-        f.write_text(
-            json.dumps({"prompt": prompt, "revision": self.rev, "answer": answer}, ensure_ascii=False),
-            encoding="utf-8",
-        )
+        rec = {"prompt": prompt, "revision": self.rev, "answer": answer}
+        if key_tag:
+            rec["key_tag"] = key_tag
+        f.write_text(json.dumps(rec, ensure_ascii=False), encoding="utf-8")
         return answer
 
 

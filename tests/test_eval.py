@@ -18,9 +18,16 @@ from vista.reader import CachedReader, parse_json
 def test_cache(tmp_path):
     img = tmp_path / "a.png"
     img.write_bytes(b"x")
+    resized1 = tmp_path / "r1.png"
+    resized1.write_bytes(b"linux-png-bytes")
+    resized2 = tmp_path / "r2.png"
+    resized2.write_bytes(b"macos-png-bytes")
     calls = []
     r = CachedReader(tmp_path / "c", "rev1", lambda i, p: calls.append(1) or "hi")
     assert r.ask(img, "p") == r.ask(img, "p") == "hi" and len(calls) == 1
+    assert r.ask(resized1, "p3", key_path=img, key_tag="scale=0.85") == "hi"
+    assert r.ask(resized2, "p3", key_path=img, key_tag="scale=0.85") == "hi"
+    assert len(calls) == 2
     with pytest.raises(KeyError):
         CachedReader(tmp_path / "c", "rev2").ask(img, "p")
 

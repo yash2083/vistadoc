@@ -55,7 +55,7 @@ def process(image_path, reader, pub_key=None, strict=True, as_of=None, rereads=F
         page = _to_png(src, tmp)
         r1 = parse_json(reader.ask(page, R1))
         words = reader.ask(page, R2)
-        r3 = parse_json(reader.ask(resized_copy(page, tmp, 0.85), R3))
+        r3 = parse_json(reader.ask(resized_copy(page, tmp, 0.85), R3, key_path=page, key_tag="scale=0.85"))
         state, qr = read_qr(page, pub_key) if pub_key else read_qr(page, None)
         calls = 3
 

@@ -113,7 +113,7 @@ def evaluate_dir(data_dir, reader, pub_key=None, n_boot=2000, as_of=None):
         with tempfile.TemporaryDirectory() as tmp:
             r1 = parse_json(reader.ask(img_path, R1))
             words = reader.ask(img_path, R2)
-            r3 = parse_json(reader.ask(resized_copy(img_path, tmp, 0.85), R3))
+            r3 = parse_json(reader.ask(resized_copy(img_path, tmp, 0.85), R3, key_path=img_path, key_tag="scale=0.85"))
         if r1:
             parse_ok += 1
         _, qr = read_qr(img_path, pub_key) if pub_key else ("NONE", {})

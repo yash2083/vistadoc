@@ -181,7 +181,10 @@ def run_job(
                 for label, path, prompt in (("R1", img, R1), ("R2", img, R2), ("R3", r3_path, R3)):
                     prev_calls = reader.calls
                     t0 = time.time()
-                    ans = reader.ask(path, prompt)
+                    if label == "R3":
+                        ans = reader.ask(path, prompt, key_path=img, key_tag="scale=0.85")
+                    else:
+                        ans = reader.ask(path, prompt)
                     dt = time.time() - t0
                     was_live = reader.calls > prev_calls
                     timings[f"{img.stem}.{label}"] = {"sec": round(dt, 2), "live": was_live, "chars": len(ans)}

@@ -125,6 +125,11 @@ def test_disagreement_and_missing():
     assert decide(DOC, mod(invoice_number="INV-7"), res)["invoice_number"]["status"] == "REVIEW"
     # Different date formatting of the same date must agree.
     assert decide(DOC, mod(invoice_date="01/12/2026"), res)["invoice_date"]["status"] == "AGREED"
+    # Printed '%' suffix and numeric qty/tax_rate forms must match in canon_line.
+    items_pct = copy.deepcopy(DOC["line_items"])
+    items_pct[0]["tax_rate"] = "18%"
+    items_pct[0]["qty"] = 2.0
+    assert decide(DOC, mod(line_items=items_pct), res)["line_items.0"]["status"] == "VERIFIED"
     d = mod(buyer_gstin=None)
     assert decide(d, d, run(d, WORDS, as_of=date(2026, 12, 27)))["buyer_gstin"]["status"] == "ABSTAIN"
 

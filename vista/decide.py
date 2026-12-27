@@ -1,5 +1,5 @@
 from .checks import OPTIONAL, TAXES, amounts
-from .normalise import ident, iso_date, money, state_code
+from .normalise import ident, iso_date, money, number, state_code
 
 HEADER = (
     "seller_name", "seller_gstin", "buyer_gstin", "invoice_number", "invoice_date",
@@ -26,12 +26,17 @@ def canon(field, v):
     return ident(v)
 
 
+def _norm_num(v):
+    n = number(v)
+    return n if n is not None else ident(v)
+
+
 def canon_line(it):
     return (
         ident(it.get("description")),
-        ident(it.get("qty")),
+        _norm_num(it.get("qty")),
         money(it.get("unit_price")),
-        ident(it.get("tax_rate")),
+        _norm_num(it.get("tax_rate")),
         money(it.get("amount")),
     )
 
