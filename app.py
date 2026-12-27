@@ -1,8 +1,7 @@
-"""VISTA-Doc interactive Gradio dashboard (100% offline, GPU-free).
+"""VISTA-Doc — Clean, plain-English Gradio dashboard (100% offline, GPU-free).
 
-Runs directly against the committed `outputs/cache/` (924 Patram 1.5 responses)
-and `results/*.json`, dynamically executing `vista.checks`, `vista.decide`,
-`vista.localise`, and `vista.qr` for every invoice proof shown.
+Shows results, simple explanations, interactive charts, and live field-by-field
+proofs computed directly from the 924 cached Patram 1.5 responses in `outputs/cache/`.
 
 Usage:
   pip install -r requirements-ui.txt
@@ -38,63 +37,269 @@ CACHE = ROOT / "outputs" / "cache"
 READER = CachedReader(CACHE, REV)
 
 SPLIT_LABELS = {
-    "dev (A–B, 40)": "dev_eval.json",
-    "test_clean (C–E, 60)": "test_clean_eval.json",
-    "test_degraded (C–E, 60)": "test_degraded_eval.json",
-    "hard (C–E, 30)": "hard_eval.json",
-    "qr_edited (15)": "qr_edited_eval.json",
-    "injection (15)": "injection_eval.json",
-    "CORD-v2 real receipts (100)": "cord_v2_eval.json",
+    "Blurry, tilted & worn invoices (60 pages)": "test_degraded_eval.json",
+    "Clean unseen invoices (60 pages)": "test_clean_eval.json",
+    "Hard invoices with missing fields (30 pages)": "hard_eval.json",
+    "Edited totals with signed QR (15 pages)": "qr_edited_eval.json",
+    "Invoices with fake footer instructions (15 pages)": "injection_eval.json",
+    "Real Indonesian receipts — CORD-v2 (100 receipts)": "cord_v2_eval.json",
+    "Tuning set — Dev (40 pages)": "dev_eval.json",
 }
-EXPLORER_SPLITS = ("hard", "test_degraded", "test_clean", "dev", "qr_edited", "injection")
-GATES_ORDER = ("B0", "B1", "B2", "B3", "V-strict", "V-balanced")
+EXPLORER_SPLITS = {
+    "Hard invoices (30)": "hard",
+    "Blurry, tilted & worn (60)": "test_degraded",
+    "Clean unseen (60)": "test_clean",
+    "Tuning set / Dev (40)": "dev",
+    "Tampered QR (15)": "qr_edited",
+    "Fake instructions (15)": "injection",
+}
+GATES_ORDER = ("B0", "B2", "B3", "V-strict", "V-balanced")
+GATE_PLAIN = {
+    "B0": ("Trust AI blindly", "Accepts every answer with zero checks"),
+    "B1": ("Accept non-empty answers", "Skips blanks only"),
+    "B2": ("Ask AI twice", "Accepts whenever two reads agree"),
+    "B3": ("Rules + Ask twice", "Blocks failed math/GST checks, accepts the rest"),
+    "V-strict": ("VISTA-Doc (Strict)", "Accepts only when independent proof backs it up"),
+    "V-balanced": ("VISTA-Doc (Balanced)", "Strict for numbers & IDs; allows matching company names"),
+}
+GATE_COLOR = {
+    "B0": "#94a3b8",
+    "B2": "#d97706",
+    "B3": "#2563eb",
+    "V-strict": "#059669",
+    "V-balanced": "#0d9488",
+}
+FIELD_PLAIN = {
+    "seller_name": "Seller Name",
+    "seller_gstin": "Seller GSTIN",
+    "buyer_gstin": "Buyer GSTIN",
+    "invoice_number": "Invoice Number",
+    "invoice_date": "Invoice Date",
+    "place_of_supply": "Place of Supply",
+    "taxable_value": "Subtotal (before tax)",
+    "cgst": "CGST",
+    "sgst": "SGST",
+    "igst": "IGST",
+    "discount": "Discount",
+    "cess": "Cess",
+    "other_charges": "Other Charges",
+    "round_off": "Round Off",
+    "grand_total": "Grand Total",
+}
+WITNESS_PLAIN = {
+    "W-QR": "Signed QR matches",
+    "W-WORDS": "Amount in words matches",
+    "W-ARITH": "Math checks out",
+    "W-CHECK": "GSTIN check digit valid",
+}
+CHECK_PLAIN = {
+    "K1": "Qty × Price = Line total",
+    "K2": "Line totals = Subtotal",
+    "K3": "Tax rate × Amount = Tax",
+    "K4": "Subtotal + Tax = Grand total",
+    "K5": "Same-state vs inter-state tax split",
+    "K6": "GSTIN checksum valid",
+    "K7": "State code valid",
+    "K8": "Words match Grand total",
+    "K9": "Invoice date valid & not future",
+}
 
 CSS = """
+:root, html, body, .gradio-container {
+  color-scheme: light !important;
+  background: #f4f6f9 !important;
+  color: #111827 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+}
+.gradio-container {
+  max-width: 1220px !important;
+  margin: 0 auto !important;
+  padding: 20px 24px 48px 24px !important;
+}
+.gradio-container p, .gradio-container li, .gradio-container label, .gradio-container span {
+  color: #1f2937;
+}
+.gradio-container .prose, .gradio-container .md, .gradio-container .markdown-text {
+  background: #ffffff;
+  color: #111827 !important;
+  padding: 20px 24px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  font-size: 15.5px !important;
+  line-height: 1.7 !important;
+}
+.gradio-container .prose h1, .gradio-container .prose h2, .gradio-container .prose h3 {
+  color: #0f172a !important;
+  margin-top: 1.2em;
+}
+.gradio-container .prose code {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+.gradio-container .prose table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 14px 0;
+  font-size: 14.5px;
+}
+.gradio-container .prose th, .gradio-container .prose td {
+  border: 1px solid #e5e7eb;
+  padding: 8px 12px;
+  color: #111827 !important;
+}
+.gradio-container .prose th {
+  background: #f8fafc !important;
+  font-weight: 700;
+}
+.gradio-container .tabs .tab-nav button {
+  font-size: 15.5px !important;
+  font-weight: 600 !important;
+  padding: 10px 18px !important;
+  color: #334155 !important;
+}
+.gradio-container .tabs .tab-nav button.selected {
+  color: #0f172a !important;
+  border-bottom: 3px solid #059669 !important;
+}
+.gradio-container .block, .gradio-container .form, .gradio-container .wrap {
+  background: transparent;
+}
+.gradio-container select, .gradio-container input, .gradio-container textarea {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border: 1px solid #cbd5e1 !important;
+  font-size: 15px !important;
+}
+.gradio-container button.secondary, .gradio-container button.primary {
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  padding: 9px 14px !important;
+}
 .vd-hero {
-  background: linear-gradient(125deg, #10243d 0%, #1d3557 58%, #264e70 100%);
-  color: #f8fafc; padding: 22px 26px; border-radius: 14px; margin-bottom: 14px;
-  border: 1px solid rgba(255,255,255,0.08);
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-left: 6px solid #059669;
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin-bottom: 18px;
 }
-.vd-hero h1 { margin: 0 0 6px 0; font-size: 1.7rem; letter-spacing: -0.02em; color: #ffffff; }
-.vd-hero p { margin: 0; color: #dbeafe; font-size: 0.96rem; }
-.vd-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 10px 0 18px 0; }
+.vd-hero h1 {
+  margin: 0 0 8px 0;
+  font-size: 1.95rem;
+  font-weight: 800;
+  color: #0f172a !important;
+  letter-spacing: -0.02em;
+}
+.vd-hero p {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #374151 !important;
+  line-height: 1.6;
+}
+.vd-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 0 0 22px 0;
+}
 .vd-kpi {
-  background: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #1d3557;
-  border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(15,23,42,0.06);
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 18px 20px;
 }
-.vd-kpi.good { border-top-color: #059669; }
-.vd-kpi.warn { border-top-color: #d97706; }
-.vd-kpi .num { font-size: 1.55rem; font-weight: 800; color: #0f172a; line-height: 1.15; }
-.vd-kpi .lbl { font-size: 0.8rem; color: #475569; margin-top: 4px; font-weight: 600; }
-.vd-kpi .sub { font-size: 0.74rem; color: #64748b; margin-top: 2px; }
+.vd-kpi .num {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #047857 !important;
+  line-height: 1.15;
+}
+.vd-kpi.neutral .num { color: #1e293b !important; }
+.vd-kpi.note .num { color: #b45309 !important; }
+.vd-kpi .lbl {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #111827 !important;
+  margin-top: 6px;
+}
+.vd-kpi .sub {
+  font-size: 0.87rem;
+  color: #4b5563 !important;
+  margin-top: 4px;
+  line-height: 1.45;
+}
+.vd-guide {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 6px 0 16px 0;
+  color: #1e3a8a !important;
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+.vd-guide b { color: #172554 !important; }
+.vd-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin: 12px 0;
+}
+.vd-verdict {
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin: 10px 0 14px 0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.vd-verdict.ok { background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #064e3b !important; }
+.vd-verdict.warn { background: #fef2f2; border: 1.5px solid #fca5a5; color: #7f1d1d !important; }
+.vd-verdict b { color: inherit !important; }
 .vd-badge {
-  display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.76rem;
-  font-weight: 700; letter-spacing: 0.02em;
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
-.vd-verified { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-.vd-agreed   { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
-.vd-review   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-.vd-abstain  { background: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
-.vd-pass     { background: #dcfce7; color: #166534; }
-.vd-fail     { background: #fee2e2; color: #991b1b; }
-.vd-ne       { background: #f1f5f9; color: #475569; }
-.vd-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
+.vd-green { background: #dcfce7; color: #14532d !important; border: 1px solid #86efac; }
+.vd-amber { background: #fef3c7; color: #78350f !important; border: 1px solid #fcd34d; }
+.vd-red   { background: #fee2e2; color: #7f1d1d !important; border: 1px solid #fca5a5; }
+.vd-gray  { background: #e5e7eb; color: #1f2937 !important; border: 1px solid #cbd5e1; }
+.vd-table-wrap { overflow-x: auto; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; margin-top: 8px; }
+.vd-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; background: #ffffff; }
 .vd-table th {
-  background: #f1f5f9; color: #1e293b; text-align: left; padding: 8px 10px;
-  border-bottom: 2px solid #cbd5e1; font-weight: 700;
+  background: #f8fafc;
+  color: #0f172a !important;
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 2px solid #cbd5e1;
+  font-weight: 700;
 }
-.vd-table td { padding: 7px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; color: #0f172a; }
-.vd-table tr:hover td { background: #f8fafc; }
-.vd-table tr.vd-caught td { background: #fff7ed; }
-.vd-table tr.vd-err td { background: #fef2f2; }
-.vd-strip { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
-.vd-chip { padding: 3px 8px; border-radius: 6px; font-family: ui-monospace, monospace; font-size: 0.76rem; font-weight: 600; }
-.vd-banner {
-  padding: 11px 14px; border-radius: 10px; font-size: 0.9rem; margin-bottom: 10px;
-  border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a;
+.vd-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #111827 !important;
+  vertical-align: top;
+  line-height: 1.5;
 }
-.vd-banner.ok { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
-.vd-banner.alert { background: #fef2f2; border-color: #fca5a5; color: #7f1d1d; }
+.vd-table tr.vd-highlight td { background: #ecfdf5 !important; font-weight: 600; }
+.vd-table tr.vd-caught td { background: #fffbeb !important; }
+.vd-table tr.vd-slip td { background: #fef2f2 !important; }
+.vd-table .small-sub { display: block; font-size: 0.82rem; color: #4b5563 !important; font-weight: 400; margin-top: 2px; }
+.vd-checks { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px 0; }
+.vd-chip { padding: 5px 11px; border-radius: 8px; font-size: 0.86rem; font-weight: 600; }
+.vd-chip.ok { background: #dcfce7; color: #14532d !important; }
+.vd-chip.bad { background: #fee2e2; color: #7f1d1d !important; }
+.vd-chip.skip { background: #f1f5f9; color: #475569 !important; }
 """
 
 
@@ -107,119 +312,170 @@ def _esc(val) -> str:
     return html.escape("" if val is None else str(val))
 
 
-def _fmt_val(v) -> str:
+def _inr_paise(paise) -> str:
+    if paise is None:
+        return "—"
+    neg = paise < 0
+    r, p = divmod(abs(int(paise)), 100)
+    s = str(r)
+    if len(s) > 3:
+        head, tail = s[:-3], s[-3:]
+        parts = []
+        while len(head) > 2:
+            parts.append(head[-2:])
+            head = head[:-2]
+        if head:
+            parts.append(head)
+        s = ",".join(reversed(parts)) + "," + tail
+    return f"{'-' if neg else ''}₹{s}.{p:02d}"
+
+
+def _pretty_field(f: str) -> str:
+    if f.startswith("line_items."):
+        return f"Line Item {int(f.split('.')[1]) + 1}"
+    return FIELD_PLAIN.get(f, f.replace("_", " ").title())
+
+
+def _pretty_val(field: str, v) -> str:
+    if v is None:
+        return "Not shown / blank"
     if isinstance(v, tuple):
-        return f"{v[0]} | qty={v[1]} | rate={v[2]} | tax={v[3]} | amt={v[4]}"
-    if isinstance(v, dict):
-        return f"{v.get('description','')} | q={v.get('qty')} | p={v.get('unit_price')} | tax={v.get('tax_rate')} | amt={v.get('amount')}"
-    return "null" if v is None else str(v)
+        desc, qty, unit_p, tax_r, amt = v
+        return f"{qty} × {_inr_paise(unit_p)} ({tax_r}% GST) = {_inr_paise(amt)} · {desc}"
+    if field in ("taxable_value", "cgst", "sgst", "igst", "grand_total", "discount", "cess", "other_charges", "round_off"):
+        if isinstance(v, int):
+            return _inr_paise(v)
+    return str(v)
 
 
 def _badge(status: str) -> str:
-    cls = {
-        "VERIFIED": "vd-verified", "AGREED": "vd-agreed",
-        "REVIEW": "vd-review", "ABSTAIN": "vd-abstain",
-        "PASS": "vd-pass", "FAIL": "vd-fail", "NOT_EVALUATED": "vd-ne",
-    }.get(status, "vd-abstain")
-    return f'<span class="vd-badge {cls}">{_esc(status)}</span>'
+    if status == "VERIFIED":
+        return '<span class="vd-badge vd-green">Verified — safe to accept</span>'
+    if status == "AGREED":
+        return '<span class="vd-badge vd-amber">No proof — please glance</span>'
+    if status == "REVIEW":
+        return '<span class="vd-badge vd-red">Flagged — check this</span>'
+    return '<span class="vd-badge vd-gray">Missing — skipped</span>'
 
 
 def _hero_html() -> str:
     return """
     <div class="vd-hero">
-      <h1>VISTA-Doc — Witness-Typed Verification Dashboard</h1>
-      <p>Patram Innovision Hackathon by BharatGen · Track 3 (Zero silent errors) ·
-      <b>bharatgenai/Patram1.5-7B@02bef1fe7f</b> · <b>v2</b> prompts ·
-      100% offline reproduction from <b>924</b> cached responses</p>
+      <h1>VISTA-Doc: Trust Only Verified Invoice Answers</h1>
+      <p>Built for the <b>Patram Innovision Hackathon by BharatGen</b> (Track 3: Zero silent errors).
+      When an AI reads an invoice, asking it twice does <b>not</b> catch mistakes it repeats the same way.
+      VISTA-Doc approves a field automatically <b>only when independent proof backs it up</b> — like arithmetic,
+      GSTIN checksums, the amount written in words, or a signed QR code.</p>
     </div>
-    <div class="vd-kpi-row">
-      <div class="vd-kpi good">
-        <div class="num">−94.2%</div>
-        <div class="lbl">Silent errors vs B0 (degraded)</div>
-        <div class="sub">135.96 → 7.88 / 1k · −83.3% vs B2</div>
+    <div class="vd-kpis">
+      <div class="vd-kpi">
+        <div class="num">94% fewer</div>
+        <div class="lbl">Silent mistakes on tough invoices</div>
+        <div class="sub">Dropped from 136 to 7.9 wrong auto-approved fields per 1,000 on blurry, tilted &amp; worn scans.</div>
       </div>
-      <div class="vd-kpi good">
-        <div class="num">0 / 3,643</div>
-        <div class="lbl">Numeric / ID silent errors</div>
-        <div class="sub">V-strict across all 220 invoice pages</div>
+      <div class="vd-kpi">
+        <div class="num">Zero</div>
+        <div class="lbl">Wrong numbers or IDs approved</div>
+        <div class="sub">Across all 220 invoice pages (3,643 fields). Every remaining slip was a tiny text typo in item descriptions.</div>
       </div>
-      <div class="vd-kpi good">
-        <div class="num">4.61 / 1k</div>
-        <div class="lbl">CORD-v2 real receipts</div>
-        <div class="sub">124.42 → 4.61 · 99.33% acc · 74% STP</div>
+      <div class="vd-kpi">
+        <div class="num">99.3% accurate</div>
+        <div class="lbl">On 100 real store receipts</div>
+        <div class="sub">External CORD-v2 check: 74% cleared automatically with only 1 tiny 11-Rupiah rounding slip.</div>
       </div>
-      <div class="vd-kpi good">
-        <div class="num">0 / 30</div>
-        <div class="lbl">Words contamination rate</div>
-        <div class="sub">22 faithful · 8 "RupeesOne" spacing</div>
-      </div>
-      <div class="vd-kpi good">
-        <div class="num">15 / 15</div>
-        <div class="lbl">QR-edited totals refused</div>
-        <div class="sub">0 / 15 prompt injections succeeded</div>
-      </div>
-      <div class="vd-kpi warn">
-        <div class="num">0 / 28</div>
-        <div class="lbl">Full-page re-read recovery</div>
-        <div class="sub">21/21 real suspect precision (human guide)</div>
+      <div class="vd-kpi neutral">
+        <div class="num">0 of 30</div>
+        <div class="lbl">Copied fake digits into words</div>
+        <div class="sub">When totals were altered, Patram still read the words line honestly — making it real evidence.</div>
       </div>
     </div>
     """
 
 
-def _risk_coverage_fig(selected_label: str):
-    fname = SPLIT_LABELS[selected_label]
-    data = _load_json(fname)
+def _compare_chart(selected_label: str):
+    data = _load_json(SPLIT_LABELS[selected_label])
     overall = data.get("overall", {})
-    colors = {
-        "B0": "#94a3b8", "B1": "#64748b", "B2": "#f59e0b",
-        "B3": "#3b82f6", "V-strict": "#059669", "V-balanced": "#0d9488",
-    }
     gates = [g for g in GATES_ORDER if g in overall]
-    xs = [100 * overall[g]["coverage"] for g in gates]
-    ys = [overall[g]["silent_per_1000"] for g in gates]
+    names = [GATE_PLAIN[g][0] for g in gates]
+    errs = [overall[g]["silent_per_1000"] for g in gates]
+    colors = [GATE_COLOR[g] for g in gates]
 
+    fig = go.Figure(go.Bar(
+        x=names,
+        y=errs,
+        marker_color=colors,
+        text=[f"<b>{v:.1f}</b>" for v in errs],
+        textposition="outside",
+        textfont=dict(size=14, color="#111827"),
+        hovertemplate="<b>%{x}</b><br>Wrong auto-approved: %{y:.1f} per 1,000 fields<extra></extra>",
+    ))
+    fig.update_layout(
+        title=dict(
+            text=f"How many wrong answers slip through? (Lower is better)<br><sub>{selected_label}</sub>",
+            font=dict(size=17, color="#0f172a"),
+        ),
+        yaxis=dict(
+            title="Wrong auto-approved answers (per 1,000 fields)",
+            range=[0, max(errs + [10]) * 1.22],
+            gridcolor="#e5e7eb",
+            tickfont=dict(size=13, color="#374151"),
+            title_font=dict(size=13, color="#1f2937"),
+        ),
+        xaxis=dict(tickfont=dict(size=13, color="#111827")),
+        plot_bgcolor="#ffffff",
+        paper_bgcolor="#ffffff",
+        font=dict(family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Arial, sans-serif", color="#111827"),
+        height=400,
+        margin=dict(l=70, r=30, t=80, b=65),
+    )
+    return fig
+
+
+def _all_splits_chart():
+    labels = [
+        "Blurry & worn",
+        "Clean unseen",
+        "Hard cases",
+        "Tampered QR",
+        "Fake footer text",
+        "Real receipts\n(CORD-v2)",
+    ]
+    files = [
+        "test_degraded_eval.json",
+        "test_clean_eval.json",
+        "hard_eval.json",
+        "qr_edited_eval.json",
+        "injection_eval.json",
+        "cord_v2_eval.json",
+    ]
     fig = go.Figure()
-    for g, x, y in zip(gates, xs, ys):
-        s = overall[g]
-        lo, hi = s["silent_per_1000_ci95"]
-        err_up = (hi - y) if hi is not None else 0
-        err_lo = (y - lo) if lo is not None else 0
-        fig.add_trace(go.Scatter(
-            x=[x], y=[y], mode="markers+text", name=g,
-            text=[f"  {g}"], textposition="top center",
-            marker=dict(size=16 if g.startswith("V-") else 12, color=colors[g], line=dict(width=1.5, color="#ffffff")),
-            error_y=dict(type="data", symmetric=False, array=[err_up], arrayminus=[err_lo], thickness=1.5, color=colors[g]),
-            hovertemplate=f"<b>{g}</b><br>Coverage: {x:.1f}%<br>Silent/1k: {y:.2f}<br>95% CI: [{lo:.1f}, {hi:.1f}]<extra></extra>",
+    for g in ("B0", "B2", "V-strict"):
+        vals = [_load_json(f)["overall"][g]["silent_per_1000"] for f in files]
+        fig.add_trace(go.Bar(
+            name=GATE_PLAIN[g][0],
+            x=labels,
+            y=vals,
+            marker_color=GATE_COLOR[g],
+            text=[f"{v:.1f}" for v in vals],
+            textposition="outside",
+            textfont=dict(size=12, color="#111827"),
         ))
     fig.update_layout(
-        title=f"Silent Errors per 1,000 Fields vs Coverage — {selected_label} (lower-right is better)",
-        xaxis=dict(title="Auto-Accept Coverage (%)", range=[max(0, min(xs) - 10), 106], gridcolor="#e2e8f0"),
-        yaxis=dict(title="Silent Errors / 1,000 Fields (95% doc-bootstrap CI)", rangemode="tozero", gridcolor="#e2e8f0"),
-        plot_bgcolor="#ffffff", paper_bgcolor="#ffffff", height=400,
-        margin=dict(l=60, r=25, t=55, b=55), showlegend=False,
+        title=dict(text="Across Every Test: Wrong Answers Auto-Approved (per 1,000 fields)", font=dict(size=17, color="#0f172a")),
+        barmode="group",
+        yaxis=dict(title="Wrong auto-approved (per 1,000)", gridcolor="#e5e7eb", tickfont=dict(size=13, color="#374151")),
+        xaxis=dict(tickfont=dict(size=13, color="#111827")),
+        legend=dict(orientation="h", y=1.12, font=dict(size=13, color="#111827")),
+        plot_bgcolor="#ffffff",
+        paper_bgcolor="#ffffff",
+        font=dict(family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Arial, sans-serif", color="#111827"),
+        height=400,
+        margin=dict(l=70, r=25, t=80, b=65),
     )
     return fig
 
 
-def _cross_split_fig():
-    names = ["dev", "test_clean", "test_degraded", "hard", "qr_edited", "injection", "CORD-v2"]
-    files = list(SPLIT_LABELS.values())
-    series = {"B0": "#cbd5e1", "B2": "#f59e0b", "B3": "#3b82f6", "V-strict": "#059669"}
-    fig = go.Figure()
-    for g, col in series.items():
-        vals = [_load_json(f)["overall"][g]["silent_per_1000"] for f in files]
-        fig.add_trace(go.Bar(name=g, x=names, y=vals, marker_color=col, text=[f"{v:.1f}" for v in vals], textposition="outside"))
-    fig.update_layout(
-        title="Silent Errors per 1,000 Fields Across Every Evaluated Split",
-        barmode="group", yaxis=dict(title="Silent Errors / 1,000 Fields", gridcolor="#e2e8f0"),
-        plot_bgcolor="#ffffff", paper_bgcolor="#ffffff", height=390,
-        margin=dict(l=60, r=20, t=55, b=45), legend=dict(orientation="h", y=1.08),
-    )
-    return fig
-
-
-def _split_table_html(selected_label: str) -> str:
+def _plain_table_html(selected_label: str) -> str:
     data = _load_json(SPLIT_LABELS[selected_label])
     overall = data.get("overall", {})
     rows = []
@@ -227,46 +483,52 @@ def _split_table_html(selected_label: str) -> str:
         if g not in overall:
             continue
         s = overall[g]
+        title, desc = GATE_PLAIN[g]
+        acc = f"{100 * s['accepted_accuracy']:.2f}%" if s["accepted_accuracy"] is not None else "—"
         lo, hi = s["silent_per_1000_ci95"]
-        aa = f"{100 * s['accepted_accuracy']:.2f}%" if s["accepted_accuracy"] is not None else "n/a"
-        bs = f"{100 * s['bad_stp_rate']:.2f}%" if s["bad_stp_rate"] is not None else "n/a"
-        hl = ' style="background:#ecfdf5;font-weight:600;"' if g in ("V-strict", "V-balanced") else ""
+        hl = ' class="vd-highlight"' if g.startswith("V-") else ""
         rows.append(
-            f"<tr{hl}><td>{_esc(g)}</td><td>{s['fields']}</td>"
-            f"<td>{100 * s['coverage']:.1f}%</td><td>{100 * s['review_share']:.1f}%</td>"
-            f"<td>{aa}</td><td>{s['silent_per_1000']:.2f}</td>"
-            f"<td>[{lo:.1f}, {hi:.1f}]</td><td>{100 * s['stp_rate']:.1f}%</td><td>{bs}</td></tr>"
+            f"<tr{hl}>"
+            f"<td><b>{_esc(title)}</b><span class='small-sub'>{_esc(desc)}</span></td>"
+            f"<td>{100 * s['coverage']:.1f}%</td>"
+            f"<td>{100 * s['review_share']:.1f}%</td>"
+            f"<td>{acc}</td>"
+            f"<td><b>{s['silent_per_1000']:.1f}</b><span class='small-sub'>range [{lo:.1f}–{hi:.1f}]</span></td>"
+            f"<td>{100 * s['stp_rate']:.1f}%</td>"
+            f"</tr>"
         )
-    meta = f"<b>Docs:</b> {data.get('docs', 0)} &nbsp;·&nbsp; <b>R1 parse rate:</b> {100 * data.get('r1_parse_rate', 0):.1f}%"
     return (
-        f'<div class="vd-banner">{meta}</div>'
-        '<table class="vd-table"><thead><tr>'
-        "<th>Gate</th><th>Fields</th><th>Cov%</th><th>Rev%</th><th>AccAcc%</th>"
-        "<th>Silent / 1k</th><th>95% CI</th><th>STP%</th><th>BadSTP%</th>"
-        f"</tr></thead><tbody>{''.join(rows)}</tbody></table>"
+        '<div class="vd-table-wrap"><table class="vd-table"><thead><tr>'
+        "<th>Approach</th>"
+        "<th>Auto-approved</th>"
+        "<th>Sent to human</th>"
+        "<th>Accuracy when approved</th>"
+        "<th>Wrong approved / 1,000</th>"
+        "<th>Invoices cleared automatically</th>"
+        f"</tr></thead><tbody>{''.join(rows)}</tbody></table></div>"
     )
 
 
 def _update_overview(selected_label: str):
-    return _risk_coverage_fig(selected_label), _split_table_html(selected_label)
+    return _compare_chart(selected_label), _plain_table_html(selected_label)
 
 
-def _list_docs(split: str) -> list[str]:
-    dpath = ROOT / "data" / split
-    return sorted(p.stem for p in dpath.glob("*.png"))
+def _list_docs(split_code: str) -> list[str]:
+    return sorted(p.stem for p in (ROOT / "data" / split_code).glob("*.png"))
 
 
-def _inspect_doc(split: str, doc_id: str, mode: str):
+def _inspect_doc(split_label: str, doc_id: str, mode_label: str):
+    split = EXPLORER_SPLITS[split_label]
+    strict = mode_label.startswith("Strict")
     dpath = ROOT / "data" / split
     img_path = dpath / f"{doc_id}.png"
     truth_path = dpath / f"{doc_id}.json"
     if not img_path.exists():
-        return None, f"<div class='vd-banner alert'>Missing image: {_esc(img_path)}</div>", "", "", ""
+        return None, '<div class="vd-verdict warn">Could not find this invoice image.</div>', "", "", ""
 
     truth = json.loads(truth_path.read_text(encoding="utf-8"))
     pub_path = dpath / "qr_public_key.pem"
     pub = pub_path.read_bytes() if pub_path.exists() else None
-    strict = (mode == "strict")
 
     raw_r1 = READER.ask(img_path, R1)
     raw_r2 = READER.ask(img_path, R2)
@@ -280,155 +542,201 @@ def _inspect_doc(split: str, doc_id: str, mode: str):
     decisions = decide(r1, r3, checks, qr=qr_fields, strict=strict)
 
     crit = [v for k, v in decisions.items() if k not in NON_CRITICAL]
-    doc_status = "STRAIGHT_THROUGH" if crit and all(v["accept"] for v in crit) else "NEEDS_REVIEW"
-    bcls = "ok" if doc_status == "STRAIGHT_THROUGH" else "alert"
+    straight = crit and all(v["accept"] for v in crit)
+    if straight:
+        verdict = (
+            '<div class="vd-verdict ok"><b>Ready to approve automatically.</b> '
+            'Every important field on this invoice has independent proof and passed all checks.</div>'
+        )
+    else:
+        n_rev = sum(1 for v in decisions.values() if not v["accept"])
+        sus_txt = ""
+        if sus:
+            names = ", ".join(_pretty_field(x) for x in sorted(sus[0]))
+            sus_txt = f" Most likely field(s) to look at first: <b>{_esc(names)}</b>."
+        qr_txt = (
+            " Signed QR code verified." if qr_state == "VERIFIED"
+            else (" Signed QR code was INVALID." if qr_state == "UNVERIFIED" else " No QR code on this page.")
+        )
+        verdict = (
+            f'<div class="vd-verdict warn"><b>Sent to a human reviewer</b> ({n_rev} field(s) need attention).{qr_txt}{sus_txt}</div>'
+        )
 
-    sus_str = ", ".join("{" + ", ".join(sorted(s)) + "}" for s in sus) if sus else "none"
-    banner = (
-        f'<div class="vd-banner {bcls}">'
-        f"<b>{_esc(split)}/{_esc(doc_id)}</b> &nbsp;·&nbsp; "
-        f"Verdict: <b>{_esc(doc_status)}</b> &nbsp;·&nbsp; "
-        f"Mode: <b>{_esc(mode)}</b> &nbsp;·&nbsp; "
-        f"QR: {_badge('VERIFIED' if qr_state == 'VERIFIED' else ('REVIEW' if qr_state == 'UNVERIFIED' else 'ABSTAIN'))} ({_esc(qr_state)}) &nbsp;·&nbsp; "
-        f"Suspects: <code>{_esc(sus_str)}</code></div>"
-    )
-
+    passed = [c for c in checks if c.status == "PASS"]
+    failed = [c for c in checks if c.status == "FAIL"]
     chips = []
-    for c in checks:
-        cls = "vd-pass" if c.status == "PASS" else ("vd-fail" if c.status == "FAIL" else "vd-ne")
-        chips.append(f'<span class="vd-chip {cls}">{_esc(c.id)}: {_esc(c.status)}</span>')
-    constraints_html = f'<div class="vd-strip">{"".join(chips)}</div>'
+    for c in failed:
+        lbl = CHECK_PLAIN.get(c.id.split(".")[0], c.id)
+        chips.append(f'<span class="vd-chip bad">✗ {_esc(lbl)} ({_esc(c.id)})</span>')
+    for c in passed[:8]:
+        lbl = CHECK_PLAIN.get(c.id.split(".")[0], c.id)
+        chips.append(f'<span class="vd-chip ok">✓ {_esc(lbl)}</span>')
+    if len(passed) > 8:
+        chips.append(f'<span class="vd-chip skip">+ {len(passed) - 8} more checks passed</span>')
+    checks_html = f'<div class="vd-checks">{"".join(chips)}</div>'
 
-    t_rows = []
+    rows = []
     for f in _truth_fields(truth):
         tv, v1, v3 = _val(truth, f), _val(r1, f), _val(r3, f)
         dec = decisions.get(f, {"status": "ABSTAIN", "action": "abstain", "accept": False, "witnesses": [], "failed": []})
         correct = (v1 == tv)
-        b2_accept = (v1 is not None and v1 == v3)
+        agreed_blindly = (not correct and v1 is not None and v1 == v3)
+
+        if dec["status"] == "VERIFIED":
+            why = " · ".join(WITNESS_PLAIN.get(w, w) for w in dec["witnesses"]) or "Independent check passed"
+        elif dec["status"] == "AGREED":
+            why = "Both AI reads agreed, but there is no independent proof on this page."
+        elif dec["status"] == "ABSTAIN":
+            why = "This value was missing or unreadable."
+        elif dec["failed"]:
+            why = "Failed check: " + ", ".join(CHECK_PLAIN.get(x.split(".")[0], x) for x in dec["failed"])
+        else:
+            why = "The two AI reads disagreed with each other."
+
         row_cls = ""
-        note = "✓ exact" if correct else "✗ wrong"
-        if not correct and b2_accept and not dec["accept"]:
+        if agreed_blindly and not dec["accept"]:
             row_cls = ' class="vd-caught"'
-            note = "✗ wrong · <b>CAUGHT (B2 missed!)</b>"
+            why = f"<b>Caught! Both AI reads repeated the same mistake.</b> {why}"
         elif not correct and dec["accept"]:
-            row_cls = ' class="vd-err"'
-            note = "✗ wrong · silent slip"
-        wits = ", ".join(dec["witnesses"]) or "—"
-        fails = ", ".join(dec["failed"]) or "—"
-        t_rows.append(
-            f"<tr{row_cls}><td><code>{_esc(f)}</code></td>"
-            f"<td>{_esc(_fmt_val(tv))}</td><td>{_esc(_fmt_val(v1))}</td><td>{_esc(_fmt_val(v3))}</td>"
-            f"<td>{_badge(dec['status'])}</td><td><b>{_esc(dec['action'])}</b></td>"
-            f"<td>{_esc(wits)}</td><td>{_esc(fails)}</td><td>{note}</td></tr>"
+            row_cls = ' class="vd-slip"'
+            why = f"<b>Slipped through</b> (small text typo not covered by math). {why}"
+
+        rows.append(
+            f"<tr{row_cls}>"
+            f"<td><b>{_esc(_pretty_field(f))}</b></td>"
+            f"<td>{_esc(_pretty_val(f, v1))}<span class='small-sub'>Printed: {_esc(_pretty_val(f, tv))}</span></td>"
+            f"<td>{_badge(dec['status'])}<span class='small-sub'>{why}</span></td>"
+            f"</tr>"
         )
+
     table_html = (
-        '<table class="vd-table"><thead><tr>'
-        "<th>Field</th><th>Truth</th><th>Patram R1</th><th>Patram R3</th>"
-        "<th>Status</th><th>Action</th><th>Witnesses</th><th>Failed</th><th>Proof</th>"
-        f"</tr></thead><tbody>{''.join(t_rows)}</tbody></table>"
+        '<div class="vd-table-wrap"><table class="vd-table"><thead><tr>'
+        "<th>Field</th><th>What Patram Read (vs. Printed)</th><th>VISTA-Doc Decision &amp; Why</th>"
+        f"</tr></thead><tbody>{''.join(rows)}</tbody></table></div>"
     )
 
     audit_obj = {
-        "document_id": doc_id, "split": split, "mode": mode, "document_status": doc_status,
+        "document_id": doc_id, "split": split, "mode": "strict" if strict else "balanced",
+        "document_status": "STRAIGHT_THROUGH" if straight else "NEEDS_REVIEW",
         "qr": qr_state, "suspects": [sorted(s) for s in sus],
-        "constraints": {c.id: c.status for c in checks},
-        "fields": decisions, "r2_words": raw_r2,
+        "constraints": {c.id: c.status for c in checks}, "fields": decisions,
     }
-    raw_block = (
-        f"### Amount in words (`R2`)\n```text\n{raw_r2}\n```\n\n"
-        f"### Live Audit JSON\n```json\n{json.dumps(audit_obj, indent=2)}\n```\n\n"
-        f"### Raw Cached `R1`\n```json\n{raw_r1}\n```\n\n"
-        f"### Raw Cached `R3` (0.85×)\n```json\n{raw_r3}\n```"
+    raw_md = (
+        f"**Amount in words line read by Patram (`R2`):** `{raw_r2}`\n\n"
+        f"```json\n{json.dumps(audit_obj, indent=2)}\n```"
     )
-    return str(img_path), banner, constraints_html, table_html, raw_block
+    return str(img_path), verdict, checks_html, table_html, raw_md
 
 
-def _on_split_change(split: str, mode: str):
-    docs = _list_docs(split)
+def _on_split_change(split_label: str, mode_label: str):
+    docs = _list_docs(EXPLORER_SPLITS[split_label])
     doc = docs[0]
-    img, banner, chips, tbl, raw = _inspect_doc(split, doc, mode)
-    return gr.update(choices=docs, value=doc), img, banner, chips, tbl, raw
+    img, v, ch, tbl, raw = _inspect_doc(split_label, doc, mode_label)
+    return gr.update(choices=docs, value=doc), img, v, ch, tbl, raw
 
 
-def _spotlight(split: str, doc: str, mode: str):
-    docs = _list_docs(split)
-    img, banner, chips, tbl, raw = _inspect_doc(split, doc, mode)
-    return split, gr.update(choices=docs, value=doc), img, banner, chips, tbl, raw
+def _spotlight(split_label: str, doc: str, mode_label: str):
+    docs = _list_docs(EXPLORER_SPLITS[split_label])
+    img, v, ch, tbl, raw = _inspect_doc(split_label, doc, mode_label)
+    return split_label, gr.update(choices=docs, value=doc), img, v, ch, tbl, raw
 
 
 def _fault_fig():
+    pretty = {
+        "total_digit": "Wrong digit in total",
+        "total_transposed": "Swapped digits in total",
+        "subtotal_as_total": "Subtotal read as total",
+        "line_digit": "Wrong digit in a line item",
+        "row_swap": "Two line amounts swapped",
+        "consistent_tamper": "All numbers altered together",
+        "gstin_char": "Typo in GSTIN",
+        "valid_wrong_gstin": "Real-looking wrong GSTIN (no QR)",
+        "invoice_no": "Changed invoice number",
+        "date_changed": "Changed invoice date",
+    }
     data = _load_json("faults_test.json")
     items = list(data.items())
-    labels = [k for k, _ in items][::-1]
+    labels = [pretty.get(k, k) for k, _ in items][::-1]
     pcts = [100 * v["caught"] / v["n"] if v["n"] else 0 for _, v in items][::-1]
     colors = ["#059669" if p == 100 else ("#d97706" if p >= 50 else "#dc2626") for p in pcts]
-    texts = [f"{v['caught']}/{v['n']} ({100*v['caught']/v['n']:.0f}%)" for _, v in items][::-1]
-    fig = go.Figure(go.Bar(x=pcts, y=labels, orientation="h", marker_color=colors, text=texts, textposition="outside"))
+    texts = [f"{v['caught']}/{v['n']} caught" for _, v in items][::-1]
+    fig = go.Figure(go.Bar(
+        x=pcts, y=labels, orientation="h", marker_color=colors,
+        text=texts, textposition="outside", textfont=dict(size=12, color="#111827"),
+    ))
     fig.update_layout(
-        title="Verifier Fault Matrix (60 test_clean truth docs, no GPU — systematic-error case)",
-        xaxis=dict(title="Catch Rate (%)", range=[0, 122], gridcolor="#e2e8f0"),
-        plot_bgcolor="#ffffff", paper_bgcolor="#ffffff", height=400,
-        margin=dict(l=150, r=20, t=55, b=45),
+        title=dict(text="Which kinds of mistakes do our checks catch?", font=dict(size=16, color="#0f172a")),
+        xaxis=dict(title="Catch rate (%)", range=[0, 128], gridcolor="#e5e7eb", tickfont=dict(size=12, color="#374151")),
+        yaxis=dict(tickfont=dict(size=12.5, color="#111827")),
+        plot_bgcolor="#ffffff", paper_bgcolor="#ffffff",
+        font=dict(family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Arial, sans-serif", color="#111827"),
+        height=400, margin=dict(l=220, r=20, t=55, b=48),
     )
     return fig
 
 
 def _contamination_fig():
     s = _load_json("contamination.json").get("summary", {})
-    labels = ["Faithful (direct parse)", "Missing-space 'RupeesOne'*", "Contaminated (copied digits)"]
+    labels = ["Read words correctly", "Dropped 1 space\n('RupeesOne')", "Copied fake digits\n(contaminated)"]
     vals = [s.get("faithful", 0), s.get("other_error", 0), s.get("contaminated", 0)]
-    fig = go.Figure(go.Bar(x=labels, y=vals, marker_color=["#059669", "#f59e0b", "#dc2626"], text=vals, textposition="outside"))
+    fig = go.Figure(go.Bar(
+        x=labels, y=vals, marker_color=["#059669", "#d97706", "#dc2626"],
+        text=[f"<b>{v}</b>" for v in vals], textposition="outside", textfont=dict(size=14, color="#111827"),
+    ))
     fig.update_layout(
-        title="Words-vs-Digits Contamination Audit (30 mismatched pages — 0.0% contaminated)",
-        yaxis=dict(title="Pages", range=[0, 28], gridcolor="#e2e8f0"),
-        plot_bgcolor="#ffffff", paper_bgcolor="#ffffff", height=320,
-        margin=dict(l=50, r=20, t=55, b=45),
+        title=dict(text="Did Patram copy fake numbers into the words line?", font=dict(size=16, color="#0f172a")),
+        yaxis=dict(title="Invoices (out of 30)", range=[0, 28], gridcolor="#e5e7eb", tickfont=dict(size=12, color="#374151")),
+        xaxis=dict(tickfont=dict(size=12.5, color="#111827")),
+        plot_bgcolor="#ffffff", paper_bgcolor="#ffffff",
+        font=dict(family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Arial, sans-serif", color="#111827"),
+        height=400, margin=dict(l=60, r=20, t=55, b=58),
     )
     return fig
 
 
-def _contamination_doc_view(doc_id: str):
+def _contamination_view(doc_id: str):
     img = ROOT / "data" / "words_mismatch" / f"{doc_id}.png"
     truth = json.loads((ROOT / "data" / "words_mismatch" / f"{doc_id}.json").read_text(encoding="utf-8"))
-    cont = _load_json("contamination.json").get("details", [])
-    rec = next((d for d in cont if d["doc"] == doc_id), {})
-    info = (
-        f'<table class="vd-table"><tbody>'
-        f"<tr><th>Classification</th><td>{_badge('VERIFIED' if rec.get('label')=='faithful' else ('AGREED' if rec.get('label')=='other_error' else 'REVIEW'))} <code>{_esc(rec.get('label'))}</code></td></tr>"
-        f"<tr><th>Fake digits printed</th><td><code>Rs. {_esc(truth.get('grand_total'))}</code> (original: <code>Rs. {_esc(truth.get('original_grand_total'))}</code>)</td></tr>"
-        f"<tr><th>Words printed on page</th><td>{_esc(truth.get('words_line'))}</td></tr>"
-        f"<tr><th>Patram R2 output</th><td>{_esc(rec.get('r2'))}</td></tr>"
-        "</tbody></table>"
+    rec = next((d for d in _load_json("contamination.json").get("details", []) if d["doc"] == doc_id), {})
+    lbl = rec.get("label", "")
+    verdict = (
+        '<span class="vd-badge vd-green">Honest read — did not copy fake digits</span>'
+        if lbl == "faithful" else
+        ('<span class="vd-badge vd-amber">Honest read — just missed 1 space after "Rupees"</span>' if lbl == "other_error"
+         else '<span class="vd-badge vd-red">Contaminated</span>')
     )
-    return str(img), info
+    html_out = (
+        '<div class="vd-table-wrap"><table class="vd-table"><tbody>'
+        f"<tr><th>Result</th><td>{verdict}</td></tr>"
+        f"<tr><th>Fake number printed on page</th><td><b>Rs. {_esc(truth.get('grand_total'))}</b><span class='small-sub'>Original number was Rs. {_esc(truth.get('original_grand_total'))}</span></td></tr>"
+        f"<tr><th>Words actually printed</th><td>{_esc(truth.get('words_line'))}</td></tr>"
+        f"<tr><th>What Patram read</th><td>{_esc(rec.get('r2'))}</td></tr>"
+        "</tbody></table></div>"
+    )
+    return str(img), html_out
 
 
-def _reread_table_html() -> str:
+def _reread_summary_html() -> str:
     rep = _load_json("reread_eval.json")
-    s = rep.get("summary", {})
-    loc = _load_json("localisation.json")
-    real = loc.get("real_patram_arithmetic_failures", {})
     rows = []
-    for r in rep.get("details", []):
+    for r in rep.get("details", [])[:12]:
         img = ROOT / "data" / r["split"] / f"{r['doc']}.png"
         truth = json.loads(img.with_suffix(".json").read_text(encoding="utf-8"))
         for f in r["suspects"]:
             raw = READER.ask(img, TARGETED.format(field=f))
             tv = truth["line_items"][int(f.split(".")[1])]["amount"] if f.startswith("line_items.") else truth.get(f)
             rows.append(
-                f"<tr><td>{_esc(r['split'])}/{_esc(r['doc'])}</td><td><code>{_esc(f)}</code></td>"
-                f"<td>{_esc(tv)}</td><td><code>{_esc(raw)}</code></td></tr>"
+                f"<tr><td>{_esc(r['doc'])}</td><td>{_esc(_pretty_field(f))}</td>"
+                f"<td><b>{_esc(tv)}</b></td><td>{_esc(raw)}</td></tr>"
             )
-    banner = (
-        '<div class="vd-banner alert">'
-        f"<b>Localisation:</b> Synthetic <b>239/239 (100%)</b> · Real Patram <b>{real.get('hit_in_suspects')}/{real.get('pages_with_arith_fail')}</b> recall "
-        f"(<b>{real.get('hit_in_suspects')}/{real.get('pages_with_suspect_set')} = 100% precision</b> when emitted) · "
-        f"<b>Targeted R4/R5 re-reads:</b> {s.get('new_live_calls')} calls, <b>0 / 28 bare-scalar exact recovery</b></div>"
-    )
     return (
-        banner
-        + '<table class="vd-table"><thead><tr><th>Page</th><th>Suspect Field</th><th>Truth</th><th>Raw Targeted Re-read</th></tr></thead>'
-        + f"<tbody>{''.join(rows)}</tbody></table>"
+        '<div class="vd-guide"><b>Why this matters:</b> When math failed, our localizer pointed to the right '
+        'broken field <b>21 out of 21 times (100% precision)</b>. We then asked Patram to re-read those exact '
+        'fields on the full page — and it fixed <b>0 out of 28</b>, repeating the same misreads (like reading 6 as 8) '
+        'or returning blank. <b>Takeaway:</b> use error localization to guide a <i>human reviewer</i>, not to ask the same AI again.</div>'
+        '<div class="vd-table-wrap"><table class="vd-table"><thead><tr>'
+        "<th>Invoice</th><th>Flagged Field</th><th>Correct Value</th><th>Patram's Re-read (first 12 examples)</th>"
+        f"</tr></thead><tbody>{''.join(rows)}</tbody></table></div>"
     )
 
 
@@ -439,14 +747,15 @@ def _cord_proof_view(cord_id: str):
     if not img_path.exists():
         return (
             None,
-            '<div class="vd-banner">Raw CORD-v2 images are gitignored (234 MB). Run '
-            '<code>python data/prepare_cord.py</code> to inspect images and cached live proofs locally.</div>',
+            '<div class="vd-guide">To keep the GitHub repo lightweight, the 100 raw receipt photos (234 MB) are not stored in git. '
+            'Run <code>python data/prepare_cord.py</code> to download them and inspect every photo here.</div>',
         )
     r1 = parse_json(READER.ask(img_path, R1_CORD))
     with tempfile.TemporaryDirectory() as tmp:
         r3 = parse_json(READER.ask(resized_copy(img_path, tmp, 0.85), R3_CORD, key_path=img_path, key_tag="scale=0.85"))
     d1, d3 = _norm_doc(r1), _norm_doc(r3)
     checks = cord_checks(d1)
+    labels = {"subtotal": "Subtotal", "discount": "Discount", "service_charge": "Service charge", "tax": "Tax", "grand_total": "Grand Total"}
     rows = []
     for f in CORD_FIELDS:
         if t.get(f) is None:
@@ -457,110 +766,133 @@ def _cord_proof_view(cord_id: str):
         failed = any(st == "FAIL" and f in fs for st, fs in checks.values())
         wit = any(st == "PASS" and f in fs for st, fs in checks.values())
         status = "ABSTAIN" if v1 is None else ("REVIEW" if failed or not agree else ("VERIFIED" if wit else "AGREED"))
-        cls = ' class="vd-err"' if (not ok and status == "VERIFIED") else (' class="vd-caught"' if (not ok and agree and status != "VERIFIED") else "")
+        cls = ' class="vd-slip"' if (not ok and status == "VERIFIED") else ""
+        val_txt = f"{v1:,} IDR" if isinstance(v1, int) else "Blank"
         rows.append(
-            f"<tr{cls}><td><code>{_esc(f)}</code></td><td>{_esc(tv)}</td><td>{_esc(v1)}</td><td>{_esc(v3)}</td>"
-            f"<td>{_badge(status)}</td><td>{'✓ exact' if ok else '✗ mismatch'}</td></tr>"
+            f"<tr{cls}><td><b>{labels[f]}</b></td>"
+            f"<td>{val_txt}<span class='small-sub'>Printed: {tv:,} IDR</span></td><td>{_badge(status)}</td></tr>"
         )
-    chips = "".join(
-        f'<span class="vd-chip {"vd-pass" if st=="PASS" else ("vd-fail" if st=="FAIL" else "vd-ne")}">{k}: {st}</span>'
-        for k, (st, _) in checks.items()
+    return (
+        str(img_path),
+        '<div class="vd-table-wrap"><table class="vd-table"><thead><tr>'
+        "<th>Field</th><th>What Patram Read (vs. Printed)</th><th>VISTA-Doc Decision</th>"
+        f"</tr></thead><tbody>{''.join(rows)}</tbody></table></div>",
     )
-    html_out = (
-        f'<div class="vd-strip">{chips}</div>'
-        '<table class="vd-table"><thead><tr><th>Field</th><th>Truth (IDR)</th><th>Patram R1</th><th>Patram R3</th><th>Status</th><th>Match</th></tr></thead>'
-        f"<tbody>{''.join(rows)}</tbody></table>"
-    )
-    return str(img_path), html_out
 
 
 def build_app():
-    default_label = "test_degraded (C–E, 60)"
+    default_label = "Blurry, tilted & worn invoices (60 pages)"
     wm_docs = sorted(p.stem for p in (ROOT / "data" / "words_mismatch").glob("*.png"))
     cord_ids = [r["id"] for r in json.loads((ROOT / "data" / "cord_v2" / "truth.json").read_text(encoding="utf-8"))]
-    init_img, init_banner, init_chips, init_tbl, init_raw = _inspect_doc("hard", "hard_0020", "strict")
-    init_wm_img, init_wm_info = _contamination_doc_view("words_mismatch_0003")
+    init_img, init_v, init_ch, init_tbl, init_raw = _inspect_doc("Hard invoices (30)", "hard_0020", "Strict (safest)")
+    init_wm_img, init_wm_info = _contamination_view("words_mismatch_0003")
     init_cord_img, init_cord_html = _cord_proof_view("cord_0051")
 
-    with gr.Blocks(title="VISTA-Doc Dashboard") as demo:
+    with gr.Blocks(title="VISTA-Doc — Invoice Verification Dashboard") as demo:
         gr.HTML(_hero_html())
 
         with gr.Tabs():
-            with gr.Tab("Overview & Results"):
-                split_dd = gr.Dropdown(choices=list(SPLIT_LABELS.keys()), value=default_label, label="Inspect split")
-                rc_plot = gr.Plot(value=_risk_coverage_fig(default_label))
-                split_tbl = gr.HTML(value=_split_table_html(default_label))
-                gr.Plot(value=_cross_split_fig())
+            with gr.Tab("1. Results Overview"):
+                gr.HTML(
+                    '<div class="vd-guide"><b>How to read this page:</b> Pick any test group below. '
+                    'The big number to watch is <b>Wrong auto-approved answers per 1,000 fields</b> — you want that as close to '
+                    '<b>0</b> as possible while still auto-approving a large share of fields so humans spend less time checking invoices.</div>'
+                )
+                split_dd = gr.Dropdown(choices=list(SPLIT_LABELS.keys()), value=default_label, label="Choose a test set")
+                rc_plot = gr.Plot(value=_compare_chart(default_label))
+                split_tbl = gr.HTML(value=_plain_table_html(default_label))
+                gr.Plot(value=_all_splits_chart())
                 split_dd.change(_update_overview, inputs=[split_dd], outputs=[rc_plot, split_tbl])
 
-            with gr.Tab("Dynamic Proof Explorer"):
-                gr.Markdown("Click any spotlight case (or pick any of the **220** evaluated invoice pages) and toggle **strict / balanced** mode to recompute every constraint, witness, and verdict live from cache.")
+            with gr.Tab("2. Live Invoice Proofs"):
+                gr.HTML(
+                    '<div class="vd-guide"><b>Try the spotlight buttons below</b> to see real mistakes Patram 1.5 made — '
+                    'and watch VISTA-Doc re-check every single rule live from the saved responses. '
+                    'Rows highlighted in <b style="background:#fef3c7;padding:1px 5px;border-radius:4px;">soft yellow</b> '
+                    'are mistakes where <b>asking the AI twice failed</b>, but VISTA-Doc caught them.</div>'
+                )
                 with gr.Row():
-                    b_hard = gr.Button("Spotlight: hard_0020 (100× ₹99L error)")
-                    b_gst = gr.Button("Spotlight: dev_0006 (extra-U GSTIN)")
-                    b_rot = gr.Button("Spotlight: test_0050_rotate (B3 missed date)")
-                    b_blur = gr.Button("Spotlight: test_0049_blur (B3 missed inv#)")
-                    b_qr = gr.Button("Spotlight: qr_edited_0001 (tampered QR)")
-                    b_ok = gr.Button("Spotlight: dev_0003 (STRAIGHT_THROUGH)")
+                    b_hard = gr.Button("₹1 Lakh read as ₹1 Crore!", variant="primary")
+                    b_gst = gr.Button("Extra letter in GSTIN")
+                    b_rot = gr.Button("Wrong date (tilted scan)")
+                    b_blur = gr.Button("Wrong invoice # (blurry)")
+                    b_qr = gr.Button("Edited total vs QR")
+                    b_ok = gr.Button("Clean invoice approved")
 
                 with gr.Row():
-                    ex_split = gr.Dropdown(choices=list(EXPLORER_SPLITS), value="hard", label="Split")
-                    ex_doc = gr.Dropdown(choices=_list_docs("hard"), value="hard_0020", label="Document")
-                    ex_mode = gr.Radio(choices=["strict", "balanced"], value="strict", label="Decision Mode")
-
-                ex_banner = gr.HTML(value=init_banner)
-                with gr.Row():
-                    with gr.Column(scale=5):
-                        ex_img = gr.Image(value=init_img, label="Invoice Image (SYNTHETIC SPECIMEN)", type="filepath")
-                    with gr.Column(scale=7):
-                        ex_chips = gr.HTML(value=init_chips)
-                        ex_tbl = gr.HTML(value=init_tbl)
-                with gr.Accordion("Raw Cached Patram Outputs (R1, R2, R3) & Live Audit JSON", open=False):
-                    ex_raw = gr.Markdown(value=init_raw)
-
-                ex_split.change(_on_split_change, inputs=[ex_split, ex_mode], outputs=[ex_doc, ex_img, ex_banner, ex_chips, ex_tbl, ex_raw])
-                ex_doc.change(_inspect_doc, inputs=[ex_split, ex_doc, ex_mode], outputs=[ex_img, ex_banner, ex_chips, ex_tbl, ex_raw])
-                ex_mode.change(_inspect_doc, inputs=[ex_split, ex_doc, ex_mode], outputs=[ex_img, ex_banner, ex_chips, ex_tbl, ex_raw])
-
-                for btn, sp, dc in (
-                    (b_hard, "hard", "hard_0020"),
-                    (b_gst, "dev", "dev_0006"),
-                    (b_rot, "test_degraded", "test_0050_rotate"),
-                    (b_blur, "test_degraded", "test_0049_blur"),
-                    (b_qr, "qr_edited", "qr_edited_0001"),
-                    (b_ok, "dev", "dev_0003"),
-                ):
-                    btn.click(
-                        lambda m, s=sp, d=dc: _spotlight(s, d, m),
-                        inputs=[ex_mode],
-                        outputs=[ex_split, ex_doc, ex_img, ex_banner, ex_chips, ex_tbl, ex_raw],
+                    ex_split = gr.Dropdown(choices=list(EXPLORER_SPLITS.keys()), value="Hard invoices (30)", label="Invoice group")
+                    ex_doc = gr.Dropdown(choices=_list_docs("hard"), value="hard_0020", label="Invoice")
+                    ex_mode = gr.Radio(
+                        choices=["Strict (safest)", "Balanced (allows matching names)"],
+                        value="Strict (safest)",
+                        label="Safety mode",
                     )
 
-            with gr.Tab("Adversarial & Audit Lab"):
+                ex_verdict = gr.HTML(value=init_v)
+                with gr.Row():
+                    with gr.Column(scale=5):
+                        ex_img = gr.Image(value=init_img, label="Invoice image", type="filepath")
+                    with gr.Column(scale=7):
+                        ex_checks = gr.HTML(value=init_ch)
+                        ex_tbl = gr.HTML(value=init_tbl)
+                with gr.Accordion("For technical reviewers: view raw audit JSON & words line", open=False):
+                    ex_raw = gr.Markdown(value=init_raw)
+
+                ex_split.change(_on_split_change, inputs=[ex_split, ex_mode], outputs=[ex_doc, ex_img, ex_verdict, ex_checks, ex_tbl, ex_raw])
+                ex_doc.change(_inspect_doc, inputs=[ex_split, ex_doc, ex_mode], outputs=[ex_img, ex_verdict, ex_checks, ex_tbl, ex_raw])
+                ex_mode.change(_inspect_doc, inputs=[ex_split, ex_doc, ex_mode], outputs=[ex_img, ex_verdict, ex_checks, ex_tbl, ex_raw])
+
+                for btn, sp_lbl, dc in (
+                    (b_hard, "Hard invoices (30)", "hard_0020"),
+                    (b_gst, "Tuning set / Dev (40)", "dev_0006"),
+                    (b_rot, "Blurry, tilted & worn (60)", "test_0050_rotate"),
+                    (b_blur, "Blurry, tilted & worn (60)", "test_0049_blur"),
+                    (b_qr, "Tampered QR (15)", "qr_edited_0001"),
+                    (b_ok, "Tuning set / Dev (40)", "dev_0003"),
+                ):
+                    btn.click(
+                        lambda m, s=sp_lbl, d=dc: _spotlight(s, d, m),
+                        inputs=[ex_mode],
+                        outputs=[ex_split, ex_doc, ex_img, ex_verdict, ex_checks, ex_tbl, ex_raw],
+                    )
+
+            with gr.Tab("3. Stress Tests & Limits"):
+                gr.HTML(
+                    '<div class="vd-guide"><b>Honesty first:</b> No system catches 100% of every trick. '
+                    'These charts test (left) which kinds of errors our rules catch — and where gaps remain without a QR code — '
+                    'and (right) whether Patram reads the amount-in-words line honestly instead of copying the digits.</div>'
+                )
                 with gr.Row():
                     gr.Plot(value=_fault_fig())
                     gr.Plot(value=_contamination_fig())
-                gr.Markdown("### Contamination Audit Inspector (`data/words_mismatch`, 30 pages)\n*All 8 `other_error` pages transcribed the exact printed words with one missing space (`\"RupeesOne Lakh...\"`) — **0 / 30** copied fake digits.*")
-                wm_dd = gr.Dropdown(choices=wm_docs, value="words_mismatch_0003", label="Select mismatched-words invoice")
+                gr.Markdown("### Check a mismatched-words invoice yourself (30 tested, 0 copied fake digits)")
+                wm_dd = gr.Dropdown(choices=wm_docs, value="words_mismatch_0003", label="Pick an invoice")
                 with gr.Row():
-                    wm_img = gr.Image(value=init_wm_img, label="Mismatched Invoice", type="filepath")
+                    wm_img = gr.Image(value=init_wm_img, label="Invoice with mismatched digits and words", type="filepath")
                     wm_info = gr.HTML(value=init_wm_info)
-                wm_dd.change(_contamination_doc_view, inputs=[wm_dd], outputs=[wm_img, wm_info])
+                wm_dd.change(_contamination_view, inputs=[wm_dd], outputs=[wm_img, wm_info])
 
-                gr.Markdown("### Localisation & Targeted `R4`/`R5` Re-read Audit (Honest Negative Result)")
-                gr.HTML(value=_reread_table_html())
+                gr.Markdown("### What happened when we asked Patram to re-read flagged fields?")
+                gr.HTML(value=_reread_summary_html())
 
-            with gr.Tab("CORD-v2 Real Receipts"):
-                gr.Plot(value=_risk_coverage_fig("CORD-v2 real receipts (100)"))
-                gr.HTML(value=_split_table_html("CORD-v2 real receipts (100)"))
-                gr.Markdown("Spotlight **`cord_0051`**: restaurant receipt with `Before Rounding: 334,011`, `Rounding: -11`, `Total: 334,000`. Both reads picked `334,011` (`0.003%` off), passing `C1`/`C2` because `303,646 + 30,365 = 334,011`.")
-                cord_dd = gr.Dropdown(choices=cord_ids, value="cord_0051", label="Inspect receipt")
+            with gr.Tab("4. Real Receipts (CORD-v2)"):
+                gr.HTML(
+                    '<div class="vd-guide"><b>Does this work outside our own synthetic invoices?</b> '
+                    'We tested 100 real photographed Indonesian store receipts (CORD-v2, CC BY 4.0) — crumpled, low-light, no GSTIN, no QR code. '
+                    'Without checks, <b>124 out of 1,000</b> auto-approved numbers were wrong. With VISTA-Doc, that dropped to <b>4.6 out of 1,000</b> '
+                    '(<b>99.3% accurate</b>), clearing <b>74%</b> of receipts automatically. Only <b>one</b> tiny rounding mistake slipped through '
+                    '(<code>cord_0051</code>: read <i>Before Rounding 334,011</i> instead of <i>Total 334,000</i> — 11 Rupiah off).</div>'
+                )
+                gr.Plot(value=_compare_chart("Real Indonesian receipts — CORD-v2 (100 receipts)"))
+                gr.HTML(value=_plain_table_html("Real Indonesian receipts — CORD-v2 (100 receipts)"))
+                cord_dd = gr.Dropdown(choices=cord_ids, value="cord_0051", label="Inspect a real receipt (try cord_0051)")
                 with gr.Row():
-                    cord_img = gr.Image(value=init_cord_img, label="CORD-v2 Receipt (CC BY 4.0)", type="filepath")
+                    cord_img = gr.Image(value=init_cord_img, label="Real receipt photo (CORD-v2)", type="filepath")
                     cord_html = gr.HTML(value=init_cord_html)
                 cord_dd.change(_cord_proof_view, inputs=[cord_dd], outputs=[cord_img, cord_html])
 
-            with gr.Tab("Write-up & Docs"):
+            with gr.Tab("5. Write-up & Script"):
+                gr.HTML('<div class="vd-guide">Full submission documents — ready for judges and the 3-minute demo video.</div>')
                 with gr.Tabs():
                     with gr.Tab("2-Page Write-up"):
                         gr.Markdown((ROOT / "docs" / "writeup.md").read_text(encoding="utf-8"))
@@ -581,5 +913,9 @@ if __name__ == "__main__":
     if "css" in sig.parameters:
         launch_kw["css"] = CSS
     if "theme" in sig.parameters:
-        launch_kw["theme"] = gr.themes.Soft(primary_hue="slate", secondary_hue="emerald")
+        launch_kw["theme"] = gr.themes.Default(
+            primary_hue="emerald",
+            neutral_hue="slate",
+            font=gr.themes.GoogleFont("Inter"),
+        )
     demo.launch(**launch_kw)
