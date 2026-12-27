@@ -6,7 +6,6 @@ Built for the **Patram Innovision Hackathon by BharatGen** — Track 3 (*Zero si
 
 - **Live interactive dashboard:** https://codergeekyash--vistadoc-dashboard-serve.us-east.modal.run *(CPU-only, offline replay of all 1,014 cached Patram outputs + interactive Tamper Lab; scales to zero when idle)*
 - [docs/writeup.md](docs/writeup.md) — 2-page technical write-up (results, failure analysis, fault matrix, cost, limitations)
-- [docs/video_script.md](docs/video_script.md) — 3-minute demo video script grounded in real cached Patram outputs
 - [VISTA_Doc_PRD.md](VISTA_Doc_PRD.md) — Product requirements, research basis, and evaluation protocol
 - [VISTA_Doc_Build_Plan.md](VISTA_Doc_Build_Plan.md) — Build plan and tested core module specs
 - [docs/track3_checklist.md](docs/track3_checklist.md) — Official Track 3 checklist
@@ -44,7 +43,7 @@ image / PDF
 ```
 
 - **No bounding boxes, no training, and no second model** at runtime.
-- **3 calls per page** (up to 5 with targeted suspect re-reads); `R1` parse rate was **100.0%** across all 220 evaluated pages.
+- **3 calls per page** (up to 5 with targeted suspect re-reads); `R1` parse rate was **100.0%** across all 220 frozen invoice pages and all 350 `R1`-evaluated pages (380 total incl. 30 `words_mismatch` `R2`-only pages).
 - **OS-independent content-addressed caching** (`outputs/cache/`, 1,014 saved responses): `R3` hashes source image bytes + `"scale=0.85"` rather than re-encoded temp PNG bytes, reproducing Linux Modal results **byte-for-byte on macOS**.
 
 ---
@@ -74,7 +73,7 @@ Constraints (`K1`–`K9`) cover line-item multiplication, subtotals, tax calcula
 
 Test splits (unseen templates `C`–`E`) were frozen and hashed **before** running inference (tag [`frozen`](https://github.com/yash2083/vistadoc/tree/frozen), `AGGREGATE_FROZEN_SHA256 = aabac544677c892380bce20a736f12f5d2ff8959e29be20b6b747ab7dabece86`, see [data/FROZEN_SHA256.txt](data/FROZEN_SHA256.txt)).
 
-All gates score the exact same truth field list per page (3,643 fields across 220 evaluated pages; **100.0% `R1` parse rate** on every split).
+All gates score the exact same truth field list per page (3,643 fields across 220 frozen invoice pages; **100.0% `R1` parse rate** on every split).
 
 | Split | Docs / Fields | `B0` Silent/1k (BadSTP%) | `B2` `R1==R3` (BadSTP%) | `B3` `B2`+`K1–K7` (Cov%) | **`V-strict`** Silent/1k (Cov%, BadSTP%) | **`V-balanced`** Silent/1k (Cov%) |
 |---|---|---|---|---|---|---|
@@ -89,7 +88,7 @@ All gates score the exact same truth field list per page (3,643 fields across 22
 
 ### Key Highlights
 - **Silent-error reduction (`V-strict`):** **−93.8%** vs `B0` and **−86.0%** vs `B2` on `test_clean`; **−94.2%** vs `B0` and **−83.3%** vs `B2` on `test_degraded`.
-- **Zero numeric or identifier silent errors in `V-strict`:** across all 220 pages (3,643 fields), **every single one** of the 29 remaining `V-strict` silent errors on test was a 1-character typo inside `line_items.description` free text (`M8`→`MB`, `Cat6`→`Cat5`, `COIL`→`COL`) where `qty`, `unit_price`, `tax_rate`, and `amount` were exact.
+- **Zero numeric or identifier silent errors in `V-strict`:** across all 220 frozen invoice pages (3,643 fields), **every single one** of the 29 remaining `V-strict` silent errors on test was a 1-character typo inside `line_items.description` free text (`M8`→`MB`, `Cat6`→`Cat5`, `COIL`→`COL`) where `qty`, `unit_price`, `tax_rate`, and `amount` were exact.
 - **`V-strict` beat `B3` on `test_degraded` (`9.85 → 7.88` silent/1k; `BadSTP%` `33.3% → 0.0%`):** `B3` accepted two systematic `R1 == R3` errors (`test_0049_blur` `invoice_number`, `test_0050_rotate` `invoice_date`), which `V-strict` refused as `AGREED`.
 - **Contamination audit (`data/words_mismatch`, 30 pages):** **`0 / 30` (`0.0%`) contaminated** — Patram never copied fake digits into the words line (`22` parsed directly as `faithful`; all `8` `other_error` cases transcribed the printed words with one missing space, `"RupeesOne Lakh..."`).
 - **Tamper & injection:** `qr_edited` refused `grand_total` on **15 / 15** pages; footer prompt injection succeeded on **0 / 15** pages.
@@ -142,6 +141,14 @@ python eval/faults.py   --data-dir data/test_clean --out results/faults_test.jso
 # External CORD-v2 test check (downloads single 234 MB shard, scores offline from cache)
 python data/prepare_cord.py
 python eval/evaluate_cord.py --cached --revision $REV --out results/cord_v2_eval.json
+
+# Post-freeze ablations & extended adversarial slices (all offline from cache; `frozen` tag untouched)
+python eval/evaluate.py --split test --data-dir data/qr_forged     --cached --revision $REV --out results/qr_forged_eval.json
+python eval/evaluate.py --split test --data-dir data/subtle_tamper --cached --revision $REV --out results/subtle_tamper_eval.json
+python eval/ablation_scoping.py
+python eval/correlation.py
+python eval/unlock_analysis.py
+
 # Optional: launch the interactive Gradio dashboard (100% offline, GPU-free)
 pip install -r requirements-ui.txt
 python app.py
@@ -159,18 +166,18 @@ python app.py
 ## Repository Layout
 
 ```text
-app.py          # interactive Gradio dashboard (results, charts, dynamic proofs, docs)
+app.py          # interactive Gradio dashboard (results, proofs, Tamper Lab, audits, CORD-v2, docs)
 LICENSE         # MIT License
 requirements.txt / requirements-ui.txt / requirements-gpu.txt
 vista/          # reader, prompts (v2), normalise, qr, checks, localise, decide, pipeline
-data/           # generate.py, degrade.py, tamper.py, prepare_cord.py, FROZEN_SHA256.txt, dev/ + 6 frozen splits + cord_v2/ meta
-eval/           # evaluate.py, evaluate_cord.py, faults.py, metrics.py
-scripts/        # run_patram.py (HF adapter), run_modal.py, run_modal_extra.py (parallel CORD-v2 + re-reads)
+data/           # generate.py, generate_ext.py, degrade.py, tamper.py, prepare_cord.py, FROZEN_SHA256.txt, dev/ + 6 frozen splits + 2 post-freeze splits + cord_v2/ meta
+eval/           # evaluate.py, evaluate_cord.py, faults.py, metrics.py, ablation_scoping.py, correlation.py, unlock_analysis.py
+scripts/        # run_patram.py (HF adapter), run_modal.py, run_modal_extra.py, run_modal_ext.py, deploy_dashboard.py
 colab/          # vistadoc_patram.ipynb
 kaggle_job/     # run_smoke.py, kernel-metadata.json
-docs/           # writeup.md, video_script.md, track3_checklist.md
+docs/           # writeup.md, track3_checklist.md
 outputs/cache/  # 1,014 raw Patram responses for byte-for-byte offline reproduction
-results/        # frozen + post-freeze eval JSONs, ablation_scoping, failure_correlation, unlock_analysis, faults*.json
+results/        # frozen + post-freeze eval JSONs, ablation_scoping, failure_correlation, unlock_analysis, localisation, reread_eval, faults*.json
 tests/          # test_core.py, test_eval.py (17 unit tests)
 ```
 

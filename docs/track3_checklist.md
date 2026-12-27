@@ -7,14 +7,14 @@ Source: pasted from HackerEarth / BharatGen hackathon page on 2026-12-27.
 - [x] **Required output:** Public code repository returning each answer with `action`: `"accept" | "review" | "abstain"` alongside `status`: `VERIFIED | AGREED | REVIEW | ABSTAIN`.
 - [x] **Required evaluation:**
   - [x] Public benchmark: **CORD-v2** (`naver-clova-ix/cord-v2`, CC BY 4.0, 100 test receipts, `results/cord_v2_eval.json`)
-  - [x] Own stress test suite: `test_clean` (60), `test_degraded` (60: blur, rotate, JPEG, contrast, photocopy, crop), `hard` (30), `qr_edited` (15), `injection` (15), `words_mismatch` (30)
+  - [x] Own stress test suite (frozen): `test_clean` (60), `test_degraded` (60: blur, rotate, JPEG, contrast, photocopy, crop), `hard` (30), `qr_edited` (15), `injection` (15), `words_mismatch` (30) — plus post-freeze extended adversarial slices `qr_forged` (15) and `subtle_tamper` (15)
   - [x] Reports accuracy among accepted answers (`accepted_accuracy`) against review share (`review_share` / `1 - coverage`)
-  - [x] One reproducible offline script per split (`--cached`, 924 committed responses in `outputs/cache/`)
+  - [x] One reproducible offline script per split (`--cached`, 1,014 committed responses in `outputs/cache/` covering 380 pages total)
   - [x] Stress tests covered: blurred, skewed (`rotate`), photocopied (`photocopy`), hidden instructions (`injection`); handwritten declared out of scope / limitation
-- [x] **Extras built:** Gradio interactive dashboard (`app.py`), MIT `LICENSE`, pinned `requirements.txt` & `requirements-gpu.txt`, verifier fault matrix (`results/faults_test.json`), localisation + targeted re-read negative result (`results/localisation.json`, `results/reread_eval.json`)
+- [x] **Extras built:** Live Gradio dashboard with interactive **Tamper Lab** ([Modal deployment](https://codergeekyash--vistadoc-dashboard-serve.us-east.modal.run), `app.py`, `scripts/deploy_dashboard.py`), MIT `LICENSE`, pinned `requirements.txt` / `requirements-ui.txt` / `requirements-gpu.txt`, verifier fault matrix (`results/faults_test.json`), localisation + targeted re-read negative result (`results/localisation.json`, `results/reread_eval.json`), and post-freeze ablations (`ablation_scoping.json`, `failure_correlation.json`, `unlock_analysis.json`, `qr_forged_eval.json`, `subtle_tamper_eval.json`)
 - **Required deliverables:**
   - [ ] Confirm public repo opens cleanly in an incognito window (https://github.com/yash2083/vistadoc)
-  - [ ] Record & upload video ≤ 3 minutes (script ready in `docs/video_script.md`)
+  - [ ] Record & upload video ≤ 3 minutes
   - [x] Write-up ≤ 2 pages showing failures (`docs/writeup.md` — export to PDF if HackerEarth asks for PDF)
 - **Judging rubric (100 pts):** Evaluation quality 25 · Results 25 · Use of Patram 1.5 20 · Problem & impact 15 · Demo & documentation 15
 - **Data rule:** Synthetic (`SYNTHETIC SPECIMEN`) and public (`CORD-v2`, CC BY 4.0) documents only. Zero real Aadhaar, PAN, bank, or medical records.

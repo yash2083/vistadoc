@@ -1127,8 +1127,6 @@ def build_app():
                 with gr.Tabs():
                     with gr.Tab("Paper (2 pages)"):
                         gr.Markdown((ROOT / "docs" / "writeup.md").read_text(encoding="utf-8"))
-                    with gr.Tab("Video script"):
-                        gr.Markdown((ROOT / "docs" / "video_script.md").read_text(encoding="utf-8"))
                     with gr.Tab("Checklist"):
                         gr.Markdown((ROOT / "docs" / "track3_checklist.md").read_text(encoding="utf-8"))
                     with gr.Tab("README"):

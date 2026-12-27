@@ -2,7 +2,7 @@
 
 *Patram Innovision Hackathon by BharatGen — Track 3 (Zero silent errors)*  
 *Model:* `bharatgenai/Patram1.5-7B@02bef1fe7f87ee19288aacca852a7314567e3d96` (`bfloat16`, `do_sample=False`, `v2` prompts)  
-*Repo:* https://github.com/yash2083/vistadoc (frozen test tag: `frozen`)
+*Repo:* https://github.com/yash2083/vistadoc (frozen test tag: `frozen`; latest submission tag: `submission`)
 
 ---
 
@@ -41,7 +41,7 @@ image/PDF ─┬─ QR decode & RS256 verify (zxing-cpp / PyJWT) ─────
 - **Baselines (same pages, same cached outputs, same truth field list):** `B0` accept all, `B1` accept non-null, `B2` `B1 + R1==R3`, `B3` `B2 + no failed K1–K7`, `V-strict`, and `V-balanced`. Uncertainty uses 2,000-sample **document-level** bootstrap 95% CIs.
 - All synthetic pages are stamped `SYNTHETIC SPECIMEN` and use synthetic checksum-valid GSTINs and a per-split test RSA key pair. No real personal or financial documents were used.
 
-## 4. Results (`100.0%` `R1` parse rate on all 220 evaluated pages / 3,643 fields)
+## 4. Results (`100.0%` `R1` parse rate on all 220 frozen invoice pages / 3,643 fields)
 
 | Split | Fields | `B0` Silent/1k [95% CI] | `B2` Silent/1k (BadSTP%) | `B3` Silent/1k (Cov%, BadSTP%) | `V-strict` Silent/1k [95% CI] (Cov%) | `V-balanced` Silent/1k (Cov%) |
 |---|---:|---|---|---|---|---|
@@ -62,7 +62,7 @@ image/PDF ─┬─ QR decode & RS256 verify (zxing-cpp / PyJWT) ─────
 
 ## 5. Failure & Error Analysis (Every `V-strict` Silent Error Read)
 
-- **Zero numeric or identifier silent errors in `V-strict` across all 220 pages (3,643 fields).** All **29** remaining `V-strict` silent errors on test (`6` clean, `8` degraded, `7` hard, `2` `qr_edited`, `6` injection) were **1-character typos inside `line_items.description` free text** (`SSFASTENERKITM8` → `MB`, `ETHERNETCAT6PATCH5M` → `CAT5`, `COIL` → `COL`), while `qty`, `unit_price`, `tax_rate`, and `amount` were exact. Root cause: `W-ARITH` witnesses a line's numbers, not its description text.
+- **Zero numeric or identifier silent errors in `V-strict` across all 220 frozen invoice pages (3,643 fields).** All **29** remaining `V-strict` silent errors on test (`6` clean, `8` degraded, `7` hard, `2` `qr_edited`, `6` injection) were **1-character typos inside `line_items.description` free text** (`SSFASTENERKITM8` → `MB`, `ETHERNETCAT6PATCH5M` → `CAT5`, `COIL` → `COL`), while `qty`, `unit_price`, `tax_rate`, and `amount` were exact. Root cause: `W-ARITH` witnesses a line's numbers, not its description text.
 - **What `B2` missed but `V-strict` caught:** 15/15 dev GSTIN OCR errors (`K6`), `hard_0020` `₹1,00,014` → `₹1,00,01,400` (`K2, K4`), four `6`→`8` `taxable_value` errors on `test_clean`, two `taxable_value` errors on `test_degraded` (`contrast`, `jpeg`), and the **two `B3`-missed identifier errors** on `test_degraded` (`test_0049_blur` `VD-C-2026-00-49`, `test_0050_rotate` `2026-11-28`).
 - **Pre-freeze bugs caught & fixed:** (1) `canon_line()` initially compared `"5%"` vs `"5"` as strings (fixed numerically via `number()`). (2) `R3` hashing of re-encoded temp PNG bytes differed between Linux and macOS even on Pillow 13.0.0 (fixed by hashing source image bytes + `"scale=0.85"`).
 
